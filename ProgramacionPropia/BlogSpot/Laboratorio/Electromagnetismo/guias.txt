@@ -1,0 +1,9 @@
+1. Normas Operativas_Laboratorio de física          https://docs.google.com/presentation/d/1bl-h-5B_BQBUXAqmEEwclBg9aW7pHSEV/edit?usp=drive_link&ouid=107762092044532681944&rtpof=true&sd=true
+2. Electrostática 1                                 https://drive.google.com/file/d/1pbzgRjEVhvUfYAqDrVKN3HYf3subBWzj/view?usp=drive_link
+3. Electrostática 2                                 https://drive.google.com/file/d/1EV-PTQ5bwe7xquSR5a15p1k5jAJrEueq/view?usp=drive_link
+4. Líneas equipotenciales                           https://drive.google.com/file/d/1GY1FNwlvOyg2uslqqsGLv5jJQetSXXzF/view?usp=drive_link
+5. Conservación de flujo eléctrico_Gaussianas       https://drive.google.com/file/d/1x66gpRLQ5D0Qwb0Aa4IIP6BjlWOhXUPT/view?usp=drive_link
+6. Capacitancia geométrica                          https://drive.google.com/file/d/1pZ5qWs9T4puQs0Fv8SQTUR_Zk4fOibju/view?usp=drive_link
+7. Campo y potencial al interior de un capacitor    https://drive.google.com/file/d/1kqIOing0sdO24TcMftlwTQpgZzyows_1/view?usp=drive_link
+8. Resistividad y ley de Ohm                        https://drive.google.com/file/d/1CQaGTugddkhLIRL6r_Snqn_vzGe3PXMT/view?usp=drive_link
+9. Circuitos resistivos y capacitivos               https://drive.google.com/file/d/1Qv8lLm-9dTkDXo6Ux-rCSOGJxqpJGQh0/view?usp=drive_link

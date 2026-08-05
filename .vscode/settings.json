@@ -1,3 +1,4 @@
 {
-    "snyk.advanced.autoSelectOrganization": False
+    "snyk.advanced.autoSelectOrganization": False,
+    "python.defaultInterpreterPath": "${workspaceFolder}/ProgramacionPropia/python/.venv/Scripts/python.exe"
 }
