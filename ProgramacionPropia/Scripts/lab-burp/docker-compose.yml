@@ -1,0 +1,31 @@
+# Lab de apps vulnerables para practicar con Burp. Solo en 127.0.0.1: NO exponer a la LAN.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: "no"
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      - DB_SERVER=db
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:4280:80"
+    restart: "no"
+
+  db:
+    image: mariadb:10
+    environment:
+      - MYSQL_ROOT_PASSWORD=dvwa
+      - MYSQL_DATABASE=dvwa
+      - MYSQL_USER=dvwa
+      - MYSQL_PASSWORD=p@ssw0rd
+    volumes:
+      - dvwa-db:/var/lib/mysql
+    restart: "no"
+
+volumes:
+  dvwa-db:
