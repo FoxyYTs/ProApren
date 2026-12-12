@@ -506,7 +506,7 @@ $('#adoptForm').addEventListener('submit', async e=>{
 // ---------- Historial de adopciones (GET /adoptions) ----------
 function esc(t){ const d=document.createElement('div'); d.textContent=t??''; return d.innerHTML.replace(/"/g,'&quot;'); }
 // Solo URLs http(s): bloquea javascript:, data:, etc. en las fotos que vienen del API
-function safeUrl(u){ try { return ['http:','https:'].includes(new URL(u, location.href).protocol) ? u : ''; } catch { return ''; } }
+function safeUrl(u){ if (!u) return ''; try { return ['http:','https:'].includes(new URL(u, location.href).protocol) ? u : ''; } catch { return ''; } }
 function fecha(iso){
   try{ return new Date(iso).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return iso||''; }
 }
