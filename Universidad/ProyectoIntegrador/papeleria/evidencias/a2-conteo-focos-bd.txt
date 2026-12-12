@@ -1,0 +1,49 @@
+# Conteo de focos de incendio ingestados (tabla satelital_focoincendio, modelo FocoIncendio)
+# Consulta ejecutada el 2026-10-04 14:11 -05 en el contenedor vigia-db-1 (PostGIS 16-3.4)
+# Los focos del 24-sep al 4-oct se cargaron el 4-oct con una sincronización manual; desde entonces celery-beat
+# corre la tarea sincronizar-focos-satelitales cada 3 h (por eso total_run_count aún es 0 en la consulta).
+
+vigia=# SELECT fuente, count(*) AS focos, min(fecha_hora)::date AS desde, max(fecha_hora)::date AS hasta FROM satelital_focoincendio GROUP BY 1 UNION ALL SELECT 'TOTAL', count(*), min(fecha_hora)::date, max(fecha_hora)::date FROM satelital_focoincendio;
+     fuente     | focos  |   desde    |   hasta    
+----------------+--------+------------+------------
+ TOTAL          | 870280 | 2018-04-01 | 2026-10-04
+ INPE_QUEIMADAS |    905 | 2026-09-22 | 2026-10-04
+ NASA_FIRMS     | 869375 | 2018-04-01 | 2026-10-04
+(3 rows)
+
+vigia=# SELECT fuente, extract(year from fecha_hora)::int AS anio, count(*) AS focos FROM satelital_focoincendio GROUP BY 1,2 ORDER BY 1,2;
+     fuente     | anio | focos  
+----------------+------+--------
+ INPE_QUEIMADAS | 2026 |    905
+ NASA_FIRMS     | 2018 |  35134
+ NASA_FIRMS     | 2019 | 117930
+ NASA_FIRMS     | 2020 | 146829
+ NASA_FIRMS     | 2021 |  86975
+ NASA_FIRMS     | 2022 | 125396
+ NASA_FIRMS     | 2023 |  99304
+ NASA_FIRMS     | 2024 | 105149
+ NASA_FIRMS     | 2025 |  82385
+ NASA_FIRMS     | 2026 |  70273
+(10 rows)
+
+vigia=# SELECT fuente, count(*) AS focos FROM satelital_focoincendio WHERE fecha_hora >= '2026-09-24' GROUP BY 1 ORDER BY 1;
+     fuente     | focos 
+----------------+-------
+ INPE_QUEIMADAS |    26
+ NASA_FIRMS     |  2362
+(2 rows)
+
+vigia=# SELECT name, enabled, last_run_at AT TIME ZONE 'America/Bogota' AS ultima_ejecucion_bogota, total_run_count FROM django_celery_beat_periodictask WHERE task LIKE 'apps.%';
+             name              | enabled | ultima_ejecucion_bogota | total_run_count 
+-------------------------------+---------+-------------------------+-----------------
+ sincronizar-focos-satelitales | t       |                         |               0
+(1 row)
+
+vigia=# SELECT 'usuarios_municipio' AS tabla, count(*) FROM usuarios_municipio UNION ALL SELECT 'historico_historicodeforestacion', count(*) FROM historico_historicodeforestacion UNION ALL SELECT 'reportes_reporteciudadano', count(*) FROM reportes_reporteciudadano;
+              tabla               | count 
+----------------------------------+-------
+ usuarios_municipio               |     0
+ historico_historicodeforestacion |     0
+ reportes_reporteciudadano        |     0
+(3 rows)
+

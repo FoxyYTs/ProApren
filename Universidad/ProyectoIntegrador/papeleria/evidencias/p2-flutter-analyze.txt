@@ -1,0 +1,33 @@
+Resolving dependencies...
+Downloading packages...
+  archive 4.3.0 (4.7.1 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  dbus 0.7.15 (0.8.1 available)
+  flutter_map 8.3.2 (8.4.0 available)
+  geolocator_apple 2.4.3 (2.4.4 available)
+  gsettings 0.2.8 (0.2.9 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker_ios 0.8.13+15 (0.8.13+16 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.3 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  petitparser 7.0.2 (7.3.0 available)
+  posix 6.5.2 (6.5.4 available)
+  proj4dart 3.0.0 (3.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.12 (0.7.15 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  vector_math 2.4.2 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+26 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing app...                                                
+No issues found! (ran in 4.3s)

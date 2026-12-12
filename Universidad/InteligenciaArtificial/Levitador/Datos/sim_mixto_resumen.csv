@@ -1,0 +1,6 @@
+metodo,semillas,error_prom_cm,error_max_cm,oscilacion_cm,convergencia_s
+centroide,3,1.78,3.67,1.41,8.92
+red,3,1.01,3.86,0.87,8.40
+transformer,3,0.92,3.84,0.83,8.38
+q_learning,3,4.27,11.62,6.70,19.54
+mixto,3,0.99,3.70,0.86,8.94

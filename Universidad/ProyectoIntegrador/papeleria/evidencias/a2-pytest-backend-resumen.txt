@@ -1,0 +1,47 @@
+$ docker compose run --rm backend python -m pytest --cov-report=term:skip-covered   # rama develop 99546d5 · 2026-10-04 19:50 -05
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+django: version: 5.1.15, settings: config.settings.production (from env)
+rootdir: /app
+configfile: pytest.ini
+plugins: Faker-40.40.0, django-4.14.0, cov-7.1.0, anyio-4.15.1
+collected 129 items
+
+apps/alertas/tests/test_api.py ......                                    [  4%]
+apps/alertas/tests/test_models.py .....                                  [  8%]
+apps/historico/tests/test_models.py ..                                   [ 10%]
+apps/notificaciones/tests/test_api.py .....                              [ 13%]
+apps/notificaciones/tests/test_models.py ...                             [ 16%]
+apps/prediccion/tests/test_api.py ....                                   [ 19%]
+apps/prediccion/tests/test_models.py ....                                [ 22%]
+apps/reportes/tests/test_api.py ..................                       [ 36%]
+apps/reportes/tests/test_models.py .........                             [ 43%]
+apps/satelital/tests/test_api.py ..............                          [ 54%]
+apps/satelital/tests/test_clientes.py .....                              [ 58%]
+apps/satelital/tests/test_depurar.py ...                                 [ 60%]
+apps/satelital/tests/test_models.py ...                                  [ 62%]
+apps/usuarios/tests/test_api.py ..............                           [ 73%]
+apps/usuarios/tests/test_models.py .....                                 [ 77%]
+apps/satelital/tests/test_clientes.py .............                      [ 87%]
+apps/satelital/tests/test_geografia.py ..............                    [ 98%]
+apps/satelital/tests/test_tasks.py ..                                    [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.15-final-0 _______________
+
+Name                                                           Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------------
+apps/alertas/models.py                                            29      2    93%   39, 58
+apps/notificaciones/models.py                                     26      1    96%   49
+apps/prediccion/models.py                                         25      2    92%   27, 45
+apps/reportes/models.py                                           44      1    98%   56
+apps/satelital/clientes.py                                       108      1    99%   59
+apps/satelital/management/commands/cargar_historico_firms.py      23     23     0%   13-43
+apps/satelital/models.py                                          21      1    95%   75
+apps/satelital/views.py                                           52      2    96%   32, 55
+apps/usuarios/models.py                                           28      1    96%   32
+--------------------------------------------------------------------------------------------
+TOTAL                                                           1464     34    98%
+
+92 files skipped due to complete coverage.
+============================= 129 passed in 13.51s =============================

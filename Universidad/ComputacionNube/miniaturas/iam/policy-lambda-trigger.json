@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "LanzarTask", "Effect": "Allow", "Action": "ecs:RunTask",
+      "Resource": "arn:aws:ecs:us-east-1:497502378363:task-definition/jadg-thumbs-task:*",
+      "Condition": { "ArnEquals": { "ecs:cluster": "arn:aws:ecs:us-east-1:497502378363:cluster/jadg-thumbs-cluster" } } },
+    { "Sid": "PasarRolesALaTask", "Effect": "Allow", "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::497502378363:role/ecsTaskExecutionRole",
+        "arn:aws:iam::497502378363:role/jadg-thumbs-task-role"
+      ],
+      "Condition": { "StringEquals": { "iam:PassedToService": "ecs-tasks.amazonaws.com" } } },
+    { "Sid": "Registro", "Effect": "Allow", "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:us-east-1:497502378363:table/jadg-thumbs-registros" }
+  ]
+}

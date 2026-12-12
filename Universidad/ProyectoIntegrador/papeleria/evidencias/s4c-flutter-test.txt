@@ -1,0 +1,72 @@
+Resolving dependencies...
+Downloading packages...
+  archive 4.3.0 (4.6.0 available)
+  code_assets 1.2.1 (2.1.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  jni 1.1.0 (1.1.1 available)
+  jni_flutter 1.0.3 (1.0.4+1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.2 available)
+  posix 6.5.2 (6.5.4 available)
+  record_use 0.6.0 (1.1.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.2 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+16 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart
+00:00 +0: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: AppConfig agrega la barra final a la URL base
+00:00 +1: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion envía usuario y contraseña a auth/token/ y devuelve los tokens
+00:00 +2: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion credenciales incorrectas (401) dan un mensaje en español
+00:00 +3: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion el límite de intentos (429) se explica al usuario
+00:00 +4: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion sin conexión da un mensaje de conectividad, no una excepción cruda
+00:00 +5: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion un error 500 no expone el cuerpo de la respuesta
+00:00 +6: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: focos listarFocos manda el rango en UTC, la fuente y la paginación
+00:00 +7: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: focos un filtro inválido (400) muestra el primer mensaje de DRF
+00:00 +8: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: focos fechaUltimoFoco devuelve null si no hay focos
+00:00 +9: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: obtenerPerfil manda el token como Bearer
+00:00 +10: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: restaurar con access vigente no llama a la API
+00:00 +11: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: restaurar con access vencido y refresh válido renueva y queda autenticada
+00:00 +12: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: restaurar con refresh vencido (401) queda anónima y borra el almacén
+00:00 +13: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: restaurar sin sesión guardada queda anónima
+00:00 +14: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +15: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +16: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +17: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +18: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +19: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +20: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +21: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +22: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +23: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +24: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +25: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +26: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +27: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +28: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +29: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +30: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:00 +31: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +32: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +33: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +34: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +35: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +36: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +37: /home/foxyyts/Proyectos/Vigia/app/test/providers/auth_provider_test.dart: RequiereSesion sin sesión muestra el login en vez del panel
+00:01 +38: /home/foxyyts/Proyectos/Vigia/app/test/providers/historico_provider_test.dart: activar Histórico apaga Predicción y al revés
+00:01 +39: /home/foxyyts/Proyectos/Vigia/app/test/providers/historico_provider_test.dart: activar Histórico apaga Predicción y al revés
+00:01 +40: /home/foxyyts/Proyectos/Vigia/app/test/providers/historico_provider_test.dart: activar Histórico apaga Predicción y al revés
+00:02 +41: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: campos vacíos: muestra los dos errores y no llama a la API
+00:02 +42: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: campos vacíos: muestra los dos errores y no llama a la API
+00:02 +43: /home/foxyyts/Proyectos/Vigia/app/test/screens/panel_screen_test.dart: el panel muestra los bloques del mapa de navegación, incluido Gestionar Permisos
+00:02 +44: /home/foxyyts/Proyectos/Vigia/app/test/screens/panel_screen_test.dart: el panel muestra los bloques del mapa de navegación, incluido Gestionar Permisos
+00:02 +45: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: credenciales incorrectas: mensaje amable y se limpia la contraseña
+00:02 +46: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: login correcto: guarda la sesión y abre el panel
+00:03 +47: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: el registro aparece como próximo incremento, sin acción
+00:03 +48: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: el botón de mostrar contraseña tiene etiqueta accesible
+00:03 +49: All tests passed!

@@ -1,0 +1,102 @@
+
+
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \begin{center}
+        \vspace*{0.6in}
+
+        {\fontsize{20}{24}\selectfont\bfseries
+        \MakeUppercase{Vigía: Sistema de Alerta Temprana para la Detección y
+        Notificación de Incendios Forestales en Colombia}}
+
+        \singlespacing
+        \vspace*{5\baselineskip}
+
+        {\fontsize{12}{14}\selectfont José Andrés Daza Gallego}
+
+        \vfill
+
+        {\fontsize{11}{13}\selectfont
+        Ingeniería Informática, Facultad de Ingenierías\\[0.15in]
+        Politécnico Colombiano Jaime Isaza Cadavid\\[0.15in]
+        Rionegro, Antioquia\\[0.15in]
+        Diciembre, 2026}
+
+        \vspace*{0.6in}
+        \doublespacing
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Los datos para vigilar los incendios forestales en Colombia son públicos, pero están repartidos
+entre portales técnicos que no se cruzan entre sí ni con lo que observa la comunidad. Este proyecto
+desarrolló Vigía, un sistema de alerta temprana que integra focos de calor de NASA FIRMS y del INPE,
+la deforestación del IDEAM y los incendios reportados a la UNGRD. Se usó un modelo incremental con
+prototipos, en cuatro fases: análisis, diseño, implementación y verificación. El resultado es una
+plataforma web y una aplicación Android, en prueba cerrada, con mapa público, reportes ciudadanos con
+fotografía, cuatro reglas de alerta, avisos por Telegram, informes por jurisdicción y un modelo que
+estima dónde puede repetirse el fuego en los tres meses siguientes. El sistema guarda 903.190 focos
+desde 2018. El modelo obtuvo un AUC de 0,892 a un mes, frente a 0,858 de una referencia basada solo
+en la temporada. Las 452 pruebas automatizadas pasaron. Se concluye que es viable integrar estas
+fuentes con software libre y datos gratuitos, aunque la alerta satelital puede tardar unas seis horas
+y todavía falta un piloto con una entidad.
+
+\noindent\textit{Palabras clave:} incendios forestales, alerta temprana, datos satelitales,
+aprendizaje automático, reportes ciudadanos.
+
+\clearpage
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+The data needed to monitor wildfires in Colombia are public, but they are spread across technical
+portals that are not combined with each other or with what communities observe. This project
+developed Vigía, an early warning system that integrates NASA FIRMS and INPE hotspots, IDEAM
+deforestation data and fires reported to UNGRD. An incremental model with prototypes was followed in
+four phases: analysis, design, implementation and verification. The result is a web platform and an
+Android app, in closed testing, with a public map, citizen reports with photographs, four alert
+rules, Telegram messages, reports by jurisdiction and a model that estimates where fire may recur
+over the next three months. The system stores 903,190 hotspots since 2018. The one-month model
+reached an AUC of 0.892, against 0.858 for a seasonal baseline. All 452 automated tests passed.
+Integrating these sources with free software and free data is feasible, although a satellite alert
+may take about six hours and a pilot with a public agency is still needed.
+
+\noindent\textit{Keywords:} wildfires, early warning, satellite data, machine learning, citizen
+reports.
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+\section{Introducción}
+
+En septiembre de 2026, Cundinamarca sumaba 828 incendios forestales en el año
+\parencite{noticentro2026sep} y la UNGRD reportaba 15 incendios activos en seis departamentos
+\parencite{infobae2026balance}. Los satélites detectan muchos de esos eventos y sus datos se publican
+gratis. Aun así, una alcaldía o un habitante rural que quiera saber qué ocurre cerca debe buscar en
+varios portales, interpretar datos técnicos y compararlos por su cuenta.
+
+Vigía\footnote{Disponible en \url{https://vigia.foxyyts.qzz.io}. Código fuente:
+\url{https://github.com/FoxyYTs/Vigia}} nace de esa distancia entre el dato y quien lo necesita. Es un
+sistema web y móvil que reúne las fuentes, las muestra en un mapa, envía alertas y produce informes.
+También recibe reportes de la ciudadanía, porque el satélite no ve todo ni lo ve de inmediato.
+
+El trabajo se relaciona con los Objetivos de Desarrollo Sostenible 13, Acción por el clima, y 15, Vida
+de ecosistemas terrestres \parencite{onu2015}. En lo social, acerca información pública a quienes
+viven o toman decisiones en zonas de riesgo. En lo académico, reúne en un solo producto temas de la
+carrera: bases de datos geográficas, desarrollo web y móvil, aprendizaje automático, seguridad,
+pruebas y despliegue. Sus resultados pueden servir a corporaciones autónomas, consejos municipales de
+gestión del riesgo y cuerpos de bomberos. Como el código es abierto, otra entidad puede instalarlo o
+adaptarlo.
+
+El documento empieza con el planteamiento, la justificación, los objetivos y el alcance. Sigue con el
+diseño metodológico y el marco referencial. Después dedica un capítulo a los resultados de cada
+objetivo específico: análisis, diseño, implementación y verificación. Termina con las conclusiones,
+el trabajo futuro y los anexos.
+

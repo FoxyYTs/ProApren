@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\scriptsize\sffamily, >=Latex,
+  t/.style={draw, rounded corners=2pt, align=left, text width=3.5cm, inner sep=4pt, fill=white}, r/.style={font=\tiny\sffamily, fill=white, inner sep=1pt}]
+\node[t] (mun) at (0,0) {\textbf{Municipio}\\nombre, departamento\\codigo\_dane, geom};
+\node[t] (ent) at (5.6,0) {\textbf{EntidadPublica}\\nombre\\municipios (N:M)};
+\node[t] (usu) at (11.2,0) {\textbf{Usuario}\\rol, entidad, municipio\\politica\_version};
+\node[t] (rep) at (11.2,-3) {\textbf{ReporteCiudadano}\\foto, miniatura, estado\\ubicacion\_usuario\\ubicacion\_incendio\\exif\_fecha, exif\_ubicacion};
+\node[t] (ale) at (5.6,-3) {\textbf{Alerta}\\tipo\_disparador\\ubicacion, fecha\_creacion};
+\node[t] (foc) at (5.6,-5.9) {\textbf{FocoIncendio}\\fuente, satelite, ubicacion\\fecha\_hora, confianza, frp};
+\node[t] (not) at (11.2,-5.9) {\textbf{Notificacion}\\canal, estado\\fecha\_envio};
+\node[t] (inc) at (0,-3) {\textbf{IncendioReportado}\\(UNGRD) fecha, evento\\hectareas};
+\node[t] (def) at (0,-5.3) {\textbf{HistoricoDeforestacion}\\(IDEAM) anio\\hectareas\_afectadas};
+\node[t] (zon) at (0,-7.8) {\textbf{ZonaRecurrente}\\mes\_objetivo, area\\puntaje\_recurrencia};
+\node[t] (cor) at (5.6,-7.8) {\textbf{CorridaModeloML}\\fecha\_ejecucion, metricas};
+\draw (mun) -- node[r]{N:M} (ent); \draw (ent) -- node[r]{1:N} (usu); \draw (usu) -- node[r]{1:N} (rep);
+\draw (ale) -- node[r]{N:M} (rep); \draw (foc) -- node[r]{1:N} (ale);
+\draw (ale.south east) -- node[r]{1:N} (not.north west);
+\draw (mun) -- node[r]{1:N} (inc); \draw (cor) -- node[r]{1:N} (zon);
+\draw (mun.south east) -- node[r]{1:N} (ale.north west);
+\draw (mun.west) -- ++(-.35,0) |- node[r, pos=.25]{1:N} (def.west);
+\draw (mun.west) -- ++(-.7,0) |- node[r, pos=.25]{1:N} (zon.west);
+\end{tikzpicture}

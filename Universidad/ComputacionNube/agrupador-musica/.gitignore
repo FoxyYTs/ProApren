@@ -1,0 +1,5 @@
+.terraform/
+infra/lambda.zip
+*.tfstate*
+web/config.js
+__pycache__/

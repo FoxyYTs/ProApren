@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ánimo: guía de funcionamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+  @bottom-left { content: "Ánimo · Computación en la Nube 2026-2"; font: 8pt "Instrument Sans", sans-serif; color: #8a7a96; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Instrument Sans", sans-serif; color: #8a7a96; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+:root {
+  --ciruela: #1e1029; --ciruela-2: #2b1a38; --tinta: #231a2b; --suave: #5e5068; --linea: #e3dbe8; --fondo-suave: #f6f2f8;
+  --feliz: #ffc94a; --melancolica: #6c8cff; --energetica: #ff5e7e; --relajada: #4fd1a5; --romantica: #ff8fc7; --intensa: #ff7a33; --nostalgica: #c7a3ff;
+  --aws: #232f3e; --naranja: #ed7100;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10pt/1.55 "Instrument Sans", sans-serif; color: var(--tinta); }
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; color: var(--ciruela); }
+h2 { font-size: 20pt; font-weight: 800; font-stretch: 85%; margin: 0 0 4mm; line-height: 1.05; break-after: avoid; }
+h3 { font-size: 12.5pt; font-weight: 700; margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: .8mm; }
+code, .mono { font-family: "JetBrains Mono", monospace; font-size: 8.3pt; background: var(--fondo-suave); padding: .2mm 1.2mm; border-radius: 1mm; }
+pre { font-family: "JetBrains Mono", monospace; font-size: 8pt; line-height: 1.45; background: var(--ciruela); color: #f3eaf7; padding: 4mm 5mm; border-radius: 2.5mm; margin: 0 0 4mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.5pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; color: var(--suave); border-bottom: 1.5px solid var(--ciruela); padding: 1.6mm 2mm; }
+td { border-bottom: 1px solid var(--linea); padding: 1.3mm 2mm; vertical-align: top; }
+tr { break-inside: avoid; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.seccion { break-before: page; }
+.nota { border-left: 3px solid var(--naranja); background: #fff6ee; padding: 2.5mm 4mm; border-radius: 0 2mm 2mm 0; margin: 0 0 4mm; font-size: 9pt; break-inside: avoid; }
+.nota.morada { border-color: #7b42bc; background: #f4eefc; }
+figure { margin: 0 0 4mm; break-inside: avoid; }
+figure img { width: 100%; max-height: 100mm; object-fit: contain; object-position: left top; display: block; border-radius: 2mm; }
+figcaption { font-size: 8pt; color: var(--suave); margin-top: 1.5mm; }
+
+/* ---------- Portada ---------- */
+.portada { height: 297mm; background: var(--ciruela); color: #f3eaf7; padding: 26mm 22mm 20mm; display: flex; flex-direction: column; }
+.portada .marca { font: 800 13pt "Bricolage Grotesque"; font-stretch: 85%; color: #f3eaf7; }
+.portada h1 { color: #f3eaf7; font-size: 50pt; line-height: .92; font-weight: 800; font-stretch: 75%; margin: 30mm 0 6mm; max-width: 150mm; letter-spacing: -.02em; }
+.portada .moods { display: flex; gap: 2.5mm; margin-bottom: 10mm; }
+.portada .moods span { font: 800 22pt "Bricolage Grotesque"; font-stretch: 75%; color: var(--ciruela); padding: 0 2.2mm; border-radius: 1.5mm; }
+.portada .bajada { font-size: 13pt; color: #cbb9d6; max-width: 135mm; line-height: 1.45; }
+.portada .datos { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 10mm; font-size: 9.5pt; color: #cbb9d6; border-top: 1px solid #4a3559; padding-top: 7mm; }
+.portada .datos b { display: block; color: #f3eaf7; font-weight: 600; font-size: 10.5pt; }
+.espectro-deco { display: flex; height: 7mm; border-radius: 1.5mm; overflow: hidden; gap: 1mm; margin-bottom: 8mm; }
+
+/* ---------- Resumen ---------- */
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 6mm; }
+.cifra { border-top: 2.5px solid var(--ciruela); padding-top: 2mm; }
+.cifra b { display: block; font: 800 19pt/1 "Bricolage Grotesque"; font-stretch: 85%; color: var(--ciruela); margin-bottom: 1mm; }
+.cifra span { font-size: 8.3pt; color: var(--suave); line-height: 1.3; display: block; }
+.compacto { font-size: 9.4pt; }
+.compacto h3 { margin-top: 4mm; }
+.compacto table { font-size: 8.3pt; }
+.leyenda-flechas td { width: 50%; font-size: 8.3pt; padding: 1mm 2mm; }
+.leyenda-flechas b { display: inline-block; width: 5mm; color: var(--ciruela); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+
+/* ---------- Pasos ---------- */
+.fase { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; margin-bottom: 5mm; break-inside: avoid; }
+.fase .letra { font: 800 22pt/1 "Bricolage Grotesque"; color: #fff; background: var(--ciruela); border-radius: 2.5mm; height: 13mm; display: grid; place-items: center; }
+.fase h3 { margin-top: 0; }
+.ruta { font-size: 8.5pt; color: var(--suave); margin-bottom: 2mm; }
+.ruta span { display: inline-block; background: var(--fondo-suave); border: 1px solid var(--linea); border-radius: 1mm; padding: 0 1.5mm; margin: 0 .5mm; color: var(--tinta); }
+ol.pasos { counter-reset: paso; list-style: none; padding: 0; }
+ol.pasos > li { counter-increment: paso; position: relative; padding-left: 8mm; }
+ol.pasos > li::before { content: counter(paso); position: absolute; left: 0; top: .2mm; width: 5mm; height: 5mm; border-radius: 50%; background: var(--fondo-suave); border: 1px solid var(--linea); font: 600 7.5pt/5mm "Instrument Sans"; text-align: center; color: var(--ciruela); }
+.chip { display: inline-block; padding: 0 1.8mm; border-radius: 1mm; font-weight: 600; font-size: 8.5pt; color: var(--ciruela); }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<section class="portada">
+  <div class="marca">Ánimo</div>
+  <h1>Tus Me gusta de Spotify, ordenados por cómo suenan</h1>
+  <div class="moods"><span style="background:var(--feliz)">feliz</span><span style="background:var(--melancolica)">triste</span><span style="background:var(--energetica)">fiesta</span></div>
+  <p class="bajada">Guía de funcionamiento paso a paso y resumen del programa. Aplicación serverless en AWS que clasifica canciones por género y estado de ánimo con Amazon Nova en Amazon Bedrock, y crea playlists en la cuenta del usuario.</p>
+  <div class="datos">
+    <div><b>Asignatura</b>Computación en la Nube (ING01215), 2026-2</div>
+    <div><b>Docente</b>Juan Esteban Gómez Tirado</div>
+    <div><b>Integrantes</b>José Andrés Daza Gallego<br>Juliana Castañeda Ramírez</div>
+    <div><b>Institución y fecha</b>Politécnico Colombiano Jaime Isaza Cadavid<br>31 de octubre de 2026</div>
+  </div>
+</section>
+
+<!-- ================= 1. RESUMEN ================= -->
+<section class="seccion compacto">
+  <h2>1. Resumen del programa</h2>
+  <p><b>Ánimo</b> es una aplicación web que se conecta a la cuenta de Spotify del usuario, lee todas las canciones que tiene en <i>Me gusta</i> y las organiza por <b>género musical</b> y por <b>estado de ánimo</b> (mood). Con esos grupos, el usuario elige cuáles quiere y la aplicación los crea como playlists privadas en su propia cuenta de Spotify. Así puede escuchar, por ejemplo, solo su música <span class="chip" style="background:var(--melancolica)">Melancólica</span> o solo el <i>Rock</i> que lo pone <span class="chip" style="background:var(--energetica)">Energética/Fiesta</span>, según cómo se sienta ese día.</p>
+  <p>La clasificación la hace <b>Amazon Nova Micro</b>, un modelo de lenguaje de Amazon que se usa a través de <b>Amazon Bedrock</b>. Primero clasifica cada canción por título, artista, álbum y año. Después, en segundo plano, la aplicación busca la letra de cada canción y Nova corrige el mood leyendo un fragmento.</p>
+
+  <div class="cifras">
+    <div class="cifra"><b>1.362</b><span>canciones de una biblioteca real clasificadas en la prueba</span></div>
+    <div class="cifra"><b>~1 min</b><span>para la clasificación inicial (14 lotes de 100)</span></div>
+    <div class="cifra"><b>US$0,0045</b><span>de costo en Bedrock por análisis completo (medido)</span></div>
+    <div class="cifra"><b>0</b><span>errores en las pruebas; el modelo de respaldo no hizo falta</span></div>
+  </div>
+
+  <h3>Enunciado y cómo se cumple</h3>
+  <table>
+    <tr><th style="width:38%">Lo que pide el enunciado</th><th>Cómo lo cumple Ánimo</th></tr>
+    <tr><td>Construir una aplicación con su arquitectura y sus costos</td><td>App completa en producción, con diagrama draw.io (sección 3) y costos medidos y estimados (sección 7)</td></tr>
+    <tr><td>Usar Lambda</td><td>Dos funciones: <code>jyj-musica-clasificar</code> (API) y <code>jyj-musica-refinar</code> (worker de la cola)</td></tr>
+    <tr><td>Usar API Gateway</td><td>HTTP API <code>jyj-musica-api</code> con 3 rutas, CORS cerrado y límite de peticiones</td></tr>
+    <tr><td>Usar S3 para el frontend</td><td>Bucket <code>jyj-musica-web</code> sirve la página por HTTPS</td></tr>
+    <tr><td>Usar Amazon Bedrock con un modelo Amazon Nova</td><td>Nova Micro como modelo principal y Nova Lite como respaldo, ambos por <i>inference profile</i> multirregión</td></tr>
+    <tr><td>Desplegar la infraestructura con Terraform</td><td>30 recursos en <code>agrupador-musica/infra</code>, con estado remoto en S3 y bloqueo</td></tr>
+  </table>
+
+  <div class="dos">
+    <div>
+      <h3>Servicios de AWS usados</h3>
+      <ul>
+        <li><b>S3</b>: hosting de la página.</li>
+        <li><b>API Gateway</b> (HTTP API): puerta de entrada.</li>
+        <li><b>Lambda</b>: lógica de clasificación y worker.</li>
+        <li><b>Bedrock</b> con <b>Amazon Nova</b>: el modelo que clasifica.</li>
+        <li><b>SQS FIFO</b> + DLQ: cola del afinado con letras.</li>
+        <li><b>DynamoDB</b>: caché de letras y resultados.</li>
+        <li><b>IAM</b>: un rol por Lambda con mínimo privilegio.</li>
+        <li><b>CloudWatch Logs</b>: registros y medición de tokens.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Servicios externos</h3>
+      <ul>
+        <li><b>Spotify Web API</b>: inicio de sesión (OAuth con PKCE), lectura de <i>Me gusta</i> y creación de playlists.</li>
+        <li><b>LRCLIB</b> (lrclib.net): base de datos comunitaria y gratuita de letras.</li>
+      </ul>
+      <h3>Tecnologías</h3>
+      <ul>
+        <li>Frontend: HTML, CSS y JavaScript sin dependencias.</li>
+        <li>Backend: Python 3.12 con boto3.</li>
+        <li>Pruebas: pytest, botocore Stubber y moto (29 pruebas).</li>
+        <li>Infraestructura: Terraform con provider AWS 6.x.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. LA APP ================= -->
+<section class="seccion">
+  <h2>2. Cómo se ve la aplicación</h2>
+  <figure>
+    <img src="cap-portada.png" alt="Pantalla de inicio de Ánimo">
+    <figcaption>Pantalla de inicio. El usuario solo tiene que pulsar «Conectar con Spotify».</figcaption>
+  </figure>
+  <figure>
+    <img src="cap-resultado.png" alt="Resultado de la clasificación">
+    <figcaption>Resultado (datos de ejemplo). Arriba, el resumen y la barra del afinado con letras. Al centro, el espectro «¿Cómo te sientes hoy?»: cada franja mide cuánto pesa ese mood en la biblioteca y sirve de filtro. Abajo, los grupos con su portada y su mezcla de moods, y la barra para crear playlists con el costo de la sesión.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <figure>
+    <img src="cap-filtro.png" alt="Filtro por mood y agrupación por género y mood">
+    <figcaption>Filtro «Melancólica» activo y agrupación por «Género y mood» (datos de ejemplo). El grupo marcado se convierte en la playlist «Urbano/Reggaetón / Melancólica (Ánimo)».</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 3. ARQUITECTURA ================= -->
+<section class="seccion">
+  <h2>3. Arquitectura</h2>
+  <figure>
+    <img src="arquitectura-agrupador.png" alt="Diagrama de arquitectura" style="max-height:125mm">
+    <figcaption>Diagrama de arquitectura (draw.io). Las líneas punteadas son registros (CloudWatch), mensajes fallidos (DLQ) y el despliegue (Terraform).</figcaption>
+  </figure>
+  <table class="leyenda-flechas">
+    <tr><td><b>1</b> Descarga de la página desde S3</td><td><b>7</b> La cola entrega un mensaje a la vez al worker</td></tr>
+    <tr><td><b>2</b> Inicio de sesión, lectura de Me gusta y creación de playlists</td><td><b>8</b> Caché de letras: lee y guarda</td></tr>
+    <tr><td><b>3</b> Peticiones a la API (clasificar y afinar)</td><td><b>9</b> Búsqueda de letras en LRCLIB</td></tr>
+    <tr><td><b>4</b> API Gateway invoca la Lambda</td><td><b>10</b> Nova corrige el mood con la letra</td></tr>
+    <tr><td><b>5</b> Nova clasifica género y mood</td><td><b>11</b> El worker guarda los moods corregidos</td></tr>
+    <tr><td><b>6</b> Pedidos de afinado a la cola SQS FIFO</td><td><b>12</b> La API consulta los moods corregidos</td></tr>
+  </table>
+  <p>Es una arquitectura <b>serverless</b>: no hay servidores ni contenedores encendidos. Cada pieza se cobra solo cuando se usa y escala sola. Tiene dos caminos:</p>
+  <ul>
+    <li><b>Camino síncrono</b> (rápido, ~1 minuto): Navegador → API Gateway → Lambda → Bedrock. Clasifica género y mood con los datos de la canción.</li>
+    <li><b>Camino asíncrono</b> (en segundo plano, ~12 minutos): API Gateway → cola SQS → Lambda worker → LRCLIB + Bedrock → DynamoDB. Corrige el mood con la letra sin que el usuario tenga que esperar.</li>
+  </ul>
+</section>
+
+<section class="seccion">
+  <h3 style="margin-top:0">Qué hace cada componente</h3>
+  <table>
+    <tr><th style="width:24%">Componente</th><th style="width:44%">Qué hace</th><th>Con quién habla</th></tr>
+    <tr><td><b>S3</b><br><code>jyj-musica-web</code></td><td>Guarda y entrega la página (<code>index.html</code>) y su configuración (<code>config.js</code>, generado por Terraform con la URL de la API). Se sirve por el endpoint REST con HTTPS, que Spotify exige para volver después del inicio de sesión. Solo esos dos archivos son públicos.</td><td>El navegador lo descarga. No llama a nada.</td></tr>
+    <tr><td><b>API Gateway</b><br><code>jyj-musica-api</code></td><td>Puerta pública HTTPS con 3 rutas: <code>POST /clasificar</code>, <code>POST /refinar</code> y <code>GET /refinar/{trabajo}</code>. Solo acepta peticiones desde la página (CORS) y limita a 5 peticiones por segundo (ráfagas de 10) para controlar el gasto. Registra cada petición.</td><td>Recibe del navegador e invoca la Lambda de la API.</td></tr>
+    <tr><td><b>Lambda de la API</b><br><code>jyj-musica-clasificar</code></td><td>Valida lo que llega, arma el prompt, llama a Nova y normaliza la respuesta. También pone en la cola los pedidos de afinado y lee sus resultados. No guarda estado.</td><td>Bedrock, SQS, DynamoDB y CloudWatch.</td></tr>
+    <tr><td><b>Amazon Bedrock</b><br>Nova Micro / Lite</td><td>El modelo de lenguaje que clasifica. El <i>inference profile</i> <code>us.</code> reparte las peticiones entre us-east-1, us-east-2 y us-west-2. Si Nova Micro está saturado, la Lambda usa Nova Lite.</td><td>Lo invocan las dos Lambdas.</td></tr>
+    <tr><td><b>SQS FIFO</b><br><code>jyj-musica-refinar.fifo</code></td><td>Cola del afinado. Guarda los pedidos en mensajes de 10 canciones. Como todos los mensajes van en el mismo grupo, entrega uno a la vez, y así LRCLIB recibe una sola petición a la vez. Los mensajes que fallan 3 veces van a la cola de errores (DLQ).</td><td>La llena la API y la consume el worker.</td></tr>
+    <tr><td><b>Lambda worker</b><br><code>jyj-musica-refinar</code></td><td>Por cada mensaje busca las letras (primero en la caché y luego en LRCLIB), le pide a Nova solo el mood con la letra y guarda el resultado.</td><td>SQS, LRCLIB, Bedrock y DynamoDB.</td></tr>
+    <tr><td><b>DynamoDB</b><br><code>jyj-musica-letras</code><br><code>jyj-musica-refinado</code></td><td>Dos tablas pagadas por uso. La primera guarda las letras ya encontradas (30 días) para no volver a pedirlas. La segunda guarda los moods corregidos de cada análisis (1 día) para que la página los consulte.</td><td>Las usan el worker y la API.</td></tr>
+    <tr><td><b>IAM</b></td><td>Un rol por Lambda. Cada uno tiene solo los permisos que necesita, por ejemplo invocar 2 modelos de Nova y no otros.</td><td>Las Lambdas lo asumen al ejecutarse.</td></tr>
+    <tr><td><b>CloudWatch Logs</b></td><td>Registros de las dos Lambdas (modelo usado, tokens, letras encontradas) y de la API (estado y latencia de cada petición). Se guardan 7 días.</td><td>—</td></tr>
+    <tr><td><b>Spotify</b> (externo)</td><td>Identifica al usuario y entrega sus datos. Solo el navegador habla con Spotify: el token del usuario nunca pasa por AWS.</td><td>Solo el navegador.</td></tr>
+    <tr><td><b>LRCLIB</b> (externo)</td><td>Base de datos gratuita de letras. Solo aguanta una petición a la vez: con 3 en paralelo responde «servidor ocupado».</td><td>Solo el worker.</td></tr>
+  </table>
+</section>
+
+<!-- ================= 4. PASO A PASO ================= -->
+<section class="seccion">
+  <h2>4. Funcionamiento paso a paso</h2>
+  <p>El recorrido completo, desde que el usuario abre la página hasta que tiene sus playlists, pasa por seis fases.</p>
+
+  <div class="fase">
+    <div class="letra">A</div>
+    <div>
+      <h3>Abrir la página e iniciar sesión con Spotify</h3>
+      <div class="ruta">Navegador <span>S3</span> → <span>Spotify (accounts)</span></div>
+      <ol class="pasos">
+        <li>El usuario entra a <code>https://jyj-musica-web.s3.us-east-1.amazonaws.com/index.html</code>. S3 entrega la página y <code>config.js</code>, que trae la URL de la API y el identificador de la app en Spotify.</li>
+        <li>Al pulsar «Conectar con Spotify», la página genera un código secreto aleatorio (<i>code verifier</i>) y su huella SHA-256 (<i>code challenge</i>). Esto es <b>OAuth con PKCE</b>, el método recomendado para aplicaciones que corren solo en el navegador y no pueden guardar una contraseña de cliente.</li>
+        <li>El navegador va a Spotify, el usuario acepta dos permisos (leer sus <i>Me gusta</i> y crear playlists privadas) y Spotify lo devuelve a la página con un código de un solo uso.</li>
+        <li>La página cambia ese código, junto con el código secreto del paso 2, por un <b>token de acceso</b>. El token queda en la sesión del navegador y <b>nunca se envía a AWS</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div class="letra">B</div>
+    <div>
+      <h3>Leer las canciones de «Me gusta»</h3>
+      <div class="ruta">Navegador → <span>Spotify Web API</span></div>
+      <ol class="pasos">
+        <li>La página pide <code>GET /me/tracks</code> de a 50 canciones, siguiendo las páginas hasta el final, con una barra de progreso.</li>
+        <li>De cada canción guarda el id, el nombre, los artistas, el álbum, el año, la duración y la portada pequeña. Descarta los archivos locales, porque no se pueden agregar a una playlist.</li>
+        <li>Si Spotify pide esperar (error 429), la página respeta el tiempo que indica. Si el token vence (401), lo renueva sola.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="fase">
+    <div class="letra">C</div>
+    <div>
+      <h3>Clasificación inicial con Amazon Nova</h3>
+      <div class="ruta">Navegador → <span>API Gateway</span> → <span>Lambda clasificar</span> → <span>Bedrock · Nova Micro</span></div>
+      <ol class="pasos">
+        <li>La página parte la biblioteca en <b>lotes de 100 canciones</b> y envía 2 lotes a la vez a <code>POST /clasificar</code>. Solo envía título, artistas, álbum y año: nada personal del usuario.</li>
+        <li>API Gateway comprueba el origen (CORS) y el límite de peticiones, y pasa la petición completa a la Lambda (integración <code>AWS_PROXY</code>).</li>
+        <li>La Lambda valida el lote: de 1 a 100 canciones, textos de 200 caracteres como máximo. Luego arma el prompt, que lleva:
+          <ul>
+            <li>La lista cerrada de <b>13 géneros</b> y <b>7 moods</b>, cada uno con su definición y artistas de referencia, incluida música colombiana.</li>
+            <li>Reglas, por ejemplo: «si la letra es triste pero el ritmo es de fiesta, elige Energética/Fiesta».</li>
+            <li>Cinco ejemplos ya resueltos.</li>
+            <li>Las canciones numeradas: <code>1. Creep — Radiohead | Pablo Honey (1993)</code>.</li>
+          </ul>
+        </li>
+        <li>Llama a Bedrock (<code>converse</code>) con Nova Micro y temperatura 0, para que la respuesta sea estable. Nova responde con JSON: <code>{"1": ["Indie/Alternativo", "Melancólica"], ...}</code>. Se usan números en vez de los ids de Spotify porque así la respuesta gasta la mitad de tokens.</li>
+        <li>La Lambda <b>normaliza</b> la respuesta: un género o mood que no esté en la lista pasa a «Otro» / «Sin clasificar». Así ninguna playlist queda con un nombre inventado. Devuelve el resultado junto con los tokens usados.</li>
+        <li>Si Nova Micro está saturado, la Lambda reintenta con <b>Nova Lite</b>. Si los dos fallan, responde 503 y la página reintenta con esperas crecientes (1, 2, 4 y 8 s). Un lote que falla no afecta a los demás: queda marcado y hay un botón «Reintentar».</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div class="letra">D</div>
+    <div>
+      <h3>Mostrar y explorar los resultados</h3>
+      <div class="ruta">Solo navegador</div>
+      <ol class="pasos">
+        <li>La página muestra el resumen (por ejemplo, «1.362 canciones, 12 géneros») y el <b>espectro de moods</b>: una barra donde cada color ocupa lo que pesa ese mood en la biblioteca.</li>
+        <li>El usuario agrupa por <b>Género</b>, por <b>Mood</b> o por <b>Género y mood</b>, y filtra con «¿Cómo te sientes hoy?». Cada grupo muestra un mosaico de portadas, el número de canciones y la lista desplegable.</li>
+        <li>Al pie se ven los tokens consumidos y el costo aproximado de la sesión, calculados con los precios reales de Nova.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="fase">
+    <div class="letra">E</div>
+    <div>
+      <h3>Afinado del mood con las letras (en segundo plano)</h3>
+      <div class="ruta">Navegador → <span>API Gateway</span> → <span>SQS FIFO</span> → <span>Lambda worker</span> → <span>DynamoDB</span> / <span>LRCLIB</span> / <span>Bedrock</span></div>
+      <p>El título y el artista bastan para el género, pero no para el mood: Nova no oye la canción. La letra es la mejor pista. Spotify no entrega letras por su API, así que se usa LRCLIB, que solo aguanta una petición a la vez (~0,5 s por canción, unos 12 minutos para 1.362 canciones). Eso no cabe en los 29 s que API Gateway espera una respuesta, y por eso el afinado se hace <b>en una cola</b>.</p>
+      <ol class="pasos">
+        <li>Al terminar la fase C, la página genera un identificador de <b>trabajo</b> (UUID) y envía las canciones a <code>POST /refinar</code> en lotes de 100, ahora con el género ya decidido.</li>
+        <li>La Lambda de la API parte cada lote en <b>mensajes de 10 canciones</b>, los pone en la cola <b>SQS FIFO</b> con el mismo grupo y responde 202 («aceptado») de inmediato. El usuario sigue usando la página.</li>
+        <li>Lambda lee la cola. Como es FIFO y todos los mensajes están en el mismo grupo, <b>entrega un mensaje a la vez</b>: el worker procesa en serie y LRCLIB nunca recibe dos peticiones juntas, aunque haya varios usuarios. Se eligió así porque la cuenta del curso solo permite 10 Lambdas a la vez entre todos, y no deja reservar capacidad para una sola función.</li>
+        <li>Para cada canción, el worker busca la letra:
+          <ul>
+            <li>Primero en la caché <code>jyj-musica-letras</code>.</li>
+            <li>Si no está, en LRCLIB. Si LRCLIB responde «ocupado», espera 2 s y luego 5 s y reintenta. Elige la versión con la misma duración que en Spotify, para evitar remixes y versiones en vivo.</li>
+            <li>Guarda en la caché lo que encontró, o una marca de «no la tiene», para no volver a preguntar.</li>
+          </ul>
+        </li>
+        <li>Con las canciones que tienen letra, llama a Nova con un prompt <b>solo de mood</b>: género + un fragmento de ~600 caracteres de la letra (estrofa y coro). La letra no se muestra ni se publica en ningún lado.</li>
+        <li>Guarda los moods corregidos en <code>jyj-musica-refinado</code>, bajo el identificador del trabajo.</li>
+        <li>La página consulta <code>GET /refinar/{trabajo}</code> cada 5 segundos, aplica los moods que cambiaron y actualiza la barra: «Afinando el mood con las letras: X con letra, Y moods corregidos».</li>
+        <li>Si un mensaje falla (por ejemplo, Bedrock no responde), SQS lo vuelve a entregar más tarde. Tras 3 intentos lo aparta en la <b>cola de errores (DLQ)</b> para revisarlo, sin bloquear el resto. Si LRCLIB está caído, las canciones quedan con su mood inicial: la app sigue funcionando, con menos precisión.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div class="letra">F</div>
+    <div>
+      <h3>Crear las playlists en Spotify</h3>
+      <div class="ruta">Navegador → <span>Spotify Web API</span></div>
+      <ol class="pasos">
+        <li>El usuario marca los grupos que quiere (o «Marcar todos») y pulsa «Crear playlists».</li>
+        <li>Por cada grupo, la página crea una playlist privada con <code>POST /me/playlists</code>, por ejemplo «Rock / Melancólica (Ánimo)», y le agrega las canciones con <code>POST /playlists/{id}/items</code> de a 100.</li>
+        <li>Al terminar muestra un enlace para abrir cada playlist en Spotify. Si el afinado sigue en curso, las playlists usan el mood que cada canción tenga en ese momento.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. SEGURIDAD ================= -->
+<section style="margin-top:8mm">
+  <h2>5. Seguridad</h2>
+  <table>
+    <tr><th style="width:30%">Medida</th><th>Detalle</th></tr>
+    <tr><td>OAuth con PKCE</td><td>Inicio de sesión sin contraseña de cliente. El identificador de la app es público por diseño, y el código secreto de cada inicio de sesión vive solo en el navegador.</td></tr>
+    <tr><td>El token de Spotify no pasa por AWS</td><td>Las Lambdas solo reciben título, artista, álbum, año y género. Si AWS se viera comprometido, no habría credenciales de usuarios que robar.</td></tr>
+    <tr><td>IAM con mínimo privilegio</td><td>Cada Lambda tiene su propio rol. Pueden invocar solo Nova Micro y Nova Lite. La API solo puede encolar y consultar resultados. El worker solo puede leer su cola y escribir sus dos tablas.</td></tr>
+    <tr><td>CORS cerrado</td><td>La API solo acepta peticiones del origen del bucket. Se comprobó que un origen ajeno no recibe autorización.</td></tr>
+    <tr><td>S3 casi privado</td><td>La política del bucket solo hace públicos <code>index.html</code> y <code>config.js</code>. Pedir la raíz del bucket devuelve 403.</td></tr>
+    <tr><td>Validación de entrada</td><td>La Lambda limita el tamaño de los lotes y de los textos, valida el formato del identificador de trabajo y nunca devuelve géneros o moods fuera de las listas.</td></tr>
+    <tr><td>Sin XSS en la página</td><td>Los nombres de canciones y artistas, que vienen de terceros, se insertan como texto y nunca como HTML.</td></tr>
+    <tr><td>Control de gasto</td><td>Límite de peticiones en API Gateway y límite de tokens de salida en cada llamada a Nova.</td></tr>
+  </table>
+
+</section>
+<section style="margin-top:8mm">
+  <h2>6. Alta disponibilidad y manejo de errores</h2>
+  <p>Todo corre en <b>us-east-1</b> con servicios administrados que ya reparten su trabajo en varias zonas de disponibilidad (AZ), sin configurar nada. La diferencia con el Quiz 1 (ALB + Auto Scaling con dos EC2) es que aquí no hay instancias que mantener ni capacidad mínima encendida.</p>
+  <table>
+    <tr><th style="width:24%">Capa</th><th>Cómo resiste fallas</th></tr>
+    <tr><td>S3</td><td>Guarda los objetos en al menos 3 AZ: 99,99 % de disponibilidad y 99,999999999 % de durabilidad.</td></tr>
+    <tr><td>API Gateway y Lambda</td><td>Regionales y multi-AZ. Las Lambdas no guardan estado, así que cualquier ejecución atiende cualquier lote.</td></tr>
+    <tr><td>Bedrock</td><td>El <i>inference profile</i> reparte entre 3 regiones. Si Nova Micro se satura, la Lambda pasa a Nova Lite.</td></tr>
+    <tr><td>SQS + DLQ</td><td>Si el worker falla, el mensaje no se pierde: vuelve a la cola tras el <i>visibility timeout</i> (540 s, 6 veces el timeout del worker). Tras 3 intentos va a la DLQ.</td></tr>
+    <tr><td>DynamoDB</td><td>Regional y multi-AZ, con datos replicados en 3 AZ.</td></tr>
+    <tr><td>Navegador</td><td>Reintentos con esperas crecientes, renovación del token de Spotify y lotes fallidos reintentables. El afinado se detiene con aviso si no avanza en 5 minutos.</td></tr>
+    <tr><td>Servicios externos</td><td>Si LRCLIB falla, se mantiene el mood inicial. Si Spotify limita, se respeta su tiempo de espera.</td></tr>
+  </table>
+</section>
+
+<!-- ================= 7. COSTOS ================= -->
+<section class="seccion">
+  <h2>7. Costos</h2>
+  <p>Precios on-demand de us-east-1. Todos se verificaron el 31/10/2026 con la <b>API de precios de AWS</b> (<code>aws pricing get-products</code>), la misma fuente de datos de la AWS Pricing Calculator.</p>
+  <table>
+    <tr><th>Servicio</th><th>Precio</th></tr>
+    <tr><td>Nova Micro</td><td>US$0,035 por millón de tokens de entrada · US$0,14 por millón de salida</td></tr>
+    <tr><td>Nova Lite (respaldo)</td><td>US$0,06 por millón de entrada · US$0,24 por millón de salida</td></tr>
+    <tr><td>Lambda</td><td>US$0,20 por millón de invocaciones · US$0,0000166667 por GB-segundo</td></tr>
+    <tr><td>API Gateway HTTP</td><td>US$1,00 por millón de peticiones</td></tr>
+    <tr><td>SQS (FIFO)</td><td>US$0,50 por millón de peticiones (el primer millón al mes es gratis)</td></tr>
+    <tr><td>DynamoDB on-demand</td><td>US$0,625 por millón de escrituras · US$0,125 por millón de lecturas</td></tr>
+    <tr><td>S3 y CloudWatch Logs</td><td>US$0,023 por GB al mes · US$0,50 por GB de logs</td></tr>
+  </table>
+
+  <h3>Medido: clasificación inicial de una biblioteca real (1.362 canciones, CloudWatch)</h3>
+  <table>
+    <tr><th>Versión del prompt</th><th class="num">Tokens entrada</th><th class="num">Tokens salida</th><th class="num">Costo Bedrock</th><th class="num">Por 1.000 canciones</th></tr>
+    <tr><td>v1: título y artista</td><td class="num">21.437</td><td class="num">20.240</td><td class="num">US$0,0036</td><td class="num">US$0,0026</td></tr>
+    <tr><td>v2: definiciones, ejemplos, álbum y año</td><td class="num">45.442</td><td class="num">20.432</td><td class="num">US$0,0045</td><td class="num">US$0,0033</td></tr>
+  </table>
+  <p>El prompt v2 duplica los tokens de entrada, pero el costo solo sube un 25 %: lo que más pesa son los tokens de salida, que cuestan 4 veces más. Cada lote tardó entre 2,1 y 4,3 s y la Lambda usó 88 MB de 256.</p>
+
+  <h3>Estimado: afinado con letras (1.362 canciones, primera vez)</h3>
+  <table>
+    <tr><th>Servicio</th><th>Cálculo</th><th class="num">USD</th></tr>
+    <tr><td>Bedrock Nova Micro</td><td>~137 mensajes × ~2.350 tokens de entrada + ~70 de salida</td><td class="num">≈ 0,012</td></tr>
+    <tr><td>Lambda worker</td><td>~137 × ~7 s × 0,25 GB ≈ 240 GB-s (la espera de red también se cobra)</td><td class="num">≈ 0,004</td></tr>
+    <tr><td>DynamoDB</td><td>~2.700 escrituras + lecturas por lote</td><td class="num">≈ 0,002</td></tr>
+    <tr><td>SQS + API (consultas cada 5 s)</td><td>~300 mensajes + ~150 consultas</td><td class="num">&lt; 0,001</td></tr>
+    <tr><td colspan="2"><b>Total</b></td><td class="num"><b>≈ 0,018</b></td></tr>
+  </table>
+
+  <h3>Proyección mensual</h3>
+  <table>
+    <tr><th>Escenario</th><th class="num">Costo aproximado</th></tr>
+    <tr><td>Demo: 5 usuarios × 4 análisis al mes, con afinado</td><td class="num">≈ US$0,45 / mes</td></tr>
+    <tr><td>Hipotético: 10.000 usuarios × 1 análisis al mes (1.000 canciones c/u, con afinado)</td><td class="num">≈ US$170 / mes</td></tr>
+    <tr><td>Sin uso (costo fijo)</td><td class="num">≈ US$0,26 / mes*</td></tr>
+  </table>
+  <div class="nota">* Mientras la cola existe, Lambda la consulta continuamente aunque no haya trabajo (~650.000 peticiones al mes). En una cuenta normal lo cubre el primer millón gratis de SQS. El resto de servicios no cobra nada sin tráfico, salvo unos centavos por los ~30 KB guardados en S3.</div>
+  <div class="nota morada"><b>Lo que más pesa es Bedrock, y dentro de Bedrock los tokens de salida.</b> Por eso la salida usa números en vez de ids, el afinado pide solo el mood (~6 tokens por canción en vez de ~15) y la caché de letras evita repetir el trabajo de LRCLIB.</div>
+</section>
+
+<!-- ================= 8. TERRAFORM ================= -->
+<section style="margin-top:8mm">
+  <h2>8. Infraestructura como código (Terraform)</h2>
+  <p>Toda la infraestructura (30 recursos) está en <code>poli-nube-20262/agrupador-musica/infra</code>. Con un solo comando se crea o se borra todo.</p>
+  <table>
+    <tr><th style="width:30%">Grupo</th><th>Recursos</th></tr>
+    <tr><td>Frontend</td><td>Bucket S3, bloqueo de acceso público, política de lectura de 2 archivos, objetos <code>index.html</code> y <code>config.js</code></td></tr>
+    <tr><td>Lambdas</td><td>2 funciones (un solo zip), 2 roles IAM con sus políticas, 2 grupos de logs</td></tr>
+    <tr><td>API</td><td>HTTP API con CORS, integración, 3 rutas, stage con límite de peticiones y logs de acceso, permiso para invocar la Lambda</td></tr>
+    <tr><td>Afinado</td><td>Cola SQS FIFO, DLQ, conexión cola → worker, 2 tablas DynamoDB con TTL</td></tr>
+  </table>
+  <ul>
+    <li><b>Estado remoto:</b> el estado de Terraform vive en el bucket S3 <code>jyj-reto-tfstate-497502378363</code> (reutilizado del reto anterior) con <code>use_lockfile</code>. Si los dos integrantes ejecutan Terraform a la vez, el segundo recibe un error de bloqueo en lugar de pisar el estado.</li>
+    <li><b>Valores generados:</b> la URL de la API solo existe después de crearla, así que Terraform la escribe en <code>config.js</code>. La página no tiene URLs fijas en el código.</li>
+    <li><b>Permisos de Bedrock calculados:</b> la política se arma con las 2 combinaciones de modelo y las 3 regiones del <i>inference profile</i>.</li>
+  </ul>
+  <pre><code>cd agrupador-musica/infra
+echo 'spotify_client_id = "…"' &gt; terraform.tfvars   # identificador de la app en Spotify
+terraform init      # descarga providers y conecta el estado remoto
+terraform apply     # crea o actualiza los 30 recursos
+terraform destroy   # borra todo después de la exposición</code></pre>
+
+  <h3>Pruebas automáticas</h3>
+  <p>29 pruebas con pytest, sin tocar AWS ni internet. Bedrock se simula con botocore Stubber; SQS y DynamoDB con moto; LRCLIB con respuestas falsas. Cubren:</p>
+  <ul>
+    <li>Clasificación correcta y valores inventados por el modelo.</li>
+    <li>JSON roto, el respaldo a Nova Lite y la caída de los dos modelos.</li>
+    <li>Validación de entradas.</li>
+    <li>El reparto en mensajes de 10 con un solo grupo.</li>
+    <li>La caché de letras, los reintentos ante «servidor ocupado» y la elección de la versión por duración.</li>
+  </ul>
+
+  <h2 style="margin-top:9mm">9. Limitaciones y mejoras futuras</h2>
+  <table>
+    <tr><th style="width:34%">Limitación</th><th>Mejora posible</th></tr>
+    <tr><td>El mood es una inferencia: Nova no escucha el audio, y no todas las canciones tienen letra en LRCLIB</td><td>Usar Nova Lite con la portada del álbum (es multimodal), o una fuente de letras con más cobertura</td></tr>
+    <tr><td>El afinado tarda ~12 min la primera vez por el límite de LRCLIB</td><td>La caché lo acelera en los siguientes análisis. Se podría precargar la caché con canciones populares</td></tr>
+    <tr><td>Spotify en modo desarrollo: máximo 5 usuarios y el dueño necesita Premium</td><td>Pedir a Spotify cuota extendida (requiere una organización registrada)</td></tr>
+    <tr><td>Cada análisis vuelve a pagar a Nova, aunque la canción ya se haya clasificado antes</td><td>Caché en DynamoDB de id → {género, mood}, compartida entre usuarios</td></tr>
+    <tr><td>Una sola región para la API</td><td>Duplicar API y Lambdas en us-west-2 con Route 53, y poner CloudFront delante de S3 (caché, dominio propio, WAF)</td></tr>
+    <tr><td>La página consulta resultados cada 5 s</td><td>WebSocket API de API Gateway para recibir los moods al instante</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

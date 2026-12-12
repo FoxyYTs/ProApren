@@ -1,0 +1,262 @@
+% Generado por casos.py desde los resultados reales de pytest y flutter test. No editar a mano.
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}p{0.06\linewidth}}
+\caption{Casos de prueba ejecutados}\label{tab:casos}\\
+\hline
+\textbf{ID} & \textbf{Caso} & \textbf{Archivo} & \textbf{Res.} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Caso} & \textbf{Archivo} & \textbf{Res.} \\
+\hline
+\endhead
+CP-AUT-01 & Registro crea un ciudadano & \texttt{test\_api.py} & Pasa \\
+CP-AUT-02 & Registro ignora un rol enviado por el cliente & \texttt{test\_api.py} & Pasa \\
+CP-AUT-03 & Registro rechaza contrasenas debiles (123) & \texttt{test\_api.py} & Pasa \\
+CP-AUT-04 & Registro rechaza contrasenas debiles (maria1234) & \texttt{test\_api.py} & Pasa \\
+CP-AUT-05 & Registro rechaza contrasenas debiles (password) & \texttt{test\_api.py} & Pasa \\
+CP-AUT-06 & Registro rechaza correo repetido & \texttt{test\_api.py} & Pasa \\
+CP-AUT-07 & Registro tiene limite de intentos & \texttt{test\_api.py} & Pasa \\
+CP-AUT-08 & Login devuelve tokens con el rol & \texttt{test\_api.py} & Pasa \\
+CP-AUT-09 & Login con clave incorrecta & \texttt{test\_api.py} & Pasa \\
+CP-AUT-10 & Refresh renueva el acceso & \texttt{test\_api.py} & Pasa \\
+CP-AUT-11 & Token real autentica las peticiones & \texttt{test\_api.py} & Pasa \\
+CP-AUT-12 & Yo exige sesion & \texttt{test\_api.py} & Pasa \\
+CP-AUT-13 & Municipios es publico y filtra por departamento & \texttt{test\_api.py} & Pasa \\
+CP-AUT-14 & Municipios no se modifica por la api & \texttt{test\_api.py} & Pasa \\
+CP-AUT-15 & Geometria de municipios es geojson simplificado & \texttt{test\_api.py} & Pasa \\
+CP-AUT-16 & Simulacro no guarda nada & \texttt{test\_cargar\_municipios.py} & Pasa \\
+CP-AUT-17 & Carga todos con codigo y poligono & \texttt{test\_cargar\_municipios.py} & Pasa \\
+CP-AUT-18 & Un punto cae en su municipio & \texttt{test\_cargar\_municipios.py} & Pasa \\
+CP-AUT-19 & Municipios con el mismo nombre quedan en su departamento & \texttt{test\_cargar\_municipios.py} & Pasa \\
+CP-AUT-20 & Cornare tiene sus 26 municipios & \texttt{test\_cargar\_municipios.py} & Pasa \\
+CP-AUT-21 & Repetir la carga no duplica y completa filas manuales & \texttt{test\_cargar\_municipios\_idempotente.py} & Pasa \\
+CP-AUT-22 & Rol por defecto es staff & \texttt{test\_models.py} & Pasa \\
+CP-AUT-23 & Metodos de rol & \texttt{test\_models.py} & Pasa \\
+CP-AUT-24 & Municipio unico por departamento & \texttt{test\_models.py} & Pasa \\
+CP-AUT-25 & Mismo nombre en otro departamento es valido & \texttt{test\_models.py} & Pasa \\
+CP-AUT-26 & Entidad tiene jurisdiccion por municipios & \texttt{test\_models.py} & Pasa \\
+CP-SAT-01 & Focos es publico y expone coordenadas & \texttt{test\_api.py} & Pasa \\
+CP-SAT-02 & Por defecto solo las ultimas 48 horas & \texttt{test\_api.py} & Pasa \\
+CP-SAT-03 & Rango explicito de fechas & \texttt{test\_api.py} & Pasa \\
+CP-SAT-04 & Rango mayor a 31 dias se rechaza & \texttt{test\_api.py} & Pasa \\
+CP-SAT-05 & Parametros invalidos devuelven 400 (desde=ayer) & \texttt{test\_api.py} & Pasa \\
+CP-SAT-06 & Parametros invalidos devuelven 400 (fuente=OTRA) & \texttt{test\_api.py} & Pasa \\
+CP-SAT-07 & Parametros invalidos devuelven 400 (bbox=1,2,3) & \texttt{test\_api.py} & Pasa \\
+CP-SAT-08 & Parametros invalidos devuelven 400 (bbox=a,b,c,d) & \texttt{test\_api.py} & Pasa \\
+CP-SAT-09 & Filtro por fuente & \texttt{test\_api.py} & Pasa \\
+CP-SAT-10 & Filtro por bbox & \texttt{test\_api.py} & Pasa \\
+CP-SAT-11 & Los focos vienen paginados & \texttt{test\_api.py} & Pasa \\
+CP-SAT-12 & Focos no se escribe por la api & \texttt{test\_api.py} & Pasa \\
+CP-SAT-13 & Ultimo devuelve la fecha del foco mas reciente & \texttt{test\_api.py} & Pasa \\
+CP-SAT-14 & Ultimo sin focos devuelve null & \texttt{test\_api.py} & Pasa \\
+CP-SAT-15 & Sincronizar persiste focos nuevos & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-16 & Sincronizar no duplica en segunda corrida & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-17 & Descargar historico recorre ventanas y es idempotente & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-18 & Inpe sincronizar persiste y no duplica & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-19 & Inpe sincronizar pagina hasta agotar & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-20 & Parsear fila firms contra datos reales & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-21 & Parsear fila firms acq time sin padding (58) & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-22 & Parsear fila firms acq time sin padding (622) & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-23 & Parsear fila firms acq time sin padding (1345) & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-24 & Parsear fila firms acq time sin padding (0000) & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-25 & Descargar csv detecta map key invalida & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-26 & Ventanas de dias parte en bloques de cinco & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-27 & Ventanas de dias un solo dia & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-28 & Ventanas de dias rechaza rango invertido & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-29 & Url historica incluye sensor y fecha & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-30 & Parsear feature inpe contra datos reales & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-31 & Parsear feature inpe frp nulo & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-32 & Params inpe filtra por pais y fecha & \texttt{test\_clientes.py} & Pasa \\
+CP-SAT-33 & Simulacro no borra nada & \texttt{test\_depurar.py} & Pasa \\
+CP-SAT-34 & Ejecutar borra solo los de firms fuera de colombia & \texttt{test\_depurar.py} & Pasa \\
+CP-SAT-35 & Es idempotente & \texttt{test\_depurar.py} & Pasa \\
+CP-SAT-36 & Puntos dentro de colombia (Bogotá) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-37 & Puntos dentro de colombia (Rionegro) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-38 & Puntos dentro de colombia (Cúcuta (frontera)) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-39 & Puntos dentro de colombia (Leticia (Amazonas)) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-40 & Puntos dentro de colombia (Riohacha (costa)) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-41 & Puntos dentro de colombia (Tumaco (Pacífico)) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-42 & Puntos fuera de colombia (Caracas) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-43 & Puntos fuera de colombia (Llanos venezolanos) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-44 & Puntos fuera de colombia (Maracaibo) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-45 & Puntos fuera de colombia (Quito) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-46 & Puntos fuera de colombia (Manaos (Brasil)) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-47 & Puntos fuera de colombia (Ciudad de Panamá) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-48 & Puntos fuera de colombia (Mar Caribe abierto) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-49 & Puntos fuera de colombia (Océano Pacífico abierto) & \texttt{test\_geografia.py} & Pasa \\
+CP-SAT-50 & Reportes cercanos incluye los del radio & \texttt{test\_models.py} & Pasa \\
+CP-SAT-51 & Reportes cercanos compara ubicacion del incendio no del usuario & \texttt{test\_models.py} & Pasa \\
+CP-SAT-52 & Reportes cercanos respeta el radio & \texttt{test\_models.py} & Pasa \\
+CP-SAT-53 & Sincronizar focos reporta nuevos por fuente & \texttt{test\_tasks.py} & Pasa \\
+CP-SAT-54 & Sincronizar focos una fuente caida no bloquea a las demas & \texttt{test\_tasks.py} & Pasa \\
+CP-SAT-55 & Sincronizar focos solo evalua los focos nuevos & \texttt{test\_tasks.py} & Pasa \\
+CP-HIS-01 & Contar por celdas agrega los pixeles de deforestacion & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-02 & Cargar periodo asigna hectareas a cada municipio & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-03 & Repetir la carga reemplaza el periodo & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-04 & Hash distinto aborta sin cargar & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-05 & Comando & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-06 & Raster sin deforestacion no cuenta nada & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-07 & Otra proyeccion se rechaza & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-08 & Descarga el raster y verifica el hash & \texttt{test\_ideam.py} & Pasa \\
+CP-HIS-09 & Crea registro con poligono & \texttt{test\_models.py} & Pasa \\
+CP-HIS-10 & Hectareas y municipio son opcionales & \texttt{test\_models.py} & Pasa \\
+CP-HIS-11 & Sincronizar guarda con municipio y es idempotente & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-12 & Pagina hasta recibir una pagina incompleta & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-13 & Api filtra por anio y municipio & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-14 & Api agrega por municipio & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-15 & Comando resume la carga por anio & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-16 & Capa historica de incendios y deforestacion & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-17 & Parsear completa el cero inicial del codigo dane & \texttt{test\_ungrd.py} & Pasa \\
+CP-HIS-18 & Parsear codigo cero y hectareas con coma & \texttt{test\_ungrd.py} & Pasa \\
+CP-REC-01 & Sin corridas devuelve lista vacia & \texttt{test\_api.py} & Pasa \\
+CP-REC-02 & Solo muestra la corrida mas reciente & \texttt{test\_api.py} & Pasa \\
+CP-REC-03 & La geometria sale como geojson & \texttt{test\_api.py} & Pasa \\
+CP-REC-04 & Filtro por puntaje minimo & \texttt{test\_api.py} & Pasa \\
+CP-REC-05 & Por defecto muestra el primer mes y filtra por mes & \texttt{test\_api.py} & Pasa \\
+CP-REC-06 & Meses lista los meses y las metricas de la corrida & \texttt{test\_api.py} & Pasa \\
+CP-REC-07 & Corrida aprende la temporada y guarda tres meses & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-08 & Comando y tarea crean una corrida & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-09 & Las variables no ven meses posteriores a t menos h (1) & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-10 & Las variables no ven meses posteriores a t menos h (2) & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-11 & Las variables no ven meses posteriores a t menos h (3) & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-12 & Los meses futuros quedan sin etiqueta & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-13 & Metricas sin las dos clases no se calculan & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-14 & La malla cubre colombia y nada mas & \texttt{test\_modelo.py} & Pasa \\
+CP-REC-15 & Corrida conserva historial de zonas por corrida & \texttt{test\_models.py} & Pasa \\
+CP-REC-16 & Zonas ordenadas por puntaje descendente & \texttt{test\_models.py} & Pasa \\
+CP-REC-17 & Borrar corrida borra sus zonas & \texttt{test\_models.py} & Pasa \\
+CP-REC-18 & Fecha de ejecucion por defecto & \texttt{test\_models.py} & Pasa \\
+CP-REC-19 & Una celda toca todos los municipios que intersecta & \texttt{test\_validacion.py} & Pasa \\
+CP-REC-20 & Validar contra ungrd & \texttt{test\_validacion.py} & Pasa \\
+CP-REC-21 & Comando guarda el json & \texttt{test\_validacion.py} & Pasa \\
+CP-REC-22 & Agregado es la probabilidad de al menos una deteccion & \texttt{test\_validacion.py} & Pasa \\
+CP-REP-01 & Ciudadano crea un reporte & \texttt{test\_api.py} & Pasa \\
+CP-REP-02 & El ciudadano no puede fijar estado ni validador & \texttt{test\_api.py} & Pasa \\
+CP-REP-03 & La foto es obligatoria & \texttt{test\_api.py} & Pasa \\
+CP-REP-04 & Un archivo que no es imagen se rechaza & \texttt{test\_api.py} & Pasa \\
+CP-REP-05 & Foto demasiado grande & \texttt{test\_api.py} & Pasa \\
+CP-REP-06 & Coordenadas fuera de rango (latitud incendio) & \texttt{test\_api.py} & Pasa \\
+CP-REP-07 & Coordenadas fuera de rango (longitud usuario) & \texttt{test\_api.py} & Pasa \\
+CP-REP-08 & Anonimo no puede reportar & \texttt{test\_api.py} & Pasa \\
+CP-REP-09 & Solo un ciudadano crea reportes (administrador) & \texttt{test\_api.py} & Pasa \\
+CP-REP-10 & Solo un ciudadano crea reportes (staff) & \texttt{test\_api.py} & Pasa \\
+CP-REP-11 & Ciudadano solo ve sus reportes & \texttt{test\_api.py} & Pasa \\
+CP-REP-12 & Administrador ve todos y filtra por estado & \texttt{test\_api.py} & Pasa \\
+CP-REP-13 & Staff consulta todos los reportes en solo lectura & \texttt{test\_api.py} & Pasa \\
+CP-REP-14 & Staff no puede validar ni rechazar & \texttt{test\_api.py} & Pasa \\
+CP-REP-15 & Administrador valida un reporte & \texttt{test\_api.py} & Pasa \\
+CP-REP-16 & Administrador rechaza un reporte & \texttt{test\_api.py} & Pasa \\
+CP-REP-17 & No se resuelve dos veces & \texttt{test\_api.py} & Pasa \\
+CP-REP-18 & Un ciudadano no puede validar ni siquiera el suyo & \texttt{test\_api.py} & Pasa \\
+CP-REP-19 & Administrador solo ve los reportes de su jurisdiccion & \texttt{test\_api.py} & Pasa \\
+CP-REP-20 & La jurisdiccion usa la ubicacion del incendio no la del usuario & \texttt{test\_api.py} & Pasa \\
+CP-REP-21 & Administrador no valida fuera de su jurisdiccion & \texttt{test\_api.py} & Pasa \\
+CP-REP-22 & Administrador sin entidad ve todos & \texttt{test\_api.py} & Pasa \\
+CP-REP-23 & Reporte nuevo queda pendiente & \texttt{test\_models.py} & Pasa \\
+CP-REP-24 & Administrador valida & \texttt{test\_models.py} & Pasa \\
+CP-REP-25 & Administrador rechaza & \texttt{test\_models.py} & Pasa \\
+CP-REP-26 & Solo un administrador puede resolver (ciudadano) & \texttt{test\_models.py} & Pasa \\
+CP-REP-27 & Solo un administrador puede resolver (staff) & \texttt{test\_models.py} & Pasa \\
+CP-REP-28 & No se resuelve dos veces & \texttt{test\_models.py} & Pasa \\
+CP-REP-29 & Distancia reportada un grado de latitud son 111 km & \texttt{test\_models.py} & Pasa \\
+CP-REP-30 & Distancia cero si coinciden & \texttt{test\_models.py} & Pasa \\
+CP-REP-31 & No se puede borrar un ciudadano con reportes & \texttt{test\_models.py} & Pasa \\
+CP-ALE-01 & Alertas exige sesion & \texttt{test\_api.py} & Pasa \\
+CP-ALE-02 & Cualquier usuario autenticado las consulta (ciudadano) & \texttt{test\_api.py} & Pasa \\
+CP-ALE-03 & Cualquier usuario autenticado las consulta (administrador) & \texttt{test\_api.py} & Pasa \\
+CP-ALE-04 & Cualquier usuario autenticado las consulta (staff) & \texttt{test\_api.py} & Pasa \\
+CP-ALE-05 & Filtro por tipo & \texttt{test\_api.py} & Pasa \\
+CP-ALE-06 & Alertas no se crean por la api & \texttt{test\_api.py} & Pasa \\
+CP-ALE-07 & Alerta guarda el disparador y el foco & \texttt{test\_models.py} & Pasa \\
+CP-ALE-08 & Asociar reporte registra disparador y fecha & \texttt{test\_models.py} & Pasa \\
+CP-ALE-09 & Es disparador por defecto es falso & \texttt{test\_models.py} & Pasa \\
+CP-ALE-10 & Un reporte no se asocia dos veces a la misma alerta & \texttt{test\_models.py} & Pasa \\
+CP-ALE-11 & Alerta sin foco es valida & \texttt{test\_models.py} & Pasa \\
+CP-ALE-12 & Foco nuevo crea alerta satelital & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-13 & Focos cercanos se agrupan en una sola alerta & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-14 & Agrupacion satelital vence a las 24 horas & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-15 & Foco viirs de confianza baja no alerta & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-16 & Reporte a 9 km de un foco reciente coincide & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-17 & Reporte a 11 km no coincide & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-18 & Foco de hace dos dias no cuenta como activo & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-19 & Se compara contra la ubicacion del incendio no la del usuario & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-20 & Segundo reporte del mismo foco corrobora la alerta & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-21 & Tres ciudadanos distintos disparan acumulacion & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-22 & Tres reportes del mismo ciudadano no acumulan & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-23 & Reportes de hace mas de una hora no acumulan & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-24 & Reportes rechazados no acumulan & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-25 & Cuarto reporte se suma a la acumulacion existente & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-26 & Validacion manual crea alerta con el reporte & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-27 & Crear alerta programa el despacho & \texttt{test\_motor.py} & Pasa \\
+CP-ALE-28 & Simulacion dispara las 4 condiciones y se limpia & \texttt{test\_simular.py} & Pasa \\
+CP-ALE-29 & Limpiar no toca a un usuario real con el prefijo demo & \texttt{test\_simular.py} & Pasa \\
+CP-NOT-01 & Exige sesion & \texttt{test\_api.py} & Pasa \\
+CP-NOT-02 & Cada usuario ve solo las suyas & \texttt{test\_api.py} & Pasa \\
+CP-NOT-03 & Marcar como leida & \texttt{test\_api.py} & Pasa \\
+CP-NOT-04 & Marcar leida es idempotente & \texttt{test\_api.py} & Pasa \\
+CP-NOT-05 & No se marca la de otro usuario & \texttt{test\_api.py} & Pasa \\
+CP-NOT-06 & Ruteo por tipo de alerta (deteccion satelital) & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-07 & Ruteo por tipo de alerta (coincidencia geografica) & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-08 & Ruteo por tipo de alerta (validacion manual) & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-09 & Ruteo por tipo de alerta (acumulacion reportes) & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-10 & Envio fallido queda registrado & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-11 & Reintento no repite canales ya enviados & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-12 & Telegram sin token no envia nada & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-13 & Telegram envia el mensaje al canal & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-14 & Telegram caido no rompe el despacho & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-15 & Tarea sin token no reintenta & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-16 & Tarea reintenta hasta el maximo si telegram falla & \texttt{test\_despachador.py} & Pasa \\
+CP-NOT-17 & Notificacion nueva queda enviada & \texttt{test\_models.py} & Pasa \\
+CP-NOT-18 & Canal publico de telegram no tiene usuario & \texttt{test\_models.py} & Pasa \\
+CP-NOT-19 & Borrar la alerta borra sus notificaciones & \texttt{test\_models.py} & Pasa \\
+CP-APP-01 & AppConfig agrega la barra final a la URL base & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-02 & IniciarSesion envía usuario y contraseña a auth/token/ y devuelve los tokens & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-03 & IniciarSesion credenciales incorrectas (401) dan un mensaje en español & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-04 & IniciarSesion el límite de intentos (429) se explica al usuario & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-05 & IniciarSesion sin conexión da un mensaje de conectividad, no una excepción cruda & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-06 & IniciarSesion un error 500 no expone el cuerpo de la respuesta & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-07 & Focos listarFocos manda el rango en UTC, la fuente y la paginación & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-08 & Focos un filtro inválido (400) muestra el primer mensaje de DRF & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-09 & Focos fechaUltimoFoco devuelve null si no hay focos & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-10 & ObtenerPerfil manda el token como Bearer & \texttt{vigia\_api\_test.dart} & Pasa \\
+CP-APP-11 & Restaurar con access vigente no llama a la API & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-12 & Restaurar con access vencido y refresh válido renueva y queda autenticada & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-13 & Restaurar con refresh vencido (401) queda anónima y borra el almacén & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-14 & Restaurar sin sesión guardada queda anónima & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-15 & AccessToken renueva el access vencido y lo guarda & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-16 & AccessToken si renovar devuelve 401 cierra la sesión y propaga el error & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-17 & AccessToken sin sesión lanza 401 sin llamar a la API & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-18 & CerrarSesion borra los tokens y notifica & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-19 & RequiereSesion sin sesión muestra el login en vez del panel & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-20 & RequiereSesion con sesión muestra el panel & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-21 & RequiereSesion mientras verifica muestra un indicador de carga & \texttt{auth\_provider\_test.dart} & Pasa \\
+CP-APP-22 & Arranca en la fecha del último foco cargado y trae todas las páginas & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-23 & Con más focos que el máximo dibuja solo los primeros y lo indica & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-24 & Con truncado, el desglose por fuente suma el total y no solo lo dibujado & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-25 & Sin truncado, el desglose se cuenta en el cliente sin peticiones extra & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-26 & Cambiar la ventana recalcula el rango pedido a la API & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-27 & CambiarCorte un día anterior corta al final de ese día & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-28 & CambiarCorte el día del último foco corta en ese foco, no al final del día & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-29 & Una respuesta vieja no pisa la de una consulta más nueva & \texttt{focos\_provider\_test.dart} & Pasa \\
+CP-APP-30 & Oculta no pide nada; al mostrarla carga geometría, años y el último año & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-31 & La geometría se pide una sola vez aunque cambien indicador y año & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-32 & Una respuesta vieja no pisa la del año elegido después & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-33 & Cuantiles: cortes sin repetidos y clase de cada valor & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-34 & Etiquetas de la leyenda & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-35 & Activar Histórico apaga Predicción y al revés & \texttt{historico\_provider\_test.dart} & Pasa \\
+CP-APP-36 & Oculta no pide nada; al mostrarla carga los meses y el primero & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-37 & Cambiar de mes trae todas las páginas & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-38 & Al ocultarla el mapa deja de dibujar zonas, pero no se vuelven a pedir & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-39 & Una respuesta vieja no pisa la del mes elegido después & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-40 & Sin corridas avisa que todavía no hay predicciones & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-41 & ColorPuntaje y nombreMes & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-42 & El panel muestra el interruptor, los meses y la leyenda & \texttt{prediccion\_provider\_test.dart} & Pasa \\
+CP-APP-43 & Campos vacíos: muestra los dos errores y no llama a la API & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-44 & Usuario con caracteres no permitidos se rechaza en el cliente & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-45 & Credenciales incorrectas: mensaje amable y se limpia la contraseña & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-46 & Login correcto: guarda la sesión y abre el panel & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-47 & El registro aparece como próximo incremento, sin acción & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-48 & El botón de mostrar contraseña tiene etiqueta accesible & \texttt{login\_screen\_test.dart} & Pasa \\
+CP-APP-49 & El panel muestra los bloques del mapa de navegación, incluido Gestionar Permisos & \texttt{panel\_screen\_test.dart} & Pasa \\
+\hline
+\end{longtable}

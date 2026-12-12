@@ -1,0 +1,8 @@
+señaladas 468, con focos 372 (79.5%); concentran 47.7% de los focos
+esperadas 948, ocurridas 1418 (15.1% del país)
+0%-10%: 6886 zonas, 355 con focos (5.2%), media predicha 2.3%
+10%-30%: 1534 zonas, 438 con focos (28.6%), media predicha 17.5%
+30%-50%: 474 zonas, 248 con focos (52.3%), media predicha 39.1%
+50%-70%: 252 zonas, 172 con focos (68.3%), media predicha 58.8%
+70%-100%: 227 zonas, 205 con focos (90.3%), media predicha 82.5%
+celdas fuera del recuadro: 1

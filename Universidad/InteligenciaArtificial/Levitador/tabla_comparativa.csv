@@ -1,0 +1,4 @@
+Controlador,Promedio de error (cm),Error maximo (cm),Oscilacion promedio (cm),Tiempo de convergencia (s)
+Fuzzy (Mean of maximum),1.83,3.92,1.42,19.08
+ANN,1.63,3.81,1.74,10.56
+LR,2.04,5.37,1.93,8.94

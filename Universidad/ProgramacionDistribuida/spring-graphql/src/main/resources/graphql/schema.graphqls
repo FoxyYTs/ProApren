@@ -1,0 +1,22 @@
+type Query {
+  perfilById(id: ID): Perfil
+  perfiles: [Perfil]
+}
+
+type Mutation {
+  crearPerfil(name: String!, last_name: String!, billetera: Int!): Perfil
+  actualizarPerfil(id: ID!, name: String, last_name: String, billetera: Int): Perfil
+  eliminarPerfil(id: ID!): Boolean
+}
+
+type Perfil {
+  id: ID
+  name: String
+  last_name: String
+  billetera: Billetera
+}
+
+type Billetera {
+  id: ID
+  balance: Int
+}

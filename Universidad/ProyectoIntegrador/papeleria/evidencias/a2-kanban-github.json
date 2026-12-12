@@ -1,0 +1,830 @@
+{
+ "capturado": "2026-10-04 14:12 -05",
+ "fuente": "gh api graphql (Projects #2) + gh issue/pr list -R FoxyYTs/Vigia",
+ "proyecto": {
+  "title": "Vigía — Kanban",
+  "items": {
+   "nodes": [
+    {
+     "content": {
+      "number": 1,
+      "title": "A1 · Definición del problema, PIN y justificación",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 2,
+      "title": "A2 · Levantamiento de requisitos y definición del alcance",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 3,
+      "title": "A3 · Identificación de fuentes de datos y credenciales de APIs",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 4,
+      "title": "D1 · Modelo de datos (ER con PostGIS)",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 5,
+      "title": "D2 · Diagramas UML (clases, casos de uso, secuencia, despliegue)",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 6,
+      "title": "D3 · Mapa de navegación",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 7,
+      "title": "D4 · Diseño del modelo de recurrencia (variables, etiquetas y métricas)",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "En revisión",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 8,
+      "title": "D5 · Diseño de la interfaz de predicción y del módulo de reportes",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Por hacer",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 9,
+      "title": "I1 · Incremento 1 - Ingesta satelital: cliente NASA FIRMS",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 10,
+      "title": "I1b · Incremento 1 - Ingesta satelital: cliente INPE QUEIMADAS",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 11,
+      "title": "I1c · Incremento 1 - Ingesta histórica: clientes IDEAM y UNGRD",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Por hacer",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 12,
+      "title": "I2 · Incremento 2 - Histórico de incendios y modelo de recurrencia",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "En curso",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 13,
+      "title": "I3 · Incremento 3 - API REST, autenticación y roles",
+      "state": "CLOSED"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Hecho",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 14,
+      "title": "I4 · Incremento 4 - Motor de alertas y notificaciones (FCM y Telegram)",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 15,
+      "title": "I5 · Incremento 5 - Aplicación Flutter (mapa, reportes ciudadanos, predicción)",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "En curso",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 16,
+      "title": "I6 · Incremento 6 - Panel de administración y generación de reportes",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 17,
+      "title": "V1 · Plan de pruebas por módulo",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 18,
+      "title": "V2 · Pruebas unitarias y de integración con pytest (continuas por incremento)",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "En curso",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 19,
+      "title": "V3 · Simulación de escenarios de alerta con datos de prueba",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 20,
+      "title": "C1 · Manual técnico",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 21,
+      "title": "C2 · Póster para el Encuentro de Ingeniería",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 22,
+      "title": "C3 · Preparación de la sustentación final",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "content": {
+      "number": 27,
+      "title": "I5b · Fotos de reportes ciudadanos: captura en vivo, compresión y retención",
+      "state": "OPEN"
+     },
+     "fieldValues": {
+      "nodes": [
+       {},
+       {},
+       {},
+       {
+        "name": "Backlog",
+        "field": {
+         "name": "Status"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "issues": [
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 27,
+   "state": "OPEN",
+   "title": "I5b · Fotos de reportes ciudadanos: captura en vivo, compresión y retención"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtEGA",
+     "name": "fase: Cierre",
+     "description": "",
+     "color": "c5def5"
+    }
+   ],
+   "number": 22,
+   "state": "OPEN",
+   "title": "C3 · Preparación de la sustentación final"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtEGA",
+     "name": "fase: Cierre",
+     "description": "",
+     "color": "c5def5"
+    }
+   ],
+   "number": 21,
+   "state": "OPEN",
+   "title": "C2 · Póster para el Encuentro de Ingeniería"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtEGA",
+     "name": "fase: Cierre",
+     "description": "",
+     "color": "c5def5"
+    }
+   ],
+   "number": 20,
+   "state": "OPEN",
+   "title": "C1 · Manual técnico"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtDgg",
+     "name": "fase: Verificación",
+     "description": "",
+     "color": "fbca04"
+    }
+   ],
+   "number": 19,
+   "state": "OPEN",
+   "title": "V3 · Simulación de escenarios de alerta con datos de prueba"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtDgg",
+     "name": "fase: Verificación",
+     "description": "",
+     "color": "fbca04"
+    }
+   ],
+   "number": 18,
+   "state": "OPEN",
+   "title": "V2 · Pruebas unitarias y de integración con pytest (continuas por incremento)"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtDgg",
+     "name": "fase: Verificación",
+     "description": "",
+     "color": "fbca04"
+    }
+   ],
+   "number": 17,
+   "state": "OPEN",
+   "title": "V1 · Plan de pruebas por módulo"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 16,
+   "state": "OPEN",
+   "title": "I6 · Incremento 6 - Panel de administración y generación de reportes"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 15,
+   "state": "OPEN",
+   "title": "I5 · Incremento 5 - Aplicación Flutter (mapa, reportes ciudadanos, predicción)"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 14,
+   "state": "OPEN",
+   "title": "I4 · Incremento 4 - Motor de alertas y notificaciones (FCM y Telegram)"
+  },
+  {
+   "closedAt": "2026-09-24T00:55:01Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 13,
+   "state": "CLOSED",
+   "title": "I3 · Incremento 3 - API REST, autenticación y roles"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 12,
+   "state": "OPEN",
+   "title": "I2 · Incremento 2 - Histórico de incendios y modelo de recurrencia"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 11,
+   "state": "OPEN",
+   "title": "I1c · Incremento 1 - Ingesta histórica: clientes IDEAM y UNGRD"
+  },
+  {
+   "closedAt": "2026-09-23T22:10:34Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 10,
+   "state": "CLOSED",
+   "title": "I1b · Incremento 1 - Ingesta satelital: cliente INPE QUEIMADAS"
+  },
+  {
+   "closedAt": "2026-09-23T16:40:09Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtCmA",
+     "name": "fase: Implementación",
+     "description": "",
+     "color": "1d76db"
+    }
+   ],
+   "number": 9,
+   "state": "CLOSED",
+   "title": "I1 · Incremento 1 - Ingesta satelital: cliente NASA FIRMS"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtBzA",
+     "name": "fase: Diseño",
+     "description": "",
+     "color": "5319e7"
+    }
+   ],
+   "number": 8,
+   "state": "OPEN",
+   "title": "D5 · Diseño de la interfaz de predicción y del módulo de reportes"
+  },
+  {
+   "closedAt": null,
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtBzA",
+     "name": "fase: Diseño",
+     "description": "",
+     "color": "5319e7"
+    }
+   ],
+   "number": 7,
+   "state": "OPEN",
+   "title": "D4 · Diseño del modelo de recurrencia (variables, etiquetas y métricas)"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:55Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtBzA",
+     "name": "fase: Diseño",
+     "description": "",
+     "color": "5319e7"
+    }
+   ],
+   "number": 6,
+   "state": "CLOSED",
+   "title": "D3 · Mapa de navegación"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:50Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtBzA",
+     "name": "fase: Diseño",
+     "description": "",
+     "color": "5319e7"
+    }
+   ],
+   "number": 5,
+   "state": "CLOSED",
+   "title": "D2 · Diagramas UML (clases, casos de uso, secuencia, despliegue)"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:45Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtBzA",
+     "name": "fase: Diseño",
+     "description": "",
+     "color": "5319e7"
+    }
+   ],
+   "number": 4,
+   "state": "CLOSED",
+   "title": "D1 · Modelo de datos (ER con PostGIS)"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:39Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtA-Q",
+     "name": "fase: Análisis",
+     "description": "",
+     "color": "0e8a16"
+    }
+   ],
+   "number": 3,
+   "state": "CLOSED",
+   "title": "A3 · Identificación de fuentes de datos y credenciales de APIs"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:34Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtA-Q",
+     "name": "fase: Análisis",
+     "description": "",
+     "color": "0e8a16"
+    }
+   ],
+   "number": 2,
+   "state": "CLOSED",
+   "title": "A2 · Levantamiento de requisitos y definición del alcance"
+  },
+  {
+   "closedAt": "2026-09-23T16:39:29Z",
+   "labels": [
+    {
+     "id": "LA_kwDOUTuBJc8AAAAC3vtA-Q",
+     "name": "fase: Análisis",
+     "description": "",
+     "color": "0e8a16"
+    }
+   ],
+   "number": 1,
+   "state": "CLOSED",
+   "title": "A1 · Definición del problema, PIN y justificación"
+  }
+ ],
+ "prs": [
+  {
+   "baseRefName": "develop",
+   "headRefName": "feature/filtro-colombia",
+   "mergedAt": "2026-09-24T02:03:48Z",
+   "number": 26,
+   "state": "MERGED",
+   "title": "feat(satelital): descartar los focos de FIRMS que caen fuera de Colombia"
+  },
+  {
+   "baseRefName": "feature/modelos-dominio",
+   "headRefName": "feature/api-rest-roles",
+   "mergedAt": "2026-09-24T00:51:35Z",
+   "number": 25,
+   "state": "MERGED",
+   "title": "feat(api): agregar API REST con autenticación JWT y permisos por rol"
+  },
+  {
+   "baseRefName": "develop",
+   "headRefName": "feature/modelos-dominio",
+   "mergedAt": "2026-09-24T00:51:52Z",
+   "number": 24,
+   "state": "MERGED",
+   "title": "feat(modelos): implementar los modelos de dominio pendientes y sus migraciones"
+  },
+  {
+   "baseRefName": "develop",
+   "headRefName": "feature/ingesta-inpe-historico-firms",
+   "mergedAt": "2026-09-23T22:10:33Z",
+   "number": 23,
+   "state": "MERGED",
+   "title": "Agregar ClienteInpeQueimadas, histórico de FIRMS y tarea de sincronización"
+  }
+ ]
+}

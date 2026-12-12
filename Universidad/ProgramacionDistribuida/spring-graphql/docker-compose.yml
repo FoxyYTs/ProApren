@@ -1,0 +1,17 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  app:
+    build: .
+    environment:
+      URI_DB: mongodb://mongo:27017/gql
+    ports:
+      - "8082:8080" # 8080 lo usa vigia-nginx
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:

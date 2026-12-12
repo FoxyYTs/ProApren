@@ -1,0 +1,14 @@
+mixto realim=total acciones=+-3: 0.73 6.84 0.87 7.26
+mixto realim=total acciones=+-6: 0.78 6.41 0.99 4.62
+mixto realim=total acciones=+-12: 1.08 7.23 1.65 9.12
+mixto realim=base acciones=+-3: 0.97 5.94 0.91 8.52
+mixto realim=base acciones=+-6: 0.75 3.83 0.80 8.00
+mixto realim=base acciones=+-12: 1.00 4.93 1.21 6.38
+mixto alfa=0.1: 1.00 6.66 1.06 9.44
+q_learning alfa=0.1: 5.66 nan nan nan
+mixto alfa=0.3: 0.75 3.83 0.80 8.00
+q_learning alfa=0.3: 4.60 9.05 4.27 64.22
+mixto alfa=0.5: 0.80 6.12 0.87 9.30
+q_learning alfa=0.5: 6.49 nan nan nan
+q_learning gamma=0.8: 2.74 nan nan nan
+q_learning gamma=0.95: 4.60 9.05 4.27 64.22

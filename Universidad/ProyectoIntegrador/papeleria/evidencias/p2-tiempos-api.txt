@@ -1,0 +1,4 @@
+focos/ultimo/ mediana 0.432854 p95 0.653527 max 0.872654
+focos/ mediana 0.456239 p95 0.747828 max 1.797108
+zonas-recurrentes/meses/ mediana 0.443260 p95 1.024677 max 1.929252
+historico/capa/disponible/ mediana 0.432093 p95 0.449728 max 0.451599

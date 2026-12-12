@@ -1,0 +1,465 @@
+% Generado por casos.py desde los resultados reales de pytest y flutter test. No editar a mano.
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}p{0.06\linewidth}}
+\caption{Casos de prueba ejecutados}\label{tab:casos}\\
+\hline
+\textbf{ID} & \textbf{Caso} & \textbf{Archivo} & \textbf{Res.} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Caso} & \textbf{Archivo} & \textbf{Res.} \\
+\hline
+\endhead
+CP-AUT-01 & Registro crea un ciudadano & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-02 & Registro ignora un rol enviado por el cliente & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-03 & Registro rechaza contrasenas debiles (123) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-04 & Registro rechaza contrasenas debiles (maria1234) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-05 & Registro rechaza contrasenas debiles (password) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-06 & Registro rechaza correo repetido & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-07 & Registro tiene limite de intentos & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-08 & Login devuelve tokens con el rol & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-09 & Login por la api registra el ultimo inicio de sesion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-10 & Login con clave incorrecta & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-11 & Refresh renueva el acceso & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-12 & Token real autentica las peticiones & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-13 & Yo exige sesion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-14 & Municipios es publico y filtra por departamento & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-15 & Municipios no se modifica por la api & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-16 & Geometria de municipios es geojson simplificado & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-17 & Refresh rota y logout revoca & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-18 & Login no se cachea & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-19 & X forwarded for inventado no evade el limite & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-20 & Registro exige aceptar la politica (False) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-21 & Registro exige aceptar la politica (None) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-22 & Registro guarda la version aceptada & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-23 & Eliminar cuenta anonimiza y revoca & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-AUT-24 & Simulacro no guarda nada & \texttt{test\_\allowbreak cargar\_\allowbreak municipios.py} & Pasa \\
+CP-AUT-25 & Carga todos con codigo y poligono & \texttt{test\_\allowbreak cargar\_\allowbreak municipios.py} & Pasa \\
+CP-AUT-26 & Un punto cae en su municipio & \texttt{test\_\allowbreak cargar\_\allowbreak municipios.py} & Pasa \\
+CP-AUT-27 & Municipios con el mismo nombre quedan en su departamento & \texttt{test\_\allowbreak cargar\_\allowbreak municipios.py} & Pasa \\
+CP-AUT-28 & Cornare tiene sus 26 municipios & \texttt{test\_\allowbreak cargar\_\allowbreak municipios.py} & Pasa \\
+CP-AUT-29 & Repetir la carga no duplica y completa filas manuales & \texttt{test\_\allowbreak cargar\_\allowbreak municipios\_\allowbreak idempotente.py} & Pasa \\
+CP-AUT-30 & Rol por defecto es el de menos privilegios & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-31 & Superusuario queda como staff & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-32 & Metodos de rol & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-33 & Municipio unico por departamento & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-34 & Mismo nombre en otro departamento es valido & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-35 & Entidad tiene jurisdiccion por municipios & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-AUT-36 & Staff lista y filtra usuarios & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-37 & Administrador solo ve a los administradores de su entidad & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-38 & Administrador sin entidad solo se ve a si mismo & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-39 & Staff promueve a administrador de una entidad & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-40 & Al dejar de ser administrador pierde la entidad & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-41 & Desactivar revoca las sesiones & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-42 & El resto del perfil no se toca & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-43 & Rol invalido & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-44 & Nadie se edita a si mismo ni a un superusuario & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-45 & El administrador no edita & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-46 & Put no esta permitido & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-47 & Ciudadano y anonimo no gestionan permisos & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-48 & Entidades ordenadas & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-49 & El rol staff va con el acceso al django admin & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-50 & Cambiar el rol cierra las sesiones & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-51 & Cambiar solo la entidad no cierra las sesiones & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-52 & Refrescar la sesion de una cuenta borrada da 401 & \texttt{test\_\allowbreak permisos.py} & Pasa \\
+CP-AUT-53 & La solicitud responde igual exista o no el correo & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-54 & El codigo cambia la contrasena y cierra las sesiones & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-55 & Cinco codigos errados invalidan el codigo & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-56 & Una contrasena debil no gasta el codigo & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-57 & Una cuenta recibe como maximo tres codigos por hora & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-58 & Cuenta eliminada no recibe codigo & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-59 & El correo lleva el codigo en texto y html pero no en el asunto & \texttt{test\_\allowbreak recuperacion.py} & Pasa \\
+CP-AUT-60 & Rechaza claves debiles (corta) & \texttt{test\_\allowbreak secret\_\allowbreak key.py} & Pasa \\
+CP-AUT-61 & Rechaza claves debiles (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) & \texttt{test\_\allowbreak secret\_\allowbreak key.py} & Pasa \\
+CP-AUT-62 & Rechaza claves debiles (django) & \texttt{test\_\allowbreak secret\_\allowbreak key.py} & Pasa \\
+CP-AUT-63 & Rechaza una clave publica conocida & \texttt{test\_\allowbreak secret\_\allowbreak key.py} & Pasa \\
+CP-AUT-64 & Acepta una clave aleatoria & \texttt{test\_\allowbreak secret\_\allowbreak key.py} & Pasa \\
+CP-SAT-01 & Focos es publico y expone coordenadas & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-02 & Por defecto solo las ultimas 48 horas & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-03 & Rango explicito de fechas & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-04 & Rango mayor a 31 dias se rechaza & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-05 & Parametros invalidos devuelven 400 (desde=ayer) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-06 & Parametros invalidos devuelven 400 (desde=2026) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-07 & Parametros invalidos devuelven 400 (hasta=2026) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-08 & Parametros invalidos devuelven 400 (fuente=OTRA) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-09 & Parametros invalidos devuelven 400 (bbox=1,2,3) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-10 & Parametros invalidos devuelven 400 (bbox=a,b,c,d) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-11 & Parametros invalidos devuelven 400 (bbox=nan,nan,nan,nan) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-12 & Parametros invalidos devuelven 400 (bbox=10,0,5,1) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-13 & Filtro por fuente & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-14 & Filtro por bbox & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-15 & Los focos vienen paginados & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-16 & Paginas con la misma hora no repiten ni omiten focos & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-17 & Focos no se escribe por la api & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-18 & Ultimo devuelve la fecha del foco mas reciente & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-19 & Ultimo sin focos devuelve null & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-SAT-20 & Sincronizar persiste focos nuevos & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-21 & Sincronizar no duplica en segunda corrida & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-22 & Descargar historico recorre ventanas y es idempotente & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-23 & Inpe sincronizar persiste y no duplica & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-24 & Inpe sincronizar pagina hasta agotar & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-25 & Parsear fila firms contra datos reales & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-26 & Parsear fila firms acq time sin padding (58) & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-27 & Parsear fila firms acq time sin padding (622) & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-28 & Parsear fila firms acq time sin padding (1345) & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-29 & Parsear fila firms acq time sin padding (0000) & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-30 & Sincronizar mas de 5 dias pide por ventanas & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-31 & Descargar csv detecta map key invalida & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-32 & Ventanas de dias parte en bloques de cinco & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-33 & Ventanas de dias un solo dia & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-34 & Ventanas de dias rechaza rango invertido & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-35 & Url historica incluye sensor y fecha & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-36 & Parsear feature inpe contra datos reales & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-37 & Parsear feature inpe frp nulo & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-38 & Params inpe filtra por pais y fecha & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-39 & La map key no aparece en los errores & \texttt{test\_\allowbreak clientes.py} & Pasa \\
+CP-SAT-40 & Simulacro no borra nada & \texttt{test\_\allowbreak depurar.py} & Pasa \\
+CP-SAT-41 & Ejecutar borra solo los de firms fuera de colombia & \texttt{test\_\allowbreak depurar.py} & Pasa \\
+CP-SAT-42 & Es idempotente & \texttt{test\_\allowbreak depurar.py} & Pasa \\
+CP-SAT-43 & Puntos dentro de colombia (Bogotá) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-44 & Puntos dentro de colombia (Rionegro) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-45 & Puntos dentro de colombia (Cúcuta (frontera)) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-46 & Puntos dentro de colombia (Leticia (Amazonas)) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-47 & Puntos dentro de colombia (Riohacha (costa)) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-48 & Puntos dentro de colombia (Tumaco (Pacífico)) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-49 & Puntos fuera de colombia (Caracas) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-50 & Puntos fuera de colombia (Llanos venezolanos) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-51 & Puntos fuera de colombia (Maracaibo) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-52 & Puntos fuera de colombia (Quito) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-53 & Puntos fuera de colombia (Manaos (Brasil)) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-54 & Puntos fuera de colombia (Ciudad de Panamá) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-55 & Puntos fuera de colombia (Mar Caribe abierto) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-56 & Puntos fuera de colombia (Océano Pacífico abierto) & \texttt{test\_\allowbreak geografia.py} & Pasa \\
+CP-SAT-57 & Reportes cercanos incluye los del radio & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-SAT-58 & Reportes cercanos compara ubicacion del incendio no del usuario & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-SAT-59 & Reportes cercanos respeta el radio & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-SAT-60 & Sincronizar focos reporta nuevos por fuente & \texttt{test\_\allowbreak tasks.py} & Pasa \\
+CP-SAT-61 & Sincronizar focos una fuente caida no bloquea a las demas & \texttt{test\_\allowbreak tasks.py} & Pasa \\
+CP-SAT-62 & Sincronizar focos solo evalua los focos nuevos & \texttt{test\_\allowbreak tasks.py} & Pasa \\
+CP-SAT-63 & Dias a sincronizar recupera desde el ultimo foco de la fuente & \texttt{test\_\allowbreak tasks.py} & Pasa \\
+CP-SAT-64 & Sincronizar focos pide los dias perdidos a cada fuente & \texttt{test\_\allowbreak tasks.py} & Pasa \\
+CP-HIS-01 & Contar por celdas agrega los pixeles de deforestacion & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-02 & Cargar periodo asigna hectareas a cada municipio & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-03 & Repetir la carga reemplaza el periodo & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-04 & Hash distinto aborta sin cargar & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-05 & Comando & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-06 & Raster sin deforestacion no cuenta nada & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-07 & Otra proyeccion se rechaza & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-08 & Descarga el raster y verifica el hash & \texttt{test\_\allowbreak ideam.py} & Pasa \\
+CP-HIS-09 & Crea registro con poligono & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-HIS-10 & Hectareas y municipio son opcionales & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-HIS-11 & Resumen por fuente y anio & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-HIS-12 & Resumen vacio & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-HIS-13 & Ciudadano y anonimo no ven el resumen & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-HIS-14 & Solo el staff actualiza la ungrd & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-HIS-15 & La tarea usa el cliente ungrd & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-HIS-16 & Sincronizar guarda con municipio y es idempotente & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-17 & Una fila invalida no aborta la carga & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-18 & Pagina hasta recibir una pagina incompleta & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-19 & Api filtra por anio y municipio & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-20 & Api agrega por municipio & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-21 & Comando resume la carga por anio & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-22 & Capa historica de incendios y deforestacion & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-23 & Parsear completa el cero inicial del codigo dane & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-24 & Parsear codigo cero y hectareas con coma & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-25 & Anio invalido da 400 y no 500 (10000) & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-26 & Anio invalido da 400 y no 500 (²\textbackslash\{\}u2070²\textbackslash\{\}u2074) & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-27 & Anio invalido da 400 y no 500 (1800) & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-HIS-28 & Anio invalido da 400 y no 500 (20a4) & \texttt{test\_\allowbreak ungrd.py} & Pasa \\
+CP-REC-01 & Sin corridas devuelve lista vacia & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-02 & Solo muestra la corrida mas reciente & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-03 & La geometria sale como geojson & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-04 & Filtro por puntaje minimo & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-05 & Por defecto muestra el primer mes y filtra por mes & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-06 & Meses lista los meses y las metricas de la corrida & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REC-07 & Corrida aprende la temporada y guarda tres meses & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-08 & Comando y tarea crean una corrida & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-09 & Las variables no ven meses posteriores a t menos h (1) & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-10 & Las variables no ven meses posteriores a t menos h (2) & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-11 & Las variables no ven meses posteriores a t menos h (3) & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-12 & Los meses futuros quedan sin etiqueta & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-13 & Metricas sin las dos clases no se calculan & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-14 & La malla cubre colombia y nada mas & \texttt{test\_\allowbreak modelo.py} & Pasa \\
+CP-REC-15 & Corrida conserva historial de zonas por corrida & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REC-16 & Zonas ordenadas por puntaje descendente & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REC-17 & Borrar corrida borra sus zonas & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REC-18 & Fecha de ejecucion por defecto & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REC-19 & Una celda toca todos los municipios que intersecta & \texttt{test\_\allowbreak validacion.py} & Pasa \\
+CP-REC-20 & Validar contra ungrd & \texttt{test\_\allowbreak validacion.py} & Pasa \\
+CP-REC-21 & Comando guarda el json & \texttt{test\_\allowbreak validacion.py} & Pasa \\
+CP-REC-22 & Agregado es la probabilidad de al menos una deteccion & \texttt{test\_\allowbreak validacion.py} & Pasa \\
+CP-REP-01 & Ciudadano crea un reporte & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-02 & El ciudadano no puede fijar estado ni validador & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-03 & La foto es obligatoria & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-04 & Un archivo que no es imagen se rechaza & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-05 & Foto demasiado grande & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-06 & Coordenadas fuera de rango (latitud incendio) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-07 & Coordenadas fuera de rango (longitud usuario) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-08 & Anonimo no puede reportar & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-09 & Solo un ciudadano crea reportes (administrador) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-10 & Solo un ciudadano crea reportes (staff) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-11 & Ciudadano solo ve sus reportes & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-12 & Administrador ve todos y filtra por estado & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-13 & Staff consulta todos los reportes en solo lectura & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-14 & Staff no puede validar ni rechazar & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-15 & Administrador valida un reporte & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-16 & Administrador rechaza un reporte & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-17 & No se resuelve dos veces & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-18 & Un ciudadano no puede validar ni siquiera el suyo & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-19 & Administrador solo ve los reportes de su jurisdiccion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-20 & La jurisdiccion usa la ubicacion del incendio no la del usuario & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-21 & Administrador no valida fuera de su jurisdiccion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-22 & Administrador sin entidad ve todos & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-23 & Incendio fuera de colombia se rechaza & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-24 & Consultar reportes no consume el limite & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-REP-25 & Procesar quita el exif y guarda fecha y gps aparte & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-26 & Sin exif los metadatos quedan vacios & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-27 & Formato no permitido se rechaza & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-28 & Crear reporte guarda foto limpia y metadatos privados & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-29 & La foto se sirve por nginx con permisos & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-30 & Staff no ve donde estaba el ciudadano & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-31 & Retencion por estado (rechazado) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-32 & Retencion por estado (rechazado) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-33 & Retencion por estado (pendiente) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-34 & Retencion por estado (pendiente) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-35 & Retencion por estado (validado) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-36 & Retencion por estado (validado) & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-37 & Imagen demasiado grande o de 16 bits se rechaza & \texttt{test\_\allowbreak fotos.py} & Pasa \\
+CP-REP-38 & Reporte nuevo queda pendiente & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-39 & Administrador valida & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-40 & Administrador rechaza & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-41 & Solo un administrador puede resolver (ciudadano) & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-42 & Solo un administrador puede resolver (staff) & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-43 & No se resuelve dos veces & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-44 & Distancia reportada un grado de latitud son 111 km & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-45 & Distancia cero si coinciden & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-REP-46 & No se puede borrar un ciudadano con reportes & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-01 & Alertas exige sesion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-02 & Cualquier usuario autenticado las consulta (ciudadano) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-03 & Cualquier usuario autenticado las consulta (administrador) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-04 & Cualquier usuario autenticado las consulta (staff) & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-05 & Filtro por tipo & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-06 & Alertas no se crean por la api & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-07 & El ciudadano no ve acumulaciones sin confirmar & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-ALE-08 & Alerta guarda el disparador y el foco & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-09 & Asociar reporte registra disparador y fecha & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-10 & Es disparador por defecto es falso & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-11 & Un reporte no se asocia dos veces a la misma alerta & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-12 & Alerta sin foco es valida & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-ALE-13 & La alerta guarda el municipio que contiene el foco & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-14 & Alerta fuera de todo municipio queda sin municipio & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-15 & Foco nuevo crea alerta satelital & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-16 & Focos cercanos se agrupan en una sola alerta & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-17 & Agrupacion satelital vence a las 24 horas & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-18 & Foco viirs de confianza baja no alerta & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-19 & Reporte a 9 km de un foco reciente coincide & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-20 & Reporte a 11 km no coincide & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-21 & Foco de hace dos dias no cuenta como activo & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-22 & Se compara contra la ubicacion del incendio no la del usuario & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-23 & Segundo reporte del mismo foco corrobora la alerta & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-24 & Tres ciudadanos distintos disparan acumulacion & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-25 & Tres reportes del mismo ciudadano no acumulan & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-26 & Reportes de hace mas de una hora no acumulan & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-27 & Reportes rechazados no acumulan & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-28 & Cuarto reporte se suma a la acumulacion existente & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-29 & Validacion manual crea alerta con el reporte & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-30 & Crear alerta programa el despacho & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-31 & La deteccion satelital no se despacha suelta & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-32 & Cuentas recien creadas no disparan acumulacion & \texttt{test\_\allowbreak motor.py} & Pasa \\
+CP-ALE-33 & Simulacion dispara las 4 condiciones y se limpia & \texttt{test\_\allowbreak simular.py} & Pasa \\
+CP-ALE-34 & Limpiar no toca a un usuario real con el prefijo demo & \texttt{test\_\allowbreak simular.py} & Pasa \\
+CP-ALE-35 & Con telegram configurado exige forzar & \texttt{test\_\allowbreak simular.py} & Pasa \\
+CP-NOT-01 & Exige sesion & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-NOT-02 & Cada usuario ve solo las suyas & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-NOT-03 & Marcar como leida & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-NOT-04 & Marcar leida es idempotente & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-NOT-05 & No se marca la de otro usuario & \texttt{test\_\allowbreak api.py} & Pasa \\
+CP-NOT-06 & Estado del bot por canal sin exponer secretos & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-07 & Bot que no responde (respuesta0) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-08 & Bot que no responde (respuesta1) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-09 & El nombre del bot se guarda en cache & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-10 & Un fallo se recuerda poco y luego se reintenta & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-11 & Cambiar el token vuelve a consultar & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-12 & Sin token no consulta telegram & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-13 & Ciudadano y anonimo no ven el bot & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-14 & Staff envia un mensaje de prueba & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-15 & La prueba al canal publico no muestra quien la envio & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-16 & Prueba a un canal sin configurar falla & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-17 & Prueba con canal invalido (cuerpo0) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-18 & Prueba con canal invalido (cuerpo1) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-19 & Prueba con canal invalido (cuerpo2) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-20 & Prueba con canal invalido (cuerpo3) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-21 & Prueba con canal invalido (cuerpo4) & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-22 & Solo el staff envia pruebas & \texttt{test\_\allowbreak bot.py} & Pasa \\
+CP-NOT-23 & Ruteo por tipo de alerta (deteccion satelital) & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-24 & Ruteo por tipo de alerta (coincidencia geografica) & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-25 & Ruteo por tipo de alerta (validacion manual) & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-26 & Ruteo por tipo de alerta (acumulacion reportes) & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-27 & Envio fallido queda registrado & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-28 & Reintento no repite canales ya enviados & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-29 & Sin canal no arma el mensaje & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-30 & Telegram sin token no envia nada & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-31 & Telegram envia el mensaje al canal & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-32 & Mensaje es legible para una deteccion & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-33 & Mensaje sin municipio ni datos del satelite & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-34 & Mensaje escapa el nombre del municipio & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-35 & Mensaje de un reporte usa la fecha de la alerta & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-36 & Telegram caido no rompe el despacho & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-37 & Tarea sin token no reintenta & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-38 & Tarea reintenta hasta el maximo si telegram falla & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-39 & Reintento exitoso marca como enviada la fila fallida & \texttt{test\_\allowbreak despachador.py} & Pasa \\
+CP-NOT-40 & Notificacion nueva queda enviada & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-NOT-41 & Canal publico de telegram no tiene usuario & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-NOT-42 & Borrar la alerta borra sus notificaciones & \texttt{test\_\allowbreak models.py} & Pasa \\
+CP-NOT-43 & Un solo mensaje silencioso para todas las detecciones & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-NOT-44 & Lo ya avisado no se repite y sin pendientes no se envia nada & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-NOT-45 & Solo entran las satelitales de las ultimas 24 horas & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-NOT-46 & Un resumen fallido se reintenta en el siguiente & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-NOT-47 & Las listas largas se recortan & \texttt{test\_\allowbreak resumen.py} & Pasa \\
+CP-ADM-01 & El esquema documenta los endpoints y las fuentes & \texttt{test\_\allowbreak api\_\allowbreak abierta.py} & Pasa \\
+CP-ADM-02 & El esquema es valido y sin avisos & \texttt{test\_\allowbreak api\_\allowbreak abierta.py} & Pasa \\
+CP-ADM-03 & Swagger sin scripts en linea ni cdn & \texttt{test\_\allowbreak api\_\allowbreak abierta.py} & Pasa \\
+CP-ADM-04 & Los anonimos tienen un limite por ip & \texttt{test\_\allowbreak api\_\allowbreak abierta.py} & Pasa \\
+CP-ADM-05 & Staff ve todo el pais & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-06 & El administrador solo ve su jurisdiccion & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-07 & Administrador sin poligonos es nacional & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-08 & Ciudadano y anonimo no tienen acceso & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-09 & Periodo invalido (?desde=2026) & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-10 & Periodo invalido (?desde=2025) & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-11 & Periodo invalido (?desde=ayer) & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-12 & Periodo por defecto son 30 dias & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-13 & Fecha futura (9999) & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-14 & Fecha futura (2999) & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-15 & Un dia de margen por el huso horario & \texttt{test\_\allowbreak estadisticas.py} & Pasa \\
+CP-ADM-16 & Csv de focos con municipio & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-17 & Csv de reportes neutraliza formulas y omite al ciudadano & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-18 & Excel tiene resumen y una hoja por conjunto & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-19 & Pdf & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-20 & El administrador exporta solo su jurisdiccion & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-21 & Periodo sin datos tambien genera los tres formatos & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-22 & Parametros invalidos (formato=docx) & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-23 & Parametros invalidos (formato=csv\&conjunto=usuarios) & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-24 & Parametros invalidos (desde=2026) & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-25 & Parametros invalidos (formato=pdf\&desde=2026) & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-26 & Parametros invalidos (formato=xlsx\&desde=2026) & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-27 & Ciudadano y anonimo no exportan & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-28 & El pdf admite un anio & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-ADM-29 & Excel y csv limpian los caracteres de control & \texttt{test\_\allowbreak informes.py} & Pasa \\
+CP-APP-01 & Inicio de sesión (dark) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-02 & Recuperar contraseña (dark) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-03 & Paneles de predicción e histórico (dark) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-04 & Inicio de sesión (light) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-05 & Recuperar contraseña (light) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-06 & Paneles de predicción e histórico (light) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-07 & Contraste del esquema dark & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-08 & Contraste del esquema light & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-09 & Lista de focos (alternativa al mapa) & \texttt{accesibilidad\_\allowbreak test.dart} & Pasa \\
+CP-APP-10 & AppConfig agrega la barra final a la URL base & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-11 & IniciarSesion envía usuario y contraseña a auth/token/ y devuelve los tokens & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-12 & IniciarSesion credenciales incorrectas (401) dan un mensaje en español & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-13 & IniciarSesion el límite de intentos (429) se explica al usuario & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-14 & IniciarSesion sin conexión da un mensaje de conectividad, no una excepción cruda & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-15 & IniciarSesion un error 500 no expone el cuerpo de la respuesta & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-16 & IniciarSesion un 502 muestra el detalle de Vigía, pero no la página de Nginx & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-17 & Focos listarFocos manda el rango en UTC, la fuente y la paginación & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-18 & Focos un filtro inválido (400) muestra el primer mensaje de DRF & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-19 & Focos fechaUltimoFoco devuelve null si no hay focos & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-20 & ObtenerPerfil manda el token como Bearer & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-21 & DescargarFoto pide la ruta a la API aunque el backend devuelva otro host & \texttt{vigia\_\allowbreak api\_\allowbreak test.dart} & Pasa \\
+CP-APP-22 & Restaurar con access vigente no llama a la API & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-23 & Restaurar con access vencido y refresh válido renueva y queda autenticada & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-24 & Restaurar con refresh vencido (401) queda anónima y borra el almacén & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-25 & Restaurar sin sesión guardada queda anónima & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-26 & AccessToken renueva el access vencido y lo guarda & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-27 & AccessToken si renovar devuelve 401 cierra la sesión y propaga el error & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-28 & AccessToken sin sesión lanza 401 sin llamar a la API & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-29 & CerrarSesion borra los tokens y notifica & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-30 & RequiereSesion sin sesión muestra el login en vez del panel & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-31 & RequiereSesion con sesión muestra el panel & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-32 & RequiereSesion las páginas de gestión no se abren como ciudadano, pero sí como staff & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-33 & RequiereSesion mientras verifica muestra un indicador de carga & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-34 & Rotación y revocación al renovar se guarda el refresh nuevo que entrega el servidor & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-35 & Rotación y revocación sin conexión al restaurar se conserva la sesión & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-36 & Rotación y revocación un error de red al pedir el token no cierra la sesión & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-37 & Rotación y revocación dos llamadas simultáneas renuevan una sola vez & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-38 & Rotación y revocación cerrar sesión revoca el refresh en el servidor & \texttt{auth\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-39 & Arranca en la fecha del último foco cargado y trae todas las páginas & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-40 & Con más focos que el máximo dibuja solo los primeros y lo indica & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-41 & Con truncado, el desglose por fuente suma el total y no solo lo dibujado & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-42 & Sin truncado, el desglose se cuenta en el cliente sin peticiones extra & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-43 & Cambiar la ventana recalcula el rango pedido a la API & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-44 & CambiarCorte un día anterior corta al final de ese día & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-45 & CambiarCorte el día del último foco corta en ese foco, no al final del día & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-46 & Una respuesta vieja no pisa la de una consulta más nueva & \texttt{focos\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-47 & Oculta no pide nada; al mostrarla carga geometría, años y el último año & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-48 & La geometría se pide una sola vez aunque cambien indicador y año & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-49 & Una respuesta vieja no pisa la del año elegido después & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-50 & Cuantiles: cortes sin repetidos y clase de cada valor & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-51 & Etiquetas de la leyenda & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-52 & Activar Histórico apaga Predicción y al revés & \texttt{historico\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-53 & Oculta no pide nada; al mostrarla carga los meses y el primero & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-54 & Cambiar de mes trae todas las páginas & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-55 & Al ocultarla el mapa deja de dibujar zonas, pero no se vuelven a pedir & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-56 & Una respuesta vieja no pisa la del mes elegido después & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-57 & Sin corridas avisa que todavía no hay predicciones & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-58 & ColorPuntaje y nombreMes & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-59 & El panel muestra el interruptor, los meses y la leyenda & \texttt{prediccion\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-60 & Por defecto sigue el tema del sistema y agrupa los focos & \texttt{preferencias\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-61 & Las preferencias se recuerdan al volver a abrir la app & \texttt{preferencias\_\allowbreak provider\_\allowbreak test.dart} & Pasa \\
+CP-APP-62 & Muestra el bot, cada canal y los últimos envíos & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-63 & Sin token avisa que las alertas no salen & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-64 & El staff envía una prueba a un canal configurado & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-65 & Muestra el error de la API y recarga & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-66 & Si Telegram rechaza la prueba, lo avisa & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-67 & Un JSON inesperado se muestra como error, sin romper la pantalla & \texttt{bot\_\allowbreak telegram\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-68 & La brújula aparece con el mapa girado y lo devuelve al norte & \texttt{brujula\_\allowbreak test.dart} & Pasa \\
+CP-APP-69 & Muestra totales, desgloses con etiquetas legibles y la jurisdicción & \texttt{estadisticas\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-70 & Cambiar el periodo vuelve a consultar con el nuevo rango & \texttt{estadisticas\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-71 & Un ciudadano ve el mensaje de permiso de la API & \texttt{estadisticas\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-72 & Muestra cada fuente con su tabla por año & \texttt{historicos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-73 & El staff encola la actualización de la UNGRD & \texttt{historicos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-74 & Muestra el error de la API y recarga & \texttt{historicos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-75 & Si la actualización de la UNGRD falla, lo avisa & \texttt{historicos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-76 & Un JSON inesperado se muestra como error, sin romper la pantalla & \texttt{historicos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-77 & Descarga el PDF con el nombre que da el backend & \texttt{informes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-78 & El CSV pide el conjunto elegido & \texttt{informes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-79 & Con un año solo se puede descargar el PDF & \texttt{informes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-80 & El error de la API se muestra y no se guarda nada & \texttt{informes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-81 & Si la hoja de compartir falla, lo avisa y se puede reintentar & \texttt{informes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-82 & Campos vacíos: muestra los dos errores y no llama a la API & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-83 & Usuario con caracteres no permitidos se rechaza en el cliente & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-84 & Credenciales incorrectas: mensaje amable y se limpia la contraseña & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-85 & Login correcto: guarda la sesión y abre el panel & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-86 & "Registrar cuenta" abre el registro & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-87 & El botón de mostrar contraseña tiene etiqueta accesible & \texttt{login\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-88 & El ciudadano solo ve los bloques que puede usar & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-89 & El administrador ve los bloques del mapa de navegación, incluido Gestionar Permisos & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-90 & Cada bloque abre su pantalla, incluida la subpágina de permisos & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-91 & Cerrar sesión vuelve al mapa sin sesión & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-92 & Si el perfil no carga, lo dice & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-93 & En el celular la barra usa íconos con tooltip y no se desborda & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-94 & El ciudadano elimina su cuenta tras confirmar; el administrador no tiene la opción & \texttt{panel\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-95 & Lista los usuarios con rol, entidad y estado & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-96 & Busca y filtra por rol & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-97 & El staff reactiva una cuenta y la vuelve administradora de una entidad & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-98 & El administrador solo consulta & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-99 & Muestra los errores de la API & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-100 & Si la lista no carga, lo dice & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-101 & Un administrador nacional se guarda sin entidad & \texttt{permisos\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-102 & Pide el código y cambia la contraseña en la misma pantalla & \texttt{recuperar\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-103 & Un código errado muestra el mensaje del servidor y se queda & \texttt{recuperar\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-104 & El código solo acepta 6 dígitos & \texttt{recuperar\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-105 & Valida el formulario y exige aceptar la política & \texttt{registro\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-106 & Registra con el municipio elegido, inicia sesión y abre el panel & \texttt{registro\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-107 & Muestra el primer error de la API (p. ej. usuario repetido) & \texttt{registro\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-108 & El administrador ve los pendientes de su jurisdicción y puede validarlos & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-109 & El ciudadano ve sus reportes y el botón para crear uno, sin acciones de validación & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-110 & El nuevo reporte exige foto y envía foto, ubicación del ciudadano y pin en multipart & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-111 & El error de validación de la API se muestra en el formulario & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-112 & Mientras se valida, los botones esperan (sin doble envío) & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-113 & Si la cámara no abre, lo explica; el mapa da crédito a OpenStreetMap & \texttt{reportes\_\allowbreak screen\_\allowbreak test.dart} & Pasa \\
+CP-APP-114 & Con zoom bajo junta los cercanos y separa los lejanos & \texttt{agrupar\_\allowbreak focos\_\allowbreak test.dart} & Pasa \\
+CP-APP-115 & Al acercar se separan y nunca se pierde un foco & \texttt{agrupar\_\allowbreak focos\_\allowbreak test.dart} & Pasa \\
+CP-APP-116 & Aparece pasados 300 ms y el lector de pantalla oye «Cargando» & \texttt{esqueleto\_\allowbreak test.dart} & Pasa \\
+CP-APP-117 & Sin animación si el sistema pide reducir movimiento & \texttt{esqueleto\_\allowbreak test.dart} & Pasa \\
+\hline
+\end{longtable}

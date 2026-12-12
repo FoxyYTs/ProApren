@@ -1,0 +1,356 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+django: version: 5.1.15, settings: config.settings.local (from env)
+rootdir: /app
+configfile: pytest.ini
+plugins: Faker-40.44.0, django-4.14.0, cov-7.1.0, anyio-4.16.0
+collecting ... collected 200 items
+
+apps/alertas/tests/test_api.py::test_alertas_exige_sesion PASSED         [  0%]
+apps/alertas/tests/test_api.py::test_cualquier_usuario_autenticado_las_consulta[ciudadano] PASSED [  1%]
+apps/alertas/tests/test_api.py::test_cualquier_usuario_autenticado_las_consulta[administrador] PASSED [  1%]
+apps/alertas/tests/test_api.py::test_cualquier_usuario_autenticado_las_consulta[staff] PASSED [  2%]
+apps/alertas/tests/test_api.py::test_filtro_por_tipo PASSED              [  2%]
+apps/alertas/tests/test_api.py::test_alertas_no_se_crean_por_la_api PASSED [  3%]
+apps/alertas/tests/test_models.py::test_alerta_guarda_el_disparador_y_el_foco PASSED [  3%]
+apps/alertas/tests/test_models.py::test_asociar_reporte_registra_disparador_y_fecha PASSED [  4%]
+apps/alertas/tests/test_models.py::test_es_disparador_por_defecto_es_falso PASSED [  4%]
+apps/alertas/tests/test_models.py::test_un_reporte_no_se_asocia_dos_veces_a_la_misma_alerta PASSED [  5%]
+apps/alertas/tests/test_models.py::test_alerta_sin_foco_es_valida PASSED [  5%]
+apps/alertas/tests/test_motor.py::test_foco_nuevo_crea_alerta_satelital PASSED [  6%]
+apps/alertas/tests/test_motor.py::test_focos_cercanos_se_agrupan_en_una_sola_alerta PASSED [  6%]
+apps/alertas/tests/test_motor.py::test_agrupacion_satelital_vence_a_las_24_horas PASSED [  7%]
+apps/alertas/tests/test_motor.py::test_foco_viirs_de_confianza_baja_no_alerta PASSED [  7%]
+apps/alertas/tests/test_motor.py::test_reporte_a_9_km_de_un_foco_reciente_coincide PASSED [  8%]
+apps/alertas/tests/test_motor.py::test_reporte_a_11_km_no_coincide PASSED [  8%]
+apps/alertas/tests/test_motor.py::test_foco_de_hace_dos_dias_no_cuenta_como_activo PASSED [  9%]
+apps/alertas/tests/test_motor.py::test_se_compara_contra_la_ubicacion_del_incendio_no_la_del_usuario PASSED [  9%]
+apps/alertas/tests/test_motor.py::test_segundo_reporte_del_mismo_foco_corrobora_la_alerta PASSED [ 10%]
+apps/alertas/tests/test_motor.py::test_tres_ciudadanos_distintos_disparan_acumulacion PASSED [ 10%]
+apps/alertas/tests/test_motor.py::test_tres_reportes_del_mismo_ciudadano_no_acumulan PASSED [ 11%]
+apps/alertas/tests/test_motor.py::test_reportes_de_hace_mas_de_una_hora_no_acumulan PASSED [ 11%]
+apps/alertas/tests/test_motor.py::test_reportes_rechazados_no_acumulan PASSED [ 12%]
+apps/alertas/tests/test_motor.py::test_cuarto_reporte_se_suma_a_la_acumulacion_existente PASSED [ 12%]
+apps/alertas/tests/test_motor.py::test_validacion_manual_crea_alerta_con_el_reporte PASSED [ 13%]
+apps/alertas/tests/test_motor.py::test_crear_alerta_programa_el_despacho PASSED [ 13%]
+apps/alertas/tests/test_simular.py::test_simulacion_dispara_las_4_condiciones_y_se_limpia PASSED [ 14%]
+apps/alertas/tests/test_simular.py::test_limpiar_no_toca_a_un_usuario_real_con_el_prefijo_demo PASSED [ 14%]
+apps/historico/tests/test_ideam.py::test_contar_por_celdas_agrega_los_pixeles_de_deforestacion PASSED [ 15%]
+apps/historico/tests/test_ideam.py::test_cargar_periodo_asigna_hectareas_a_cada_municipio PASSED [ 15%]
+apps/historico/tests/test_ideam.py::test_repetir_la_carga_reemplaza_el_periodo PASSED [ 16%]
+apps/historico/tests/test_ideam.py::test_hash_distinto_aborta_sin_cargar PASSED [ 16%]
+apps/historico/tests/test_ideam.py::test_comando PASSED                  [ 17%]
+apps/historico/tests/test_ideam.py::test_raster_sin_deforestacion_no_cuenta_nada PASSED [ 17%]
+apps/historico/tests/test_ideam.py::test_otra_proyeccion_se_rechaza PASSED [ 18%]
+apps/historico/tests/test_ideam.py::test_descarga_el_raster_y_verifica_el_hash PASSED [ 18%]
+apps/historico/tests/test_models.py::test_crea_registro_con_poligono PASSED [ 19%]
+apps/historico/tests/test_models.py::test_hectareas_y_municipio_son_opcionales PASSED [ 19%]
+apps/historico/tests/test_ungrd.py::test_sincronizar_guarda_con_municipio_y_es_idempotente PASSED [ 20%]
+apps/historico/tests/test_ungrd.py::test_pagina_hasta_recibir_una_pagina_incompleta PASSED [ 20%]
+apps/historico/tests/test_ungrd.py::test_api_filtra_por_anio_y_municipio PASSED [ 21%]
+apps/historico/tests/test_ungrd.py::test_api_agrega_por_municipio PASSED [ 21%]
+apps/historico/tests/test_ungrd.py::test_comando_resume_la_carga_por_anio PASSED [ 22%]
+apps/historico/tests/test_ungrd.py::test_capa_historica_de_incendios_y_deforestacion PASSED [ 22%]
+apps/notificaciones/tests/test_api.py::test_exige_sesion PASSED          [ 23%]
+apps/notificaciones/tests/test_api.py::test_cada_usuario_ve_solo_las_suyas PASSED [ 23%]
+apps/notificaciones/tests/test_api.py::test_marcar_como_leida PASSED     [ 24%]
+apps/notificaciones/tests/test_api.py::test_marcar_leida_es_idempotente PASSED [ 24%]
+apps/notificaciones/tests/test_api.py::test_no_se_marca_la_de_otro_usuario PASSED [ 25%]
+apps/notificaciones/tests/test_despachador.py::test_ruteo_por_tipo_de_alerta[deteccion_satelital-canales0] PASSED [ 25%]
+apps/notificaciones/tests/test_despachador.py::test_ruteo_por_tipo_de_alerta[coincidencia_geografica-canales1] PASSED [ 26%]
+apps/notificaciones/tests/test_despachador.py::test_ruteo_por_tipo_de_alerta[validacion_manual-canales2] PASSED [ 26%]
+apps/notificaciones/tests/test_despachador.py::test_ruteo_por_tipo_de_alerta[acumulacion_reportes-canales3] PASSED [ 27%]
+apps/notificaciones/tests/test_despachador.py::test_envio_fallido_queda_registrado PASSED [ 27%]
+apps/notificaciones/tests/test_despachador.py::test_reintento_no_repite_canales_ya_enviados PASSED [ 28%]
+apps/notificaciones/tests/test_despachador.py::test_telegram_sin_token_no_envia_nada PASSED [ 28%]
+apps/notificaciones/tests/test_despachador.py::test_telegram_envia_el_mensaje_al_canal PASSED [ 29%]
+apps/notificaciones/tests/test_despachador.py::test_telegram_caido_no_rompe_el_despacho PASSED [ 29%]
+apps/notificaciones/tests/test_despachador.py::test_tarea_sin_token_no_reintenta PASSED [ 30%]
+apps/notificaciones/tests/test_despachador.py::test_tarea_reintenta_hasta_el_maximo_si_telegram_falla PASSED [ 30%]
+apps/notificaciones/tests/test_models.py::test_notificacion_nueva_queda_enviada PASSED [ 31%]
+apps/notificaciones/tests/test_models.py::test_canal_publico_de_telegram_no_tiene_usuario PASSED [ 31%]
+apps/notificaciones/tests/test_models.py::test_borrar_la_alerta_borra_sus_notificaciones PASSED [ 32%]
+apps/prediccion/tests/test_api.py::test_sin_corridas_devuelve_lista_vacia PASSED [ 32%]
+apps/prediccion/tests/test_api.py::test_solo_muestra_la_corrida_mas_reciente PASSED [ 33%]
+apps/prediccion/tests/test_api.py::test_la_geometria_sale_como_geojson PASSED [ 33%]
+apps/prediccion/tests/test_api.py::test_filtro_por_puntaje_minimo PASSED [ 34%]
+apps/prediccion/tests/test_api.py::test_por_defecto_muestra_el_primer_mes_y_filtra_por_mes PASSED [ 34%]
+apps/prediccion/tests/test_api.py::test_meses_lista_los_meses_y_las_metricas_de_la_corrida PASSED [ 35%]
+apps/prediccion/tests/test_modelo.py::test_corrida_aprende_la_temporada_y_guarda_tres_meses PASSED [ 35%]
+apps/prediccion/tests/test_modelo.py::test_comando_y_tarea_crean_una_corrida PASSED [ 36%]
+apps/prediccion/tests/test_models.py::test_corrida_conserva_historial_de_zonas_por_corrida PASSED [ 36%]
+apps/prediccion/tests/test_models.py::test_zonas_ordenadas_por_puntaje_descendente PASSED [ 37%]
+apps/prediccion/tests/test_models.py::test_borrar_corrida_borra_sus_zonas PASSED [ 37%]
+apps/prediccion/tests/test_models.py::test_fecha_de_ejecucion_por_defecto PASSED [ 38%]
+apps/prediccion/tests/test_validacion.py::test_una_celda_toca_todos_los_municipios_que_intersecta PASSED [ 38%]
+apps/prediccion/tests/test_validacion.py::test_validar_contra_ungrd PASSED [ 39%]
+apps/prediccion/tests/test_validacion.py::test_comando_guarda_el_json PASSED [ 39%]
+apps/reportes/tests/test_api.py::test_ciudadano_crea_un_reporte PASSED   [ 40%]
+apps/reportes/tests/test_api.py::test_el_ciudadano_no_puede_fijar_estado_ni_validador PASSED [ 40%]
+apps/reportes/tests/test_api.py::test_la_foto_es_obligatoria PASSED      [ 41%]
+apps/reportes/tests/test_api.py::test_un_archivo_que_no_es_imagen_se_rechaza PASSED [ 41%]
+apps/reportes/tests/test_api.py::test_foto_demasiado_grande PASSED       [ 42%]
+apps/reportes/tests/test_api.py::test_coordenadas_fuera_de_rango[latitud_incendio-91] PASSED [ 42%]
+apps/reportes/tests/test_api.py::test_coordenadas_fuera_de_rango[longitud_usuario--181] PASSED [ 43%]
+apps/reportes/tests/test_api.py::test_anonimo_no_puede_reportar PASSED   [ 43%]
+apps/reportes/tests/test_api.py::test_solo_un_ciudadano_crea_reportes[administrador] PASSED [ 44%]
+apps/reportes/tests/test_api.py::test_solo_un_ciudadano_crea_reportes[staff] PASSED [ 44%]
+apps/reportes/tests/test_api.py::test_ciudadano_solo_ve_sus_reportes PASSED [ 45%]
+apps/reportes/tests/test_api.py::test_administrador_ve_todos_y_filtra_por_estado PASSED [ 45%]
+apps/reportes/tests/test_api.py::test_staff_consulta_todos_los_reportes_en_solo_lectura PASSED [ 46%]
+apps/reportes/tests/test_api.py::test_staff_no_puede_validar_ni_rechazar PASSED [ 46%]
+apps/reportes/tests/test_api.py::test_administrador_valida_un_reporte PASSED [ 47%]
+apps/reportes/tests/test_api.py::test_administrador_rechaza_un_reporte PASSED [ 47%]
+apps/reportes/tests/test_api.py::test_no_se_resuelve_dos_veces PASSED    [ 48%]
+apps/reportes/tests/test_api.py::test_un_ciudadano_no_puede_validar_ni_siquiera_el_suyo PASSED [ 48%]
+apps/reportes/tests/test_api.py::test_administrador_solo_ve_los_reportes_de_su_jurisdiccion PASSED [ 49%]
+apps/reportes/tests/test_api.py::test_la_jurisdiccion_usa_la_ubicacion_del_incendio_no_la_del_usuario PASSED [ 49%]
+apps/reportes/tests/test_api.py::test_administrador_no_valida_fuera_de_su_jurisdiccion PASSED [ 50%]
+apps/reportes/tests/test_api.py::test_administrador_sin_entidad_ve_todos PASSED [ 50%]
+apps/reportes/tests/test_models.py::test_reporte_nuevo_queda_pendiente PASSED [ 51%]
+apps/reportes/tests/test_models.py::test_administrador_valida PASSED     [ 51%]
+apps/reportes/tests/test_models.py::test_administrador_rechaza PASSED    [ 52%]
+apps/reportes/tests/test_models.py::test_solo_un_administrador_puede_resolver[ciudadano] PASSED [ 52%]
+apps/reportes/tests/test_models.py::test_solo_un_administrador_puede_resolver[staff] PASSED [ 53%]
+apps/reportes/tests/test_models.py::test_no_se_resuelve_dos_veces PASSED [ 53%]
+apps/reportes/tests/test_models.py::test_distancia_reportada_un_grado_de_latitud_son_111_km PASSED [ 54%]
+apps/reportes/tests/test_models.py::test_distancia_cero_si_coinciden PASSED [ 54%]
+apps/reportes/tests/test_models.py::test_no_se_puede_borrar_un_ciudadano_con_reportes PASSED [ 55%]
+apps/satelital/tests/test_api.py::test_focos_es_publico_y_expone_coordenadas PASSED [ 55%]
+apps/satelital/tests/test_api.py::test_por_defecto_solo_las_ultimas_48_horas PASSED [ 56%]
+apps/satelital/tests/test_api.py::test_rango_explicito_de_fechas PASSED  [ 56%]
+apps/satelital/tests/test_api.py::test_rango_mayor_a_31_dias_se_rechaza PASSED [ 57%]
+apps/satelital/tests/test_api.py::test_parametros_invalidos_devuelven_400[desde=ayer] PASSED [ 57%]
+apps/satelital/tests/test_api.py::test_parametros_invalidos_devuelven_400[fuente=OTRA] PASSED [ 58%]
+apps/satelital/tests/test_api.py::test_parametros_invalidos_devuelven_400[bbox=1,2,3] PASSED [ 58%]
+apps/satelital/tests/test_api.py::test_parametros_invalidos_devuelven_400[bbox=a,b,c,d] PASSED [ 59%]
+apps/satelital/tests/test_api.py::test_filtro_por_fuente PASSED          [ 59%]
+apps/satelital/tests/test_api.py::test_filtro_por_bbox PASSED            [ 60%]
+apps/satelital/tests/test_api.py::test_los_focos_vienen_paginados PASSED [ 60%]
+apps/satelital/tests/test_api.py::test_focos_no_se_escribe_por_la_api PASSED [ 61%]
+apps/satelital/tests/test_api.py::test_ultimo_devuelve_la_fecha_del_foco_mas_reciente PASSED [ 61%]
+apps/satelital/tests/test_api.py::test_ultimo_sin_focos_devuelve_null PASSED [ 62%]
+apps/satelital/tests/test_clientes.py::test_sincronizar_persiste_focos_nuevos PASSED [ 62%]
+apps/satelital/tests/test_clientes.py::test_sincronizar_no_duplica_en_segunda_corrida PASSED [ 63%]
+apps/satelital/tests/test_clientes.py::test_descargar_historico_recorre_ventanas_y_es_idempotente PASSED [ 63%]
+apps/satelital/tests/test_clientes.py::test_inpe_sincronizar_persiste_y_no_duplica PASSED [ 64%]
+apps/satelital/tests/test_clientes.py::test_inpe_sincronizar_pagina_hasta_agotar PASSED [ 64%]
+apps/satelital/tests/test_depurar.py::test_simulacro_no_borra_nada PASSED [ 65%]
+apps/satelital/tests/test_depurar.py::test_ejecutar_borra_solo_los_de_firms_fuera_de_colombia PASSED [ 65%]
+apps/satelital/tests/test_depurar.py::test_es_idempotente PASSED         [ 66%]
+apps/satelital/tests/test_models.py::test_reportes_cercanos_incluye_los_del_radio PASSED [ 66%]
+apps/satelital/tests/test_models.py::test_reportes_cercanos_compara_ubicacion_del_incendio_no_del_usuario PASSED [ 67%]
+apps/satelital/tests/test_models.py::test_reportes_cercanos_respeta_el_radio PASSED [ 67%]
+apps/satelital/tests/test_tasks.py::test_sincronizar_focos_reporta_nuevos_por_fuente PASSED [ 68%]
+apps/satelital/tests/test_tasks.py::test_sincronizar_focos_una_fuente_caida_no_bloquea_a_las_demas PASSED [ 68%]
+apps/satelital/tests/test_tasks.py::test_sincronizar_focos_solo_evalua_los_focos_nuevos PASSED [ 69%]
+apps/usuarios/tests/test_api.py::test_registro_crea_un_ciudadano PASSED  [ 69%]
+apps/usuarios/tests/test_api.py::test_registro_ignora_un_rol_enviado_por_el_cliente PASSED [ 70%]
+apps/usuarios/tests/test_api.py::test_registro_rechaza_contrasenas_debiles[123] PASSED [ 70%]
+apps/usuarios/tests/test_api.py::test_registro_rechaza_contrasenas_debiles[maria1234] PASSED [ 71%]
+apps/usuarios/tests/test_api.py::test_registro_rechaza_contrasenas_debiles[password] PASSED [ 71%]
+apps/usuarios/tests/test_api.py::test_registro_rechaza_correo_repetido PASSED [ 72%]
+apps/usuarios/tests/test_api.py::test_registro_tiene_limite_de_intentos PASSED [ 72%]
+apps/usuarios/tests/test_api.py::test_login_devuelve_tokens_con_el_rol PASSED [ 73%]
+apps/usuarios/tests/test_api.py::test_login_con_clave_incorrecta PASSED  [ 73%]
+apps/usuarios/tests/test_api.py::test_refresh_renueva_el_acceso PASSED   [ 74%]
+apps/usuarios/tests/test_api.py::test_token_real_autentica_las_peticiones PASSED [ 74%]
+apps/usuarios/tests/test_api.py::test_yo_exige_sesion PASSED             [ 75%]
+apps/usuarios/tests/test_api.py::test_municipios_es_publico_y_filtra_por_departamento PASSED [ 75%]
+apps/usuarios/tests/test_api.py::test_municipios_no_se_modifica_por_la_api PASSED [ 76%]
+apps/usuarios/tests/test_api.py::test_geometria_de_municipios_es_geojson_simplificado PASSED [ 76%]
+apps/usuarios/tests/test_cargar_municipios.py::test_simulacro_no_guarda_nada PASSED [ 77%]
+apps/usuarios/tests/test_cargar_municipios.py::test_carga_todos_con_codigo_y_poligono PASSED [ 77%]
+apps/usuarios/tests/test_cargar_municipios.py::test_un_punto_cae_en_su_municipio PASSED [ 78%]
+apps/usuarios/tests/test_cargar_municipios.py::test_municipios_con_el_mismo_nombre_quedan_en_su_departamento PASSED [ 78%]
+apps/usuarios/tests/test_cargar_municipios.py::test_cornare_tiene_sus_26_municipios PASSED [ 79%]
+apps/usuarios/tests/test_cargar_municipios_idempotente.py::test_repetir_la_carga_no_duplica_y_completa_filas_manuales PASSED [ 79%]
+apps/usuarios/tests/test_models.py::test_rol_por_defecto_es_staff PASSED [ 80%]
+apps/usuarios/tests/test_models.py::test_metodos_de_rol PASSED           [ 80%]
+apps/usuarios/tests/test_models.py::test_municipio_unico_por_departamento PASSED [ 81%]
+apps/usuarios/tests/test_models.py::test_mismo_nombre_en_otro_departamento_es_valido PASSED [ 81%]
+apps/usuarios/tests/test_models.py::test_entidad_tiene_jurisdiccion_por_municipios PASSED [ 82%]
+apps/historico/tests/test_ungrd.py::test_parsear_completa_el_cero_inicial_del_codigo_dane PASSED [ 82%]
+apps/historico/tests/test_ungrd.py::test_parsear_codigo_cero_y_hectareas_con_coma PASSED [ 83%]
+apps/prediccion/tests/test_modelo.py::test_las_variables_no_ven_meses_posteriores_a_t_menos_h[1] PASSED [ 83%]
+apps/prediccion/tests/test_modelo.py::test_las_variables_no_ven_meses_posteriores_a_t_menos_h[2] PASSED [ 84%]
+apps/prediccion/tests/test_modelo.py::test_las_variables_no_ven_meses_posteriores_a_t_menos_h[3] PASSED [ 84%]
+apps/prediccion/tests/test_modelo.py::test_los_meses_futuros_quedan_sin_etiqueta PASSED [ 85%]
+apps/prediccion/tests/test_modelo.py::test_metricas_sin_las_dos_clases_no_se_calculan PASSED [ 85%]
+apps/prediccion/tests/test_modelo.py::test_la_malla_cubre_colombia_y_nada_mas PASSED [ 86%]
+apps/prediccion/tests/test_validacion.py::test_agregado_es_la_probabilidad_de_al_menos_una_deteccion PASSED [ 86%]
+apps/satelital/tests/test_clientes.py::test_parsear_fila_firms_contra_datos_reales PASSED [ 87%]
+apps/satelital/tests/test_clientes.py::test_parsear_fila_firms_acq_time_sin_padding[58-0-58] PASSED [ 87%]
+apps/satelital/tests/test_clientes.py::test_parsear_fila_firms_acq_time_sin_padding[622-6-22] PASSED [ 88%]
+apps/satelital/tests/test_clientes.py::test_parsear_fila_firms_acq_time_sin_padding[1345-13-45] PASSED [ 88%]
+apps/satelital/tests/test_clientes.py::test_parsear_fila_firms_acq_time_sin_padding[0000-0-0] PASSED [ 89%]
+apps/satelital/tests/test_clientes.py::test_descargar_csv_detecta_map_key_invalida PASSED [ 89%]
+apps/satelital/tests/test_clientes.py::test_ventanas_de_dias_parte_en_bloques_de_cinco PASSED [ 90%]
+apps/satelital/tests/test_clientes.py::test_ventanas_de_dias_un_solo_dia PASSED [ 90%]
+apps/satelital/tests/test_clientes.py::test_ventanas_de_dias_rechaza_rango_invertido PASSED [ 91%]
+apps/satelital/tests/test_clientes.py::test_url_historica_incluye_sensor_y_fecha PASSED [ 91%]
+apps/satelital/tests/test_clientes.py::test_parsear_feature_inpe_contra_datos_reales PASSED [ 92%]
+apps/satelital/tests/test_clientes.py::test_parsear_feature_inpe_frp_nulo PASSED [ 92%]
+apps/satelital/tests/test_clientes.py::test_params_inpe_filtra_por_pais_y_fecha PASSED [ 93%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[Bogot\xe1--74.07-4.71] PASSED [ 93%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[Rionegro--75.37-6.15] PASSED [ 94%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[C\xfacuta (frontera)--72.51-7.89] PASSED [ 94%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[Leticia (Amazonas)--69.94--4.21] PASSED [ 95%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[Riohacha (costa)--72.91-11.54] PASSED [ 95%]
+apps/satelital/tests/test_geografia.py::test_puntos_dentro_de_colombia[Tumaco (Pac\xedfico)--78.76-1.8] PASSED [ 96%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Caracas--66.9-10.48] PASSED [ 96%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Llanos venezolanos--67.5-7.8] PASSED [ 97%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Maracaibo--71.64-10.64] PASSED [ 97%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Quito--78.47--0.18] PASSED [ 98%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Manaos (Brasil)--60.02--3.12] PASSED [ 98%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Ciudad de Panam\xe1--79.52-8.98] PASSED [ 99%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Mar Caribe abierto--75.0-14.0] PASSED [ 99%]
+apps/satelital/tests/test_geografia.py::test_puntos_fuera_de_colombia[Oc\xe9ano Pac\xedfico abierto--80.0-3.0] PASSED [100%]
+
+------------------ generated xml file: /out/backend-junit.xml ------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------------------------------
+apps/__init__.py                                                            0      0   100%
+apps/administracion/__init__.py                                             0      0   100%
+apps/administracion/admin.py                                                1      0   100%
+apps/administracion/apps.py                                                 5      0   100%
+apps/administracion/migrations/__init__.py                                  0      0   100%
+apps/administracion/models.py                                               1      0   100%
+apps/administracion/tests/__init__.py                                       0      0   100%
+apps/administracion/tests/test_models.py                                    0      0   100%
+apps/alertas/__init__.py                                                    0      0   100%
+apps/alertas/admin.py                                                      12      0   100%
+apps/alertas/apps.py                                                        5      0   100%
+apps/alertas/management/__init__.py                                         0      0   100%
+apps/alertas/management/commands/__init__.py                                0      0   100%
+apps/alertas/management/commands/simular_alertas.py                        72      0   100%
+apps/alertas/migrations/0001_initial.py                                     7      0   100%
+apps/alertas/migrations/__init__.py                                         0      0   100%
+apps/alertas/models.py                                                     29      1    97%   58
+apps/alertas/motor.py                                                      51      0   100%
+apps/alertas/serializers.py                                                10      0   100%
+apps/alertas/tests/__init__.py                                              0      0   100%
+apps/alertas/tests/test_api.py                                             21      0   100%
+apps/alertas/tests/test_models.py                                          24      0   100%
+apps/alertas/tests/test_motor.py                                           96      0   100%
+apps/alertas/tests/test_simular.py                                         26      0   100%
+apps/alertas/urls.py                                                        5      0   100%
+apps/alertas/views.py                                                      12      0   100%
+apps/historico/__init__.py                                                  0      0   100%
+apps/historico/admin.py                                                    13      0   100%
+apps/historico/apps.py                                                      5      0   100%
+apps/historico/clientes.py                                                 40      0   100%
+apps/historico/ideam.py                                                    77      0   100%
+apps/historico/management/__init__.py                                       0      0   100%
+apps/historico/management/commands/__init__.py                              0      0   100%
+apps/historico/management/commands/cargar_deforestacion_ideam.py           16      0   100%
+apps/historico/management/commands/cargar_incendios_ungrd.py               13      0   100%
+apps/historico/migrations/0001_initial.py                                   7      0   100%
+apps/historico/migrations/0002_incendio_reportado_solo_ideam.py             5      0   100%
+apps/historico/migrations/__init__.py                                       0      0   100%
+apps/historico/models.py                                                   32      1    97%   68
+apps/historico/serializers.py                                               9      0   100%
+apps/historico/tests/__init__.py                                            0      0   100%
+apps/historico/tests/test_ideam.py                                         74      0   100%
+apps/historico/tests/test_models.py                                        13      0   100%
+apps/historico/tests/test_ungrd.py                                         79      0   100%
+apps/historico/urls.py                                                      6      0   100%
+apps/historico/views.py                                                    40      0   100%
+apps/notificaciones/__init__.py                                             0      0   100%
+apps/notificaciones/admin.py                                                6      0   100%
+apps/notificaciones/apps.py                                                 5      0   100%
+apps/notificaciones/despachador.py                                         48      3    94%   34, 56, 70
+apps/notificaciones/migrations/0001_initial.py                              8      0   100%
+apps/notificaciones/migrations/__init__.py                                  0      0   100%
+apps/notificaciones/models.py                                              26      1    96%   49
+apps/notificaciones/serializers.py                                          7      0   100%
+apps/notificaciones/tasks.py                                               16      0   100%
+apps/notificaciones/tests/__init__.py                                       0      0   100%
+apps/notificaciones/tests/test_api.py                                      31      0   100%
+apps/notificaciones/tests/test_despachador.py                              63      0   100%
+apps/notificaciones/tests/test_models.py                                   18      0   100%
+apps/notificaciones/urls.py                                                 5      0   100%
+apps/notificaciones/views.py                                               20      0   100%
+apps/prediccion/__init__.py                                                 0      0   100%
+apps/prediccion/admin.py                                                    9      0   100%
+apps/prediccion/apps.py                                                     5      0   100%
+apps/prediccion/management/__init__.py                                      0      0   100%
+apps/prediccion/management/commands/__init__.py                             0      0   100%
+apps/prediccion/management/commands/entrenar_modelo_recurrencia.py         17      0   100%
+apps/prediccion/management/commands/validar_modelo_ungrd.py                20      0   100%
+apps/prediccion/migrations/0001_initial.py                                  8      0   100%
+apps/prediccion/migrations/0002_zona_mes_objetivo_corrida_metricas.py       5      0   100%
+apps/prediccion/migrations/__init__.py                                      0      0   100%
+apps/prediccion/modelo.py                                                 147      0   100%
+apps/prediccion/models.py                                                  28      2    93%   30, 51
+apps/prediccion/serializers.py                                             12      0   100%
+apps/prediccion/tasks.py                                                    5      0   100%
+apps/prediccion/tests/__init__.py                                           0      0   100%
+apps/prediccion/tests/test_api.py                                          48      0   100%
+apps/prediccion/tests/test_modelo.py                                       79      0   100%
+apps/prediccion/tests/test_models.py                                       26      0   100%
+apps/prediccion/tests/test_validacion.py                                   55      0   100%
+apps/prediccion/urls.py                                                     5      0   100%
+apps/prediccion/validacion.py                                              52      0   100%
+apps/prediccion/views.py                                                   40      0   100%
+apps/reportes/__init__.py                                                   0      0   100%
+apps/reportes/admin.py                                                      8      0   100%
+apps/reportes/apps.py                                                       5      0   100%
+apps/reportes/migrations/0001_initial.py                                    8      0   100%
+apps/reportes/migrations/__init__.py                                        0      0   100%
+apps/reportes/models.py                                                    44      1    98%   56
+apps/reportes/serializers.py                                               33      0   100%
+apps/reportes/tests/__init__.py                                             0      0   100%
+apps/reportes/tests/test_api.py                                           109      0   100%
+apps/reportes/tests/test_models.py                                         36      0   100%
+apps/reportes/urls.py                                                       5      0   100%
+apps/reportes/views.py                                                     53      0   100%
+apps/satelital/__init__.py                                                  0      0   100%
+apps/satelital/admin.py                                                     9      0   100%
+apps/satelital/apps.py                                                      5      0   100%
+apps/satelital/clientes.py                                                108      1    99%   59
+apps/satelital/geografia.py                                                13      0   100%
+apps/satelital/management/__init__.py                                       0      0   100%
+apps/satelital/management/commands/__init__.py                              0      0   100%
+apps/satelital/management/commands/cargar_historico_firms.py               23     23     0%   13-43
+apps/satelital/management/commands/depurar_focos_fuera_de_colombia.py      22      0   100%
+apps/satelital/migrations/0001_initial.py                                   6      0   100%
+apps/satelital/migrations/__init__.py                                       0      0   100%
+apps/satelital/models.py                                                   21      1    95%   75
+apps/satelital/serializers.py                                               9      0   100%
+apps/satelital/tasks.py                                                    21      0   100%
+apps/satelital/tests/__init__.py                                            0      0   100%
+apps/satelital/tests/test_api.py                                           56      0   100%
+apps/satelital/tests/test_clientes.py                                     129      0   100%
+apps/satelital/tests/test_depurar.py                                       24      0   100%
+apps/satelital/tests/test_geografia.py                                      8      0   100%
+apps/satelital/tests/test_models.py                                        15      0   100%
+apps/satelital/tests/test_tasks.py                                         36      0   100%
+apps/satelital/urls.py                                                      5      0   100%
+apps/satelital/views.py                                                    52      2    96%   32, 55
+apps/usuarios/__init__.py                                                   0      0   100%
+apps/usuarios/admin.py                                                     17      0   100%
+apps/usuarios/apps.py                                                       5      0   100%
+apps/usuarios/management/__init__.py                                        0      0   100%
+apps/usuarios/management/commands/__init__.py                               0      0   100%
+apps/usuarios/management/commands/cargar_municipios.py                     43      0   100%
+apps/usuarios/migrations/0001_initial.py                                    9      0   100%
+apps/usuarios/migrations/0002_alter_usuario_rol.py                          4      0   100%
+apps/usuarios/migrations/0003_municipio_codigo_dane_geom.py                 5      0   100%
+apps/usuarios/migrations/__init__.py                                        0      0   100%
+apps/usuarios/models.py                                                    30      1    97%   37
+apps/usuarios/permissions.py                                               13      0   100%
+apps/usuarios/serializers.py                                               35      0   100%
+apps/usuarios/tests/__init__.py                                             0      0   100%
+apps/usuarios/tests/test_api.py                                            73      0   100%
+apps/usuarios/tests/test_cargar_municipios.py                              32      0   100%
+apps/usuarios/tests/test_cargar_municipios_idempotente.py                  12      0   100%
+apps/usuarios/tests/test_models.py                                         18      0   100%
+apps/usuarios/urls.py                                                       7      0   100%
+apps/usuarios/views.py                                                     49      0   100%
+-----------------------------------------------------------------------------------------------------
+TOTAL                                                                    2835     37    99%
+============================= 200 passed in 40.64s =============================

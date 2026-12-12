@@ -1,0 +1,49 @@
+# Misma corrida que a2-api-jwt-roles.txt; en la imagen solo se recorta la lista de focos del caso 6.
+# Evidencia — API REST de Vigía con JWT y permisos por rol
+# Fecha: 2026-10-04 14:32 -05 · stack real: nginx 127.0.0.1:8080 → gunicorn (develop 99546d5, PR #28 mergeado) → PostGIS
+# Comandos curl tal cual se ejecutaron (zsh/bash). $PW y $ACCESS son variables de shell con la
+# contraseña y el token de acceso; en las respuestas, la contraseña y los tokens están enmascarados.
+# Usuario de prueba: demo_ciudadano (rol ciudadano).
+
+### 1. Sin token: /api/reportes/ es un endpoint protegido y rechaza la petición (401)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/reportes/'
+{"detail":"Las credenciales de autenticación no se proveyeron."}
+[HTTP 401]
+
+### 2. Obtención del JWT (access + refresh) (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -X POST 'http://127.0.0.1:8080/api/auth/token/' -H 'Content-Type: application/json' -d "{\"username\":\"demo_ciudadano\",\"password\":\"$PW\"}"
+{"refresh":"eyJhbGciO…[token enmascarado]…oO6U54","access":"eyJhbGciO…[token enmascarado]…3Aeh-M"}
+[HTTP 200]
+
+$ ACCESS=$(curl -sS -X POST 'http://127.0.0.1:8080/api/auth/token/' -H 'Content-Type: application/json' -d "{\"username\":\"demo_ciudadano\",\"password\":\"$PW\"}" | python3 -c 'import sys,json; print(json.load(sys.stdin)["access"])')
+
+### 3. Consulta autenticada: perfil del usuario del token (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/auth/yo/'
+{"id":4,"username":"demo_ciudadano","email":"demo@vigia.local","rol":"ciudadano","municipio_residencia":null,"entidad":null}
+[HTTP 200]
+
+### 4. Consulta autenticada: reportes propios del ciudadano (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/reportes/'
+{"count":0,"next":null,"previous":null,"results":[]}
+[HTTP 200]
+
+### 5. Permiso por rol: un ciudadano no puede validar reportes; solo el administrador (403)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -X POST -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/reportes/1/validar/'
+{"detail":"Usted no tiene permiso para realizar esta acción."}
+[HTTP 403]
+
+### 6. Focos de incendio (200). /api/focos/ es público por diseño: lo consume el Mapa Interactivo, que no exige sesión
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=2026-10-01&hasta=2026-10-04&fuente=NASA_FIRMS&bbox=-76,5,-74,7'
+{"count": 20, "next": null, "previous": null, "results": [{"id": 2031745, "fuente": "NASA_FIRMS", "latitud": 5.68169, "longitud": -74.58807, "fecha_hora": "2026-10-01T15:46:00-05:00", "confianza": "71", "brillo_frp": 5.74, "satelite": "Aqua"}, … (19 focos más; respuesta completa en a2-api-jwt-roles.txt)]}
+[HTTP 200]
+
+### 7. Validación de entrada: rango de fechas mayor a 31 días (400)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=2026-01-01&hasta=2026-09-01'
+{"desde":"El rango máximo es de 31 días."}
+[HTTP 400]
+
+### 8. Validación de entrada: fecha con formato inválido (400)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=04-10-2026'
+{"desde":"Formato inválido, usar AAAA-MM-DD o ISO 8601."}
+[HTTP 400]
+

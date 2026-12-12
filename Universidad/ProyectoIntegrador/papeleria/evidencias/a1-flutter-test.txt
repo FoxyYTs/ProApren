@@ -1,0 +1,31 @@
+$ cd app && flutter test   # 2026-10-04 19:54 -05, develop 5069b89
+  record_use 0.6.0 (1.1.1 available)
+  test_api 0.7.12 (0.7.14 available)
+  vector_math 2.4.2 (2.4.3 available)
+Got dependencies!
+9 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart
+00:00 +0: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: AppConfig agrega la barra final a la URL base
+00:00 +1: /home/foxyyts/Proyectos/Vigia/app/test/data/vigia_api_test.dart: iniciarSesion envía usuario y contraseña a auth/token/ y devuelve los tokens
+00:00 +2: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +3: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +4: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +5: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +6: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +7: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +8: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +9: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +10: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: arranca en la fecha del último foco cargado y trae todas las páginas
+00:00 +11: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: con más focos que el máximo dibuja solo los primeros y lo indica
+00:00 +12: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: con truncado, el desglose por fuente suma el total y no solo lo dibujado
+00:00 +13: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: sin truncado, el desglose se cuenta en el cliente sin peticiones extra
+00:00 +14: /home/foxyyts/Proyectos/Vigia/app/test/providers/focos_provider_test.dart: cambiar la ventana recalcula el rango pedido a la API
+00:00 +15: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: campos vacíos: muestra los dos errores y no llama a la API
+00:01 +16: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: campos vacíos: muestra los dos errores y no llama a la API
+00:01 +17: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: usuario con caracteres no permitidos se rechaza en el cliente
+00:01 +18: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: credenciales incorrectas: mensaje amable y se limpia la contraseña
+00:01 +19: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: login correcto: guarda la sesión y abre el panel
+00:01 +20: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: el registro aparece como próximo incremento, sin acción
+00:01 +21: /home/foxyyts/Proyectos/Vigia/app/test/screens/login_screen_test.dart: el botón de mostrar contraseña tiene etiqueta accesible
+00:01 +22: All tests passed!

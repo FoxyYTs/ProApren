@@ -1,0 +1,18 @@
+Corrida #1: 9373 celdas, prevalencia 0.1669, validación 2024-11..2025-10, prueba 2025-11..2026-10.
+Horizonte 1 mes(es) — prueba:
+  persistencia             {'auc': 0.7042, 'pr_auc': 0.3285, 'precision_top5': 0.523}
+  recurrencia_estacional   {'auc': 0.8638, 'pr_auc': 0.5713, 'precision_top5': 0.7674}
+  regresion_logistica      {'auc': 0.8915, 'pr_auc': 0.6182, 'precision_top5': 0.7638}
+  gradient_boosting        {'auc': 0.8955, 'pr_auc': 0.6283, 'precision_top5': 0.783}
+Horizonte 2 mes(es) — prueba:
+  persistencia             {'auc': 0.6536, 'pr_auc': 0.2656, 'precision_top5': 0.4704}
+  recurrencia_estacional   {'auc': 0.8638, 'pr_auc': 0.5713, 'precision_top5': 0.7674}
+  regresion_logistica      {'auc': 0.882, 'pr_auc': 0.6028, 'precision_top5': 0.7496}
+  gradient_boosting        {'auc': 0.8905, 'pr_auc': 0.6252, 'precision_top5': 0.7933}
+Horizonte 3 mes(es) — prueba:
+  persistencia             {'auc': 0.6332, 'pr_auc': 0.244, 'precision_top5': 0.4304}
+  recurrencia_estacional   {'auc': 0.8638, 'pr_auc': 0.5713, 'precision_top5': 0.7674}
+  regresion_logistica      {'auc': 0.8795, 'pr_auc': 0.5979, 'precision_top5': 0.7459}
+  gradient_boosting        {'auc': 0.8917, 'pr_auc': 0.6244, 'precision_top5': 0.7901}
+28119 zonas guardadas.
+Tiempo: 353 s  Memoria máx: 1237 MB

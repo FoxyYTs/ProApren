@@ -1,0 +1,28 @@
+# Ensayo de la simulación de escenarios de alerta (V3) — 31-oct-2026, 23:29 UTC
+# Rama feature/i4-motor-alertas, contenedores reconstruidos, bot @Fox_VigiaBot con 3 canales.
+$ docker compose exec backend python manage.py simular_alertas --pausa 2
+1. Detección satelital (foco en Santa Fe de Antioquia)
+   → Alerta #1 (deteccion_satelital)
+2. Coincidencia geográfica (reporte a ~1 km del foco)
+   → Alerta #2 (coincidencia_geografica)
+3. Acumulación (3 ciudadanos distintos en San Jerónimo)
+   reporte de demo_sim_ciudadano1: sin alerta todavía
+   reporte de demo_sim_ciudadano2: sin alerta todavía
+   reporte de demo_sim_ciudadano3: Alerta #3 (acumulacion_reportes)
+4. Validación manual (un administrador valida un reporte en Sopetrán)
+   → Alerta #4 (validacion_manual)
+Listo. Para borrar: simular_alertas --limpiar
+
+# Notificaciones registradas (alerta, tipo, canal, estado)
+1 deteccion_satelital     telegram_privado  enviado
+2 coincidencia_geografica telegram_privado  enviado
+2 coincidencia_geografica telegram_publico  enviado
+3 acumulacion_reportes    telegram_interno  enviado
+3 acumulacion_reportes    telegram_privado  enviado
+4 validacion_manual       telegram_privado  enviado
+4 validacion_manual       telegram_publico  enviado
+
+# Worker de Celery: 4 tareas despachar_alerta "succeeded" (1, 2, 2 y 2 envíos)
+
+$ docker compose exec backend python manage.py simular_alertas --limpiar
+Borrado: 16 objetos de alertas, 5 de reportes, 1 de focos, 4 de usuarios.

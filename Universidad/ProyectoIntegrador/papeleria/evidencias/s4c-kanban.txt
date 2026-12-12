@@ -1,0 +1,23 @@
+#1	Hecho	CLOSED	A1 · Definición del problema, PIN y justificación
+#2	Hecho	CLOSED	A2 · Levantamiento de requisitos y definición del alcance
+#3	Hecho	CLOSED	A3 · Identificación de fuentes de datos y credenciales de APIs
+#4	Hecho	CLOSED	D1 · Modelo de datos (ER con PostGIS)
+#5	Hecho	CLOSED	D2 · Diagramas UML (clases, casos de uso, secuencia, despliegue)
+#6	Hecho	CLOSED	D3 · Mapa de navegación
+#7	En revisión	OPEN	D4 · Diseño del modelo de recurrencia (variables, etiquetas y métricas)
+#8	Por hacer	OPEN	D5 · Diseño de la interfaz de predicción y del módulo de reportes
+#9	Hecho	CLOSED	I1 · Incremento 1 - Ingesta satelital: cliente NASA FIRMS
+#10	Hecho	CLOSED	I1b · Incremento 1 - Ingesta satelital: cliente INPE QUEIMADAS
+#11	Por hacer	OPEN	I1c · Incremento 1 - Ingesta histórica: clientes IDEAM y UNGRD
+#12	En curso	OPEN	I2 · Incremento 2 - Histórico de incendios y modelo de recurrencia
+#13	Hecho	CLOSED	I3 · Incremento 3 - API REST, autenticación y roles
+#14	En curso	OPEN	I4 · Incremento 4 - Motor de alertas y notificaciones (FCM y Telegram)
+#15	En curso	OPEN	I5 · Incremento 5 - Aplicación Flutter (mapa, reportes ciudadanos, predicción)
+#16	Backlog	OPEN	I6 · Incremento 6 - Panel de administración y generación de reportes
+#17	Backlog	OPEN	V1 · Plan de pruebas por módulo
+#18	En curso	OPEN	V2 · Pruebas unitarias y de integración con pytest (continuas por incremento)
+#19	Backlog	OPEN	V3 · Simulación de escenarios de alerta con datos de prueba
+#20	Backlog	OPEN	C1 · Manual técnico
+#21	Backlog	OPEN	C2 · Póster para el Encuentro de Ingeniería
+#22	Backlog	OPEN	C3 · Preparación de la sustentación final
+#27	Backlog	OPEN	I5b · Fotos de reportes ciudadanos: captura en vivo, compresión y retención

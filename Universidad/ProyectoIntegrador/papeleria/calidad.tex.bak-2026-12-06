@@ -1,0 +1,349 @@
+\documentclass[12pt]{article}
+
+% Codificación y lenguaje
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Fuente Times New Roman
+\usepackage{times}
+
+% Márgenes APA v7: 1 pulgada por todos los lados
+\usepackage[margin=1in]{geometry}
+
+% Interlineado doble
+\usepackage{setspace}
+\doublespacing
+
+% Sangría primera línea de cada párrafo
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+
+% Encabezado con número de página (esquina superior derecha)
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Formato de secciones APA v7
+% Nivel 1: centrado, negrita
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0em}{}
+\titlespacing{\section}{0pt}{*2}{*1}
+% Nivel 2: alineado a la izquierda, negrita
+\titleformat{\subsection}{\normalfont\bfseries}{}{0em}{}
+\titlespacing{\subsection}{0pt}{*1}{*0.5}
+
+% Bibliografía APA 7
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber, sortcites=true, sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+% Hipervínculos sin color visible al imprimir
+\usepackage[hidelinks]{hyperref}
+
+% Listas
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep}
+\setlist[enumerate]{noitemsep}
+
+% Diagrama de árbol (mapa de navegación)
+\usepackage{caption}
+\usepackage{forest}
+\usepackage{float}
+\usepackage{placeins}
+
+% Cronograma
+\usepackage{longtable}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage{graphicx}
+
+\usepackage{array}
+
+% ---------------------------------------------------------------
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \begin{center}
+        \vspace*{0.6in}
+
+        {\fontsize{20}{24}\selectfont\bfseries
+        \MakeUppercase{Vigía: Gestión de la Calidad del Producto de Software}}
+
+        \singlespacing
+        \vspace*{2\baselineskip}
+        {\fontsize{14}{16}\selectfont Modelo de calidad, plan de pruebas y resultados}
+        \vspace*{3\baselineskip}
+
+        {\fontsize{12}{14}\selectfont José Andrés Daza Gallego}
+
+        \vfill
+
+        {\fontsize{11}{13}\selectfont
+        Ingeniería Informática, Facultad de Ingenierías\\[0.15in]
+        Politécnico Colombiano Jaime Isaza Cadavid\\[0.15in]
+        Rionegro, Antioquia\\[0.15in]
+        Noviembre, 2026}
+
+        \vspace*{0.6in}
+        \doublespacing
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------
+\section{Introducción}
+
+Este documento reúne cómo se gestiona la calidad de Vigía, el sistema de alerta temprana de
+incendios forestales que se desarrolla como Proyecto Integrador. Responde al cuarto objetivo
+específico del anteproyecto, que pide verificar el funcionamiento del sistema con pruebas
+unitarias y de integración por módulo, documentadas en un plan de pruebas, y con simulaciones
+de escenarios de alerta.
+
+El texto tiene tres partes. La primera explica el enfoque de calidad que sigue el proyecto en
+su día a día. La segunda define qué significa calidad para Vigía usando el modelo de producto
+de la norma ISO/IEC 25010 \parencite{iso25010}. La tercera es el plan de pruebas, organizado
+según la documentación de pruebas de ISO/IEC/IEEE 29119-3 \parencite{iso29119-3}, junto con
+los resultados obtenidos al 1 de noviembre de 2026. El anexo lista cada caso de prueba
+ejecutado.
+
+% ---------------------------------------------------------------
+\section{Enfoque de la Calidad}
+
+Vigía se construye con un modelo incremental: cada incremento agrega una parte del sistema
+que funciona por sí sola, como la ingesta de datos satelitales o el motor de alertas. La
+calidad no se revisa al final, sino dentro de cada incremento. Ningún cambio llega a la rama
+principal de desarrollo (\texttt{develop}) sin pasar por tres filtros.
+
+El primero son las pruebas automatizadas. El backend en Django se prueba con pytest contra una
+base de datos PostgreSQL con PostGIS real dentro de Docker, porque buena parte de la lógica
+depende de cálculos geográficos (distancias en kilómetros, puntos dentro de Colombia) que una
+base de datos simulada no reproduciría. La aplicación en Flutter se prueba con
+\texttt{flutter test}, simulando el servidor para no depender de la red.
+
+El segundo es la revisión del cambio. Todo el trabajo se hace en una rama propia y entra a
+\texttt{develop} mediante un \textit{pull request} en GitHub, donde queda el historial de lo
+que se cambió y por qué. Sobre esos cambios corre además una revisión de seguridad
+automatizada. En el incremento del motor de alertas, por ejemplo, esa revisión detectó dos
+problemas que se corrigieron antes de integrar el cambio (sección de resultados).
+
+El tercero es la trazabilidad en el tablero Kanban del proyecto (GitHub Projects). Cada tarea
+del cronograma es un \textit{issue} con su fase (análisis, diseño, implementación,
+verificación o cierre), y los defectos que aparecen en las revisiones se registran también
+como \textit{issues}, para que no se pierdan entre una entrega y otra.
+
+Con esto, la definición de terminado de una tarea es la siguiente: las pruebas existentes y
+las nuevas pasan, el cambio quedó revisado en su \textit{pull request} y la tarea quedó
+actualizada en el tablero.
+
+% ---------------------------------------------------------------
+\section{Modelo de Calidad}
+
+La norma ISO/IEC 25010:2023 describe la calidad de un producto de software con nueve
+características: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de
+interacción, fiabilidad, seguridad, mantenibilidad, flexibilidad y protección (en inglés,
+\textit{safety}) \parencite{iso25010}. No todas pesan igual en Vigía. Un sistema de alertas
+tiene que avisar cuando hay un incendio y no avisar cuando no lo hay; tiene que seguir
+funcionando aunque una fuente de datos falle; y no puede permitir que cualquiera publique
+información falsa en un canal público. Por eso la adecuación funcional, la fiabilidad, la
+seguridad y la protección son las características prioritarias, y el resto se mide con
+menos detalle.
+
+La Tabla~\ref{tab:modelo} resume, para cada característica, qué se mide, la meta que se fijó
+y el valor actual. Cuando una métrica todavía no se mide, se dice explícitamente.
+
+\begin{singlespace}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}}
+\caption{Modelo de calidad de Vigía según ISO/IEC 25010:2023}\label{tab:modelo}\\
+\hline
+\textbf{Característica} & \textbf{Métrica} & \textbf{Meta} & \textbf{Valor actual} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Característica} & \textbf{Métrica} & \textbf{Meta} & \textbf{Valor actual} \\
+\hline
+\endhead
+Adecuación funcional (corrección) & Casos de prueba que pasan & 100~\% & 249 de 249 (100~\%) \\
+Adecuación funcional (completitud) & Condiciones de alerta del alcance implementadas & 4 de 4 & 4 de 4 \\
+Adecuación funcional (completitud) & Módulos del objetivo 4 con pruebas & 7 de 7 & 6 de 7 (el panel de administración aún no se construye) \\
+Fiabilidad (tolerancia a fallos) & Una fuente satelital caída no detiene a las demás & Sí, con prueba & Sí (CP-SAT) \\
+Fiabilidad (recuperabilidad) & Reintentos ante un fallo de Telegram & Hasta 3 & 3, cada 60 s (CP-NOT) \\
+Fiabilidad (disponibilidad) & Tiempo en línea del servicio & 99~\% mensual & Sin medir: el sistema aún no está desplegado \\
+Seguridad (autenticidad) & Endpoints protegidos que rechazan peticiones sin sesión & Todos & Todos los probados (CP-AUT, CP-ALE, CP-NOT, CP-REP) \\
+Seguridad (confidencialidad) & Datos visibles solo según el rol & Sí, con prueba & Sí: el ciudadano ve solo sus reportes y el administrador solo los de su jurisdicción (CP-REP) \\
+Seguridad (resistencia) & Hallazgos de seguridad abiertos & 0 al desplegar & 2 abiertos (\#30, \#31) y un plan diferido al despliegue \\
+Protección (\textit{safety}) & Alertas publicadas en el canal público sin confirmación & 0 & 0: solo coincidencia satelital o validación manual \\
+Protección (\textit{safety}) & Reportes de una sola persona que bastan para alertar & 0 & 0: se exigen 3 ciudadanos distintos \\
+Mantenibilidad (capacidad de prueba) & Cobertura del código del backend & $\geq$ 90~\% & 97,6~\% \\
+Mantenibilidad (capacidad de prueba) & Cobertura del código de la app & $\geq$ 70~\% & 65,5~\% (no cumple) \\
+Mantenibilidad (analizabilidad) & Advertencias del analizador de Flutter & 0 & 0 \\
+Eficiencia de desempeño (capacidad) & Focos históricos que el sistema almacena y consulta & Serie 2018--2026 & Cerca de 867 mil focos cargados \\
+Eficiencia de desempeño (tiempo) & Tiempo de respuesta de la API & $<$ 1 s (p95) & Sin medir: pendiente de pruebas de carga \\
+Compatibilidad (interoperabilidad) & Servicios externos integrados y probados & NASA FIRMS, INPE, UNGRD, IDEAM, Telegram & Los 5, con respuestas reales grabadas o datos sintéticos equivalentes \\
+Capacidad de interacción (inclusividad) & Controles con etiqueta accesible & Todos & Parcial: login sí; mapa pendiente (\#33) \\
+Flexibilidad (instalabilidad) & Pasos para levantar el sistema completo & 1 comando & 1 (\texttt{docker compose up}) \\
+\hline
+\end{longtable}
+\end{singlespace}
+
+Dos metas no se cumplen hoy y conviene decirlo. La cobertura de la aplicación (65,5~\%) está
+por debajo del 70~\% porque la pantalla del mapa y sus filtros, que dibujan sobre un mapa
+interactivo, no tienen pruebas de interfaz; la lógica que los alimenta sí está cubierta. Y la
+disponibilidad y el tiempo de respuesta no se pueden medir hasta desplegar el sistema en el
+servidor, lo que está previsto para el cierre del proyecto.
+
+% ---------------------------------------------------------------
+\section{Plan de Pruebas}
+
+\subsection{Alcance y Elementos de Prueba}
+
+El plan cubre los siete módulos que nombra el cuarto objetivo específico: autenticación y
+roles; mapa e integración de datos satelitales e históricos; modelo de recurrencia de
+incendios; reportes ciudadanos; motor de alertas; notificaciones; y panel de administración.
+A ellos se suma la aplicación web en Flutter, que es la cara visible del mapa y de la sesión.
+Quedan fuera, por ahora, las pruebas de carga y las de usabilidad con usuarios reales, porque
+dependen de tener el sistema desplegado.
+
+\subsection{Niveles de Prueba}
+
+Las pruebas unitarias revisan una pieza aislada: un modelo de datos, una regla del motor de
+alertas, el formato de un mensaje de Telegram. Las de integración prueban varias piezas
+juntas, casi siempre a través de la API REST: un ciudadano que crea un reporte, un
+administrador que lo valida, un usuario sin permisos que recibe un rechazo. Las de sistema
+reproducen escenarios completos con el comando \texttt{simular\_alertas}, que crea un foco
+satelital y reportes ciudadanos de prueba en municipios de Antioquia, dispara las cuatro
+condiciones de alerta y envía los mensajes reales a los canales de Telegram. Ese comando
+también deja la base de datos como estaba, así que se puede repetir sin riesgo.
+
+Las pruebas que dependen de servicios externos (NASA FIRMS, INPE, Telegram) no llaman a la
+red: usan respuestas grabadas de las APIs reales, de modo que siempre dan el mismo resultado.
+La conexión real con esos servicios se comprueba en las pruebas de sistema.
+
+\subsection{Entorno}
+
+El backend se prueba en el mismo contenedor de Docker que se usa en producción, con
+PostgreSQL 16 y PostGIS 3.4. La aplicación se prueba con el SDK de Flutter en el equipo de
+desarrollo. Las pruebas de sistema usan un bot de Telegram con tres canales (público, de
+entidades y de administradores) creado para el proyecto.
+
+\subsection{Criterios de Entrada y Salida}
+
+Un incremento entra a pruebas cuando su código compila, sus migraciones de base de datos
+están generadas y tiene pruebas propias para cada regla nueva. Sale de pruebas cuando todos
+los casos pasan, la cobertura del backend no baja del 90~\% y los hallazgos de la revisión
+de seguridad están corregidos o registrados como \textit{issue} con su justificación. Si una
+prueba falla, el cambio no se integra a \texttt{develop} hasta corregirlo.
+
+\subsection{Riesgos}
+
+El riesgo principal es que las pruebas pasen con datos de prueba y fallen con datos reales.
+Ya ocurrió dos veces durante el desarrollo: el campo de confianza de NASA FIRMS resultó ser una
+letra y no un número, y más de la mitad de los focos que devolvía el rectángulo de consulta
+de Colombia caían en países vecinos. Ambos casos se detectaron al probar contra las APIs
+reales y hoy tienen pruebas propias. Por eso las respuestas grabadas que usan las pruebas se
+tomaron de esas APIs, y no se escribieron a mano. Un segundo riesgo es la falta de pruebas de
+la pantalla del mapa, que ya se mencionó en el modelo de calidad.
+
+\subsection{Casos de Prueba}
+
+Cada caso tiene un identificador con el prefijo de su módulo. La Tabla~\ref{tab:resumen}
+resume cuántos hay por módulo, y el Anexo A lista los 249 uno por uno. El anexo se genera
+automáticamente a partir de los resultados de pytest y de \texttt{flutter test}, para que el
+documento no se desactualice respecto al código.
+
+\begin{table}[H]
+\centering
+\caption{Casos de prueba por módulo}\label{tab:resumen}
+\begin{tabular}{llrr}
+\hline
+\textbf{Prefijo} & \textbf{Módulo} & \textbf{Casos} & \textbf{Cobertura} \\
+\hline
+CP-AUT & Autenticación y roles & 26 & 99,5~\% \\
+CP-SAT & Datos satelitales & 55 & 90,6~\% \\
+CP-HIS & Datos históricos (UNGRD, IDEAM) & 18 & 99,6~\% \\
+CP-REC & Modelo de recurrencia & 22 & 99,4~\% \\
+CP-REP & Reportes ciudadanos & 31 & 99,3~\% \\
+CP-ALE & Motor de alertas & 29 & 99,5~\% \\
+CP-NOT & Notificaciones & 19 & 97,0~\% \\
+CP-ADM & Panel de administración & 0 & --- \\
+CP-APP & Aplicación web (Flutter) & 49 & 65,5~\% \\
+\hline
+ & \textbf{Total} & \textbf{249} & \\
+\hline
+\end{tabular}
+\end{table}
+
+Las pruebas del modelo de recurrencia incluyen una prueba de fuga de información para cada
+horizonte: verifican que alterar cualquier dato posterior al límite de predicción no cambia las
+variables. El panel de administración no tiene casos porque todavía no se construye.
+
+% ---------------------------------------------------------------
+\section{Resultados}
+
+Al 1 de noviembre de 2026 se ejecutaron 249 casos de prueba, 200 del backend y 49 de la
+aplicación, y todos pasaron. La cobertura del código del backend, sin contar los archivos de
+prueba, es de 97,6~\%; la de la aplicación es de 65,5~\%. El código del backend pasa además el
+analizador estático ruff sin advertencias. La simulación de escenarios generó
+las cuatro alertas esperadas y siete notificaciones, todas entregadas en el canal que les
+corresponde. Las evidencias están en la carpeta \texttt{evidencias/} con el prefijo
+\texttt{s4c-}.
+
+\subsection{Defectos Encontrados y Corregidos}
+
+Las pruebas y las revisiones encontraron defectos que se corrigieron antes de entregar. Los más
+importantes son estos:
+
+\begin{itemize}
+    \item El campo de confianza de NASA FIRMS se había diseñado como número, pero la API lo
+          entrega como letra (\textit{l}, \textit{n}, \textit{h}). Se cambió el modelo de datos.
+    \item El 57~\% de los focos consultados caía fuera de Colombia. Se agregó un filtro con el
+          contorno del país y un comando para depurar lo que ya estaba cargado.
+    \item El mapa mostraba un total equivocado por fuente cuando había más focos de los que se
+          dibujan. Se corrigió para pedir el conteo real al servidor.
+    \item La revisión de seguridad del motor de alertas encontró que la alerta del canal
+          público llevaba la ubicación marcada por el ciudadano, que nadie había validado. Ahora
+          usa la ubicación del satélite.
+    \item La misma revisión encontró que limpiar los datos de la simulación podía borrar los de
+          un usuario real que se registrara con un nombre parecido. Se corrigió y se agregó una
+          prueba para ese caso.
+    \item Cualquier administrador podía ver y validar los reportes de todo el país. Ahora solo
+          ve los de los municipios de su entidad, y fuera de ellos el sistema responde que el
+          reporte no existe.
+    \item La deforestación calculada a partir de los mapas del IDEAM se comparó con la cifra
+          oficial publicada: para 2024 el sistema obtiene 113.606 hectáreas frente a 113.608
+          oficiales, lo que confirma que el procesamiento del raster es correcto.
+\end{itemize}
+
+\subsection{Pendientes}
+
+Quedan abiertos dos defectos de seguridad registrados tras el Parcial 1: el límite de intentos
+del inicio de sesión se puede evadir falseando una cabecera (\#30), y los tokens de sesión en
+la versión web son legibles desde el navegador (\#31). Hay además un plan de endurecimiento
+que se aplicará al desplegar (secretos nuevos, actualización de Django y tratamiento seguro de
+las fotos de los reportes). En pruebas faltan la cobertura de la pantalla del mapa, las
+pruebas de carga y la medición de disponibilidad una vez desplegado el sistema.
+
+% ---------------------------------------------------------------
+\clearpage
+\printbibliography[title={Referencias}]
+
+\clearpage
+\appendix
+\section{Anexo A. Casos de Prueba Ejecutados}
+
+Resultados del 1 de noviembre de 2026. La descripción de cada caso es el nombre de la prueba
+en el código.
+
+\begin{singlespace}
+\footnotesize
+\input{calidad-casos.tex}
+\end{singlespace}
+
+\end{document}

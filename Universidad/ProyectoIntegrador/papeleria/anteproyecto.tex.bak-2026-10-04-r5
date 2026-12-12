@@ -1,0 +1,590 @@
+\documentclass[12pt]{article}
+
+% Codificación y lenguaje
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Fuente Times New Roman
+\usepackage{times}
+
+% Márgenes APA v7: 1 pulgada por todos los lados
+\usepackage[margin=1in]{geometry}
+
+% Interlineado doble
+\usepackage{setspace}
+\doublespacing
+
+% Sangría primera línea de cada párrafo
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+
+% Encabezado con número de página (esquina superior derecha)
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Formato de secciones APA v7
+% Nivel 1: centrado, negrita
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0em}{}
+\titlespacing{\section}{0pt}{*2}{*1}
+% Nivel 2: alineado a la izquierda, negrita
+\titleformat{\subsection}{\normalfont\bfseries}{}{0em}{}
+\titlespacing{\subsection}{0pt}{*1}{*0.5}
+
+% Bibliografía APA 7
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber, sortcites=true, sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+% Hipervínculos sin color visible al imprimir
+\usepackage[hidelinks]{hyperref}
+
+% Listas
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep}
+\setlist[enumerate]{noitemsep}
+
+% Diagrama de árbol (mapa de navegación)
+\usepackage{caption}
+\usepackage{forest}
+\usepackage{float}
+\usepackage{placeins}
+
+% Cronograma
+\usepackage{longtable}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage{graphicx}
+
+% ---------------------------------------------------------------
+\begin{document}
+
+% Página de título (formato de portada indicado por la docente — adaptación a la norma APA)
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \begin{center}
+        \vspace*{0.6in}
+
+        {\fontsize{20}{24}\selectfont\bfseries
+        \MakeUppercase{Vigía: Sistema de Alerta Temprana para la Detección y
+        Notificación de Incendios Forestales en Colombia}}
+
+        % 5 espacios de línea normal (sencillo, no interlineado doble)
+        \singlespacing
+        \vspace*{5\baselineskip}
+
+        {\fontsize{12}{14}\selectfont José Andrés Daza Gallego}
+
+        \vfill
+
+        {\fontsize{11}{13}\selectfont
+        Ingeniería Informática, Facultad de Ingenierías\\[0.15in]
+        Politécnico Colombiano Jaime Isaza Cadavid\\[0.15in]
+        Rionegro, Antioquia\\[0.15in]
+        Agosto, 2026}
+
+        \vspace*{0.6in}
+        \doublespacing
+    \end{center}
+\end{titlepage}
+
+% El cuerpo inicia en la página 2
+\setcounter{page}{2}
+
+% Tabla de contenido
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------
+\section{Descripción General}
+
+Vigía\footnote{Disponible en: \url{https://vigia.foxyyts.qzz.io}} es una plataforma de alerta temprana orientada a la detección y notificación de
+focos activos de incendios forestales en el territorio colombiano. El sistema integra datos
+provenientes de fuentes satelitales como NASA FIRMS e INPE QUEIMADAS, y los combina
+con datos históricos de deforestación (IDEAM y UNGRD) y con un histórico independiente
+de incendios forestales (archivo histórico de NASA FIRMS), sobre el cual un modelo de
+aprendizaje automático identifica zonas de incendio recurrente, para identificar y
+visualizar zonas de alta vulnerabilidad en un mapa interactivo. Los ciudadanos pueden
+reportar focos de incendio desde la aplicación web y móvil, y ante la detección de un
+foco activo o la validación de un reporte ciudadano, la plataforma lanza alertas
+automáticas a entidades públicas y ciudadanos a través de una aplicación web, una
+aplicación móvil y un bot de Telegram con tres canales, además de generar reportes de
+apoyo a la toma de decisiones, con el fin de que los receptores puedan tomar medidas preventivas y de
+autoprotección de forma oportuna.
+
+% ---------------------------------------------------------------
+\section{Planteamiento del Problema}
+
+\subsection{Contexto}
+
+Colombia atraviesa en 2026 la segunda temporada seca del año (julio--septiembre), que
+esta vez coincide con el fenómeno de El Niño 2026--2027. Al 21 de agosto de 2026 la
+Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD) reportaba 14 incendios
+forestales activos, la mayoría en Tolima y Cundinamarca; este último departamento
+llevaba 606 incendios en el año y 1.555 hectáreas afectadas \parencite{noticentro2026}.
+En esas mismas semanas, buena parte de la atención institucional estaba puesta en el
+terremoto de magnitud 7,4 del 10 de agosto en San José del Palmar, Chocó
+\parencite{infobae2026terremoto}.
+
+Un mes después la situación seguía activa. El 19 de septiembre la UNGRD reportaba 15
+incendios en seis departamentos (Tolima, Cundinamarca, Valle del Cauca, Cauca, Huila y
+Nariño), nueve de ellos en Tolima, y un incendio en los cerros de Cali había afectado más
+de 70 hectáreas y dejado dos bomberos lesionados \parencite{infobae2026balance}. Al 13 de
+septiembre, Cundinamarca sumaba 828 incendios y cerca de 3.140 hectáreas afectadas en 75
+municipios \parencite{noticentro2026sep}, y el 19 de septiembre comenzó un incendio en los
+cerros de Villa de Leyva, en Boyacá, un departamento que no aparecía en el balance de
+agosto \parencite{infobae2026villadeleyva}. A esto se suma la pérdida de bosque: según el
+IDEAM, en 2025 el país perdió 119.483 hectáreas por deforestación, un 5,2\,\% más que en
+2024 \parencite{espectador2026deforestacion}.
+
+\subsection{Identificación del PIN (Problema, Idea o Necesidad)}
+
+Los datos para seguir estos eventos existen y son de acceso gratuito. NASA FIRMS publica
+los focos de calor detectados por satélite en casi tiempo real y permite descargarlos
+mediante una API que solo exige registrar un correo electrónico para obtener una clave
+de acceso sin costo \parencite{firms2026mapkey}. El Programa Queimadas del INPE ofrece
+de forma libre los focos detectados en Suramérica, actualizados cada tres horas, junto
+con una serie histórica desde 1998 \parencite{inpe2026dados}. El IDEAM permite consultar
+y descargar sin registro las capas y estadísticas de deforestación por departamento y por
+corporación autónoma regional \parencite{ideam2026geovisor}, y la UNGRD publica sus
+registros de emergencias en el portal de datos abiertos del Estado
+\parencite{datosgov2026}.
+
+El problema no es la falta de datos, sino que están repartidos. Para saber si hay un foco
+activo cerca de un municipio, una persona tiene que entrar a varios portales, cruzar la
+información por su cuenta e interpretarla, y ninguna de esas fuentes le avisa cuando
+aparece un foco nuevo en su zona. Además, el histórico de incendios forestales se registra
+aparte del histórico de deforestación y no se está aprovechando para identificar las
+zonas donde los incendios se repiten año tras año. Se necesita entonces un sistema que
+reúna estas fuentes, use el histórico de incendios para reconocer zonas de recurrencia
+mediante un modelo de aprendizaje automático y entregue el resultado como alertas y
+reportes que entidades públicas y ciudadanos puedan entender y usar.
+
+\subsection{Análisis del Problema}
+
+La primera barrera es de acceso. Las plataformas de NASA FIRMS y del INPE están en inglés
+y en portugués, están pensadas para usuarios con formación técnica y no envían alertas a
+la población colombiana \parencite{infobae2026incendios}. Un funcionario municipal o un
+habitante rural puede tener derecho a esos datos y aun así no tener cómo usarlos.
+
+La segunda es de integración. El histórico de deforestación (IDEAM y UNGRD) y el
+histórico de incendios forestales están en fuentes y formatos distintos, de modo que no se
+pueden analizar juntos para saber qué zonas concentran incendios de forma recurrente.
+
+La tercera es de tiempo. Entre el paso del satélite y la publicación del dato hay un
+retraso de tres a cuatro horas, así que las primeras horas de un incendio quedan sin
+cubrir por esta vía. Ese vacío solo puede reducirse con información que venga de la
+propia comunidad.
+
+La cuarta es institucional. Cuando coinciden varias emergencias, como ocurrió en agosto
+de 2026 con el terremoto de Chocó, las entidades tienen menos personas disponibles para
+revisar fuentes de forma manual, y el monitoreo depende cada vez más de mecanismos
+automáticos.
+
+Por último, no existe un mecanismo que convierta estos datos dispersos en reportes
+consolidados que respalden las decisiones de las entidades públicas, por ejemplo, dónde
+concentrar la vigilancia o qué zonas priorizar en una temporada seca.
+
+\subsection{Formulación (Pregunta Problematizadora)}
+
+¿Cómo puede diseñarse e implementarse un sistema que integre datos satelitales de
+detección de incendios forestales, datos históricos de deforestación e incendios, y un
+modelo de aprendizaje automático para identificar zonas de incendio recurrente, con el
+fin de generar alertas tempranas y reportes accesibles y oportunos para entidades
+públicas y ciudadanos en el territorio colombiano?
+
+% ---------------------------------------------------------------
+\section{Objetivo General}
+
+Desarrollar un sistema de alerta temprana (Vigía), mediante la integración de datos
+satelitales de detección de incendios (NASA FIRMS, INPE QUEIMADAS), datos históricos de
+deforestación (IDEAM, UNGRD) y un histórico independiente de incendios forestales
+analizado con un modelo de aprendizaje automático, para la notificación oportuna a
+entidades públicas y ciudadanos, la generación de reportes de apoyo a la toma de
+decisiones y la predicción de zonas de incendio recurrente en el territorio colombiano,
+con énfasis en zonas de alta vulnerabilidad.
+
+% ---------------------------------------------------------------
+\section{Objetivos Específicos}
+
+\begin{enumerate}
+    \item Analizar los requisitos del sistema, las fuentes de datos satelitales disponibles
+          (NASA FIRMS e INPE QUEIMADAS), las fuentes de datos históricos de deforestación
+          (IDEAM y UNGRD) y de incendios forestales recurrentes, así como las necesidades
+          de reportes y de los usuarios, para la definición del alcance funcional de la
+          plataforma.
+
+    \item Diseñar la arquitectura del sistema, el modelo de base de datos, el modelo de
+          roles y permisos, el modelo de aprendizaje automático para la identificación de
+          zonas de incendio recurrente, y las interfaces de usuario de la plataforma web y
+          móvil, incluyendo la interfaz de predicción y el módulo de generación de
+          reportes.
+
+    \item Implementar una plataforma web y móvil para entidades públicas y ciudadanos,
+          con consulta de zonas de riesgo, recepción de alertas tempranas, reporte de
+          focos de incendios forestales, generación de reportes de incidentes y
+          visualización de las zonas de incendio recurrente predichas por el modelo.
+
+    \item Verificar el correcto funcionamiento del sistema mediante pruebas unitarias e
+          integración con pytest, incluyendo al menos una prueba de integración por cada
+          módulo del sistema (autenticación y roles, mapa e integración de datos
+          satelitales e históricos, modelo de recurrencia de incendios, reportes
+          ciudadanos, motor de alertas, notificaciones, panel de administración)
+          documentadas en un plan de pruebas, y mediante simulaciones de escenarios de
+          alerta con datos satelitales de prueba.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Alcance del Proyecto}
+
+\subsection{El Sistema Abarca}
+
+El sistema abarca el consumo e integración de datos satelitales de NASA FIRMS e INPE
+QUEIMADAS para la detección de focos activos de incendio, combinados con datos
+históricos de deforestación provenientes del IDEAM (archivos CSV y Shapefile
+descargados periódicamente mediante Celery Beat) y de la UNGRD (API Socrata de
+datos.gov.co) como contexto para la identificación de zonas de alta vulnerabilidad, así
+como con un histórico de incendios forestales independiente del histórico de
+deforestación, construido a partir del archivo histórico de focos de calor de NASA
+FIRMS. Sobre este último, un modelo de aprendizaje automático identifica zonas de
+incendio recurrente mediante una interfaz de predicción que las visualiza en el mapa
+interactivo. Toda esta información --datos satelitales en tiempo real, historial de
+deforestación y zonas de incendio recurrente predichas-- se integra en un mapa
+interactivo de identificación y visualización de zonas de riesgo, al que se accede
+mediante tres niveles de usuario: anónimo (consulta del mapa sin registro), ciudadano
+registrado (reporte de focos de incendio) y administrador de entidad pública (validación
+de reportes, exportación de datos y recepción de notificaciones prioritarias). El sistema
+genera alertas automáticas ante la detección de un foco activo por NASA FIRMS o INPE
+QUEIMADAS, la coincidencia de un reporte ciudadano con un foco satelital en un radio de
+10~km, la acumulación de reportes de al menos tres usuarios distintos dentro de un radio
+de 5~km en menos de una hora, o la validación manual de un reporte por parte de un
+administrador de entidad pública. Para reducir la información falsa, todo reporte
+ciudadano debe incluir una fotografía capturada en el momento con la cámara del
+dispositivo (no se admiten imágenes de la galería), junto con la ubicación y la hora en
+que se tomó. La fotografía se comprime en el dispositivo antes de enviarse y conserva sus
+metadatos EXIF (fecha, hora, coordenadas y dispositivo de captura), que se contrastan con
+los datos del reporte para detectar fraudes. Para limitar el almacenamiento y el
+tratamiento de datos personales, las fotografías se conservan según el estado del
+reporte: 7 días si fue rechazado, 30 días si no se validó y 90 días si fue validado o
+confirmado por satélite; pasado ese plazo, de los reportes validados solo se conserva
+una miniatura como evidencia. Complementan la plataforma un panel de administración para entidades públicas
+con validación manual de reportes, visualización de estadísticas de incidentes y
+exportación de datos en formato CSV, Excel y PDF, y un bot de Telegram con tres canales
+independientes: uno público de alertas para ciudadanos sin acceso a la aplicación, uno
+privado de notificaciones para administradores con reportes pendientes de validación, y
+uno interno de monitoreo del sistema para el equipo de desarrollo. El sistema cubre el
+territorio colombiano, con énfasis en zonas de alta vulnerabilidad.
+
+\subsection{El Sistema No Abarca}
+
+El sistema no contempla la toma de decisiones ni la ejecución de acciones operativas,
+responsabilidad que queda en manos de los receptores de la alerta, ni la integración con
+sistemas de despacho de emergencias. Tampoco cubre incendios urbanos o estructurales, ni
+incorpora sensores IoT para la detección local de temperatura y humo, funcionalidad que
+queda contemplada en la sección de Visión Futura. Asimismo, el sistema no garantiza una
+alerta inmediata en los primeros minutos de un incendio, dado el retraso inherente de
+tres a cuatro horas de los datos satelitales; si bien las entidades públicas pueden
+validar manualmente reportes ciudadanos para disparar una alerta sin esperar
+confirmación satelital, en ausencia de administradores activos y con pocos reportes
+ciudadanos en la zona el gap temporal sigue presente. Por último, la fotografía
+obligatoria reduce, pero no elimina, la posibilidad de reportes falsos; la veracidad de
+un reporte solo se confirma con la coincidencia satelital o con la validación de un
+administrador.
+
+\subsection{Stack Tecnológico}
+
+\begin{itemize}
+    \item \textbf{Backend:} Django REST Framework, PostgreSQL, PostGIS, Gunicorn,
+          Celery, Celery Beat, Redis, simplejwt.
+
+    \item \textbf{Aprendizaje automático:} pandas, scikit-learn (identificación de zonas
+          de incendio recurrente a partir del histórico de incendios).
+
+    \item \textbf{Frontend / Móvil:} Flutter (Provider, Workmanager,
+          flutter\_local\_notifications, flutter\_map, camera, firebase\_core,
+          firebase\_messaging).
+
+    \item \textbf{Infraestructura:} Docker Compose, Nginx, Cloudflare Tunnel, Firebase.
+
+    \item \textbf{Notificaciones:} Firebase Cloud Messaging (FCM), push web, push móvil,
+          bot de Telegram.
+
+    \item \textbf{Pruebas:} pytest.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Mapa de Navegación}
+
+La Figura~\ref{fig:mapa-navegacion} presenta el mapa de navegación de la plataforma,
+que ilustra las pantallas y flujos disponibles para los distintos niveles de usuario, así
+como los tres canales del bot de Telegram.
+
+\begin{figure}[H]
+    \singlespacing
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{forest}
+        for tree={
+            draw,
+            rounded corners,
+            align=center,
+            edge={-},
+            font=\small,
+            l sep+=8pt,
+            s sep+=6pt,
+        }
+        [Vigía
+            [Iniciar Sesión/\\Registrar Sesión
+                [Gestionar\\Usuario
+                    [Gestionar\\Permisos]
+                ]
+                [Gestionar Reportar\\Focos de Incendios]
+                [Gestionar\\Estadísticas]
+                [Gestionar\\Históricos]
+                [Gestionar\\Informes]
+                [Gestionar Bot\\de Telegram]
+            ]
+            [Mapa\\Interactivo]
+        ]
+    \end{forest}
+    }
+    \caption{Mapa de navegación de la plataforma Vigía.}
+    \label{fig:mapa-navegacion}
+\end{figure}
+
+% ---------------------------------------------------------------
+\section{Justificación}
+
+Los incendios forestales y la deforestación afectan a la vez los ecosistemas, el agua y la
+salud de las personas que viven cerca de las zonas afectadas. En Colombia el problema no
+es ocasional: se repite en cada temporada seca, se agrava con el fenómeno de El Niño y, como
+muestra el contexto de 2026, se extiende a departamentos que antes no figuraban en los
+balances. La gravedad de la temporada actual llevó al Ministerio de Ambiente a suspender,
+mediante la Resolución 1070 del 21 de agosto de 2026, las quemas abiertas controladas en
+todo el territorio nacional \parencite{caracol2026}.
+
+La Ley 1523 de 2012 organiza la gestión del riesgo de desastres en tres procesos:
+conocimiento del riesgo, reducción del riesgo y manejo de desastres. El conocimiento del
+riesgo incluye el monitoreo de las amenazas y la comunicación de esa información, y la
+alerta se define como el estado que se declara a partir de ese monitoreo para que las
+entidades y la población activen sus procedimientos \parencite{ley1523}. Vigía se ubica en
+ese primer proceso. No apaga incendios, no los previene ni reemplaza a los organismos de
+respuesta; su aporte es que la información sobre un foco llegue a tiempo, en español y en
+un formato comprensible, a quien tiene que actuar.
+
+Esto beneficia a varios actores. Las corporaciones autónomas regionales, como Corantioquia
+y Cornare, y los consejos municipales de gestión del riesgo contarían con alertas
+automáticas y reportes consolidados para decidir dónde concentrar la vigilancia. Los
+cuerpos de bomberos podrían conocer un foco detectado por satélite sin depender de que
+alguien lo encuentre primero en un portal técnico. Los ciudadanos de zonas rurales
+recibirían avisos por canales que ya usan, como el celular o Telegram, y además podrían
+reportar focos con fotografía, lo que ayuda a cubrir las horas en que el satélite todavía
+no ha detectado el incendio.
+
+El proyecto también es viable para entidades con poco presupuesto. Todas las fuentes de
+datos que usa son gratuitas y todo el software es libre, de modo que un municipio o una
+corporación podría desplegarlo sin pagar licencias. El modelo de recurrencia, por su
+parte, convierte el histórico de incendios, que hoy no se aprovecha, en información útil
+para planear cada temporada seca con anticipación.
+
+Por último, el proyecto se alinea con dos Objetivos de Desarrollo Sostenible de la
+Organización de las Naciones Unidas \parencite{onu2015}: el ODS~13 (Acción por el clima),
+en particular su meta de fortalecer la resiliencia y la capacidad de adaptación frente a
+los riesgos relacionados con el clima y los desastres naturales, y el ODS~15 (Vida de
+ecosistemas terrestres), que busca proteger los bosques y detener su deforestación.
+
+\section{Diseño Metodológico}
+
+\subsection{Metodología de Desarrollo}
+
+El desarrollo se rige por el \textbf{modelo incremental con prototipos}: el sistema se
+divide en módulos independientes (ingesta de datos, modelo de recurrencia, API y roles,
+alertas y notificaciones, aplicación móvil y web, administración y reportes) y cada
+incremento recorre su propio ciclo de análisis, diseño, codificación y prueba antes de
+integrarse al resto. Este modelo se eligió porque el proyecto es modular, lo desarrolla
+una sola persona y el modelo de aprendizaje automático requiere iterar sobre prototipos
+sucesivos, algo que un modelo en cascada no permite.
+
+La gestión del trabajo diario se hace con \textbf{Kanban}: las tareas se registran como
+\textit{issues} en un tablero de GitHub Projects con las columnas Backlog, Por hacer, En
+curso, En revisión y Hecho, y se limita el trabajo en curso a dos tarjetas simultáneas.
+Ese límite cuenta solo las tarjetas de desarrollo: las pruebas unitarias y de integración
+continuas (V2) acompañan cada incremento y no cuentan para él.
+El código se versiona con GitFlow (ramas \texttt{main}, \texttt{develop} y
+\texttt{feature/}) en el repositorio público del proyecto. El cronograma se planificó
+como una lista de tareas con fechas, a partir de la cual se genera el diagrama de Gantt, y
+su seguimiento se lleva en el tablero Kanban de GitHub Projects.
+
+\subsection{Fuentes y Técnicas de Recolección de Datos}
+
+\begin{itemize}
+    \item \textbf{Consumo programático de APIs:} NASA FIRMS y INPE QUEIMADAS (focos de
+          calor) y la API Socrata de la UNGRD en datos.gov.co, ejecutado periódicamente
+          mediante Celery Beat.
+    \item \textbf{Descarga de archivos:} IDEAM (CSV y Shapefile de deforestación) y el
+          archivo histórico de focos de calor de NASA FIRMS.
+    \item \textbf{Revisión documental:} informes oficiales, artículos de prensa y
+          literatura científica sobre incendios forestales en Colombia, usados en el
+          planteamiento del problema y el marco referencial.
+    \item \textbf{Reportes ciudadanos:} datos generados por los usuarios de la plataforma
+          y validados por administradores de entidades públicas.
+\end{itemize}
+
+\subsection{Metodología de Trabajo}
+
+La metodología se plantea por fases, una por cada objetivo específico.
+
+\begin{enumerate}[label=\textbf{Fase \arabic*.}, leftmargin=*]
+    \item \textbf{Análisis.} Actividades: identificación de requisitos, definición del
+          alcance, selección de fuentes de datos y gestión de credenciales de las APIs.
+          Resultados esperados: documento de problema, requisitos y alcance; fuentes de
+          datos y credenciales verificadas.
+
+    \item \textbf{Diseño.} Actividades: modelado de la base de datos, elaboración de
+          diagramas UML, definición del modelo de roles y permisos, mapa de navegación,
+          diseño del modelo de recurrencia de incendios y de la interfaz de predicción.
+          Resultados esperados: modelo entidad--relación, diagramas UML, mapa de
+          navegación y especificación del modelo de aprendizaje automático.
+
+    \item \textbf{Implementación.} Actividades: desarrollo por incrementos de la ingesta
+          de datos, el modelo de recurrencia, la API con autenticación y roles, el motor
+          de alertas y notificaciones, la aplicación Flutter y el panel de administración
+          con generación de reportes. Resultados esperados: plataforma web y móvil
+          funcional, integrada y desplegada mediante Docker Compose.
+
+    \item \textbf{Verificación.} Actividades: elaboración del plan de pruebas, pruebas
+          unitarias y de integración por módulo con pytest, y simulación de escenarios de
+          alerta con datos de prueba. Resultados esperados: plan de pruebas documentado,
+          informe de resultados y defectos corregidos.
+\end{enumerate}
+
+\subsection{Cronograma}
+
+El cronograma se presenta en la Tabla~\ref{tab:cronograma}, con las tareas de cada fase, el
+\textit{issue} del repositorio que las registra, el periodo planeado y su estado al 4 de
+octubre de 2026\IfFileExists{gantt-cronograma.png}{; la Figura~\ref{fig:gantt} lo muestra
+como diagrama de Gantt}{}. Los hitos de evaluación se indican en la Tabla~\ref{tab:hitos}.
+
+\begin{longtable}{@{}l p{5.6cm} l l p{3.1cm}@{}}
+\caption{Cronograma de tareas del proyecto y estado al 4 de octubre de 2026}\label{tab:cronograma}\\
+\hline
+\textbf{ID} & \textbf{Tarea} & \textbf{Issue} & \textbf{Periodo (2026)} & \textbf{Estado} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Tarea} & \textbf{Issue} & \textbf{Periodo (2026)} & \textbf{Estado} \\
+\hline
+\endhead
+\hline
+\endfoot
+\multicolumn{5}{l}{\textbf{Análisis}} \\
+A1 & Definición del problema, PIN y justificación & \#1 & 10 ago -- 29 ago & Hecho \\
+A2 & Levantamiento de requisitos y definición del alcance & \#2 & 24 ago -- 7 sep & Hecho \\
+A3 & Identificación de fuentes de datos y credenciales de APIs & \#3 & 1 sep -- 9 sep & Hecho \\
+\multicolumn{5}{l}{\textbf{Diseño}} \\
+D1 & Modelo de datos (ER con PostGIS) & \#4 & 4 sep -- 7 sep & Hecho \\
+D2 & Diagramas UML (clases, casos de uso, secuencia, despliegue) & \#5 & 7 sep -- 9 sep & Hecho \\
+D3 & Mapa de navegación & \#6 & 15 sep -- 21 sep & Hecho \\
+D4 & Diseño del modelo de recurrencia (variables, etiquetas y métricas) & \#7 & 24 sep -- 30 sep & Vencido; en revisión \\
+D5 & Diseño de la interfaz de predicción y del módulo de reportes & \#8 & 28 sep -- 5 oct & Pendiente \\
+\multicolumn{5}{l}{\textbf{Implementación}} \\
+I1 & Incremento 1 - Ingesta satelital: cliente NASA FIRMS & \#9 & 9 sep & Hecho \\
+I1b & Incremento 1 - Ingesta satelital: cliente INPE QUEIMADAS & \#10 & 24 sep -- 27 sep & Hecho (23 sep) \\
+I1c & Incremento 1 - Ingesta histórica: clientes IDEAM y UNGRD & \#11 & 28 sep -- 2 oct & Vencido; pendiente \\
+I2 & Incremento 2 - Histórico de incendios y modelo de recurrencia & \#12 & 6 oct -- 20 oct & En curso desde el 23 sep (adelantado) \\
+I3 & Incremento 3 - API REST, autenticación y roles & \#13 & 13 oct -- 27 oct & Hecho (23 sep, adelantado) \\
+I4 & Incremento 4 - Motor de alertas y notificaciones (FCM y Telegram) & \#14 & 21 oct -- 10 nov & Pendiente \\
+I5 & Incremento 5 - Aplicación Flutter (mapa, reportes ciudadanos, predicción) & \#15 & 27 oct -- 20 nov & En curso desde el 4 oct (adelantado) \\
+I5b & Fotos de reportes ciudadanos: captura en vivo, compresión y retención (parte de I5) & \#27 & 27 oct -- 20 nov & Pendiente \\
+I6 & Incremento 6 - Panel de administración y generación de reportes & \#16 & 10 nov -- 24 nov & Pendiente \\
+\multicolumn{5}{l}{\textbf{Verificación}} \\
+V1 & Plan de pruebas por módulo & \#17 & 19 oct -- 6 nov & Pendiente \\
+V2 & Pruebas unitarias y de integración con pytest (continuas por incremento) & \#18 & 6 oct -- 27 nov & En curso \\
+V3 & Simulación de escenarios de alerta con datos de prueba & \#19 & 16 nov -- 27 nov & Pendiente \\
+\multicolumn{5}{l}{\textbf{Cierre}} \\
+C1 & Manual técnico & \#20 & 9 nov -- 4 dic & Pendiente \\
+C2 & Póster para el Encuentro de Ingeniería & \#21 & 16 nov -- 5 dic & Pendiente \\
+C3 & Preparación de la sustentación final & \#22 & 1 dic -- 7 dic & Pendiente \\
+\end{longtable}
+\vspace{-0.8\baselineskip}
+{\small\noindent\textit{Nota.} Elaboración propia. Los periodos son los del plan base; el
+estado se tomó de los \textit{issues} y del tablero Kanban de github.com/FoxyYTs/Vigia el 4
+de octubre de 2026 (fechas en hora de Colombia).\par}
+
+Al 4 de octubre de 2026 están terminadas 9 de las 23 tareas: toda la fase de Análisis, tres
+de las cinco de Diseño y los incrementos I1, I1b e I3. Las fechas de la tabla son las
+planeadas; el estado sale de los \textit{issues} y del tablero Kanban del repositorio. Se
+decidió construir primero la aplicación de punta a punta y afinar después el modelo de
+aprendizaje automático, por lo que la API con autenticación y roles (I3) se cerró el 23 de
+septiembre, antes de su periodo; ese mismo día se incorporaron los modelos de datos de la
+predicción, con lo que comenzó I2, y la aplicación Flutter (I5) comenzó el 4 de octubre. Dos
+tareas están vencidas: el diseño del modelo de recurrencia (D4), que espera la aprobación
+de la malla y las variables propuestas, y la ingesta histórica del IDEAM y la UNGRD (I1c).
+La fila I5b se agregó el 30 de septiembre, tras la observación de la docente sobre los
+reportes falsos, y se desarrolla dentro del periodo de I5. Las pruebas unitarias y de
+integración (V2) se tratan como una tarea continua y ya están en curso: los incrementos
+cerrados tienen pruebas automatizadas con pytest, 127 en total, que pasan al 4 de octubre
+con una cobertura del 98~\%.
+
+\begin{table}[h]
+\centering
+\caption{Hitos de evaluación}\label{tab:hitos}
+\begin{tabular}{@{}l l@{}}
+\hline
+\textbf{Hito} & \textbf{Fecha (2026)} \\
+\hline
+Parcial\_1 - presentación de avance & 5 oct \\
+Seguimiento\_4 - avances del ciclo de desarrollo & 31 oct \\
+Seguimiento\_4* - gestión de la calidad & 7 nov \\
+Seguimiento\_5 - póster & 5 dic \\
+Parcial\_2 - sustentación & 7 dic \\
+\hline
+\end{tabular}
+\end{table}
+
+\IfFileExists{gantt-cronograma.png}{%
+\begin{figure}[p]
+\centering
+\includegraphics[angle=90,height=0.78\textheight]{gantt-cronograma.png}
+\caption{Diagrama de Gantt del proyecto al 4 de octubre de 2026}\label{fig:gantt}
+
+{\small\raggedright\textit{Nota.} Elaboración propia a partir del plan base (fechas
+planeadas) y de los \textit{issues} de github.com/FoxyYTs/Vigia (estado). Cada barra es el
+periodo planeado; el triángulo marca el cierre real del \textit{issue} y el punto con línea
+punteada, el inicio real anticipado. Las tareas A1 a D3 e I1 se registraron como
+\textit{issues} el 23 de septiembre, ya terminadas, por lo que solo se marca el cierre real
+de las tareas cerradas después de ese registro.\par}
+\end{figure}}{}
+\FloatBarrier
+
+% ---------------------------------------------------------------
+\section{Visión Futura}
+
+Las siguientes funcionalidades quedaron fuera del alcance del MVP por restricciones de
+tiempo, pero representan la evolución natural del sistema:
+
+\begin{itemize}
+    \item \textbf{Modelos predictivos avanzados con variables climáticas y de cobertura
+          vegetal} que amplíen el modelo de recurrencia del MVP, incorporando
+          temperatura, humedad, precipitación, viento e índices de peligro de incendio
+          obtenidos de fuentes meteorológicas en malla, para estimar la probabilidad de
+          incendio según las condiciones y no solo según el histórico de focos.
+
+    \item \textbf{Integración con sensores IoT} para la detección local de temperatura y
+          humo como fuente de datos complementaria a los satélites, permitiendo reducir
+          el gap temporal en las primeras horas de un incendio.
+
+    \item \textbf{Análisis automatizado de logs con inteligencia artificial} para mejorar
+          la calidad y el contexto de los mensajes del bot de Telegram, generando
+          comunicaciones más descriptivas y accionables para los receptores.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\clearpage
+\printbibliography[title={Referencias}]
+
+\end{document}

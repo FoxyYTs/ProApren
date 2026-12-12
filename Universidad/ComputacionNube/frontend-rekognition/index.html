@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detección de Objetos</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background: #f7f7f7; }
+  h1 { text-align: center; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  input[type="file"] { flex: 1; min-width: 180px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; }
+  button { padding: 8px 16px; border: none; border-radius: 4px; background: #2563eb; color: #fff; cursor: pointer; }
+  button:disabled { background: #93c5fd; cursor: not-allowed; }
+  button:hover:not(:disabled) { background: #1d4ed8; }
+  #estado { text-align: center; color: #888; font-size: 0.85em; margin-bottom: 16px; }
+  #resultado { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  #resultado img { max-width: 100%; border-radius: 6px; margin-bottom: 12px; display: block; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; background: #f0f4ff; padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; }
+  li span.conf { color: #666; font-size: 0.85em; }
+  [hidden] { display: none !important; }
+  h2 { font-size: 1.1em; margin: 32px 0 8px; }
+  #lista-historial { display: flex; flex-direction: column; gap: 10px; }
+  .item-historial { display: flex; gap: 10px; align-items: center; background: #fff; padding: 10px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .item-historial img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .item-historial .labels-resumen { font-size: 0.85em; color: #444; }
+</style>
+</head>
+<body>
+
+<h1>🔍 Detección de Objetos en Imágenes</h1>
+<div id="estado">Listo para subir una imagen</div>
+
+<form id="form-subida">
+  <input type="file" id="input-imagen" accept="image/*" required>
+  <button type="submit" id="btn-subir">Subir y analizar</button>
+</form>
+
+<div id="resultado" hidden>
+  <img id="img-preview" alt="Imagen subida">
+  <strong>Objetos detectados:</strong>
+  <ul id="lista-labels"></ul>
+</div>
+
+<h2>Historial de análisis anteriores</h2>
+<div id="historial">
+  <div id="lista-historial"></div>
+</div>
+
+<script>
+  // Reemplaza esta URL por el DNS de tu ALB del backend
+  const API_URL = "http://jadg-alb-backend-643245092.us-east-1.elb.amazonaws.com";
+
+  const estado = document.getElementById('estado');
+  const form = document.getElementById('form-subida');
+  const btnSubir = document.getElementById('btn-subir');
+  const inputImagen = document.getElementById('input-imagen');
+  const resultado = document.getElementById('resultado');
+  const imgPreview = document.getElementById('img-preview');
+  const listaLabels = document.getElementById('lista-labels');
+  const listaHistorial = document.getElementById('lista-historial');
+
+  async function cargarHistorial() {
+    try {
+      const res = await fetch(`${API_URL}/historial`);
+      const items = await res.json();
+
+      if (!res.ok) {
+        listaHistorial.innerHTML = `<p>⚠ ${items.error || 'No se pudo cargar el historial'}</p>`;
+        return;
+      }
+
+      if (items.length === 0) {
+        listaHistorial.innerHTML = '<p style="color:#888;">Todavía no hay análisis guardados.</p>';
+        return;
+      }
+
+      listaHistorial.innerHTML = '';
+      items.forEach((item) => {
+        const resumen = item.labels
+          .slice(0, 3)
+          .map((l) => l.Name)
+          .join(', ') || 'sin objetos detectados';
+
+        const div = document.createElement('div');
+        div.className = 'item-historial';
+        div.innerHTML = `
+          <img src="${item.image_url}" alt="">
+          <div>
+            <div><strong>${item.id}</strong></div>
+            <div class="labels-resumen">${resumen}</div>
+          </div>
+        `;
+        listaHistorial.appendChild(div);
+      });
+    } catch (err) {
+      listaHistorial.innerHTML = '<p>⚠ No se pudo conectar con el backend</p>';
+      console.error(err);
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const archivo = inputImagen.files[0];
+    if (!archivo) return;
+
+    btnSubir.disabled = true;
+    estado.textContent = 'Subiendo y analizando con Rekognition...';
+    resultado.hidden = true;
+
+    const formData = new FormData();
+    formData.append('imagen', archivo);
+
+    try {
+      const res = await fetch(`${API_URL}/upload`, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        estado.textContent = `⚠ ${data.error || 'Error desconocido'}`;
+        return;
+      }
+
+      imgPreview.src = data.image_url;
+      listaLabels.innerHTML = '';
+      data.labels.forEach((label) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${label.Name}</span><span class="conf">${label.Confidence}%</span>`;
+        listaLabels.appendChild(li);
+      });
+
+      resultado.hidden = false;
+      estado.textContent = `Listo — id: ${data.id}`;
+      cargarHistorial();
+    } catch (err) {
+      estado.textContent = '⚠ No se pudo conectar con el backend';
+      console.error(err);
+    } finally {
+      btnSubir.disabled = false;
+    }
+  });
+
+  cargarHistorial();
+</script>
+
+</body>
+</html>

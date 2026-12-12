@@ -1,0 +1,48 @@
+# Evidencia — API REST de Vigía con JWT y permisos por rol
+# Fecha: 2026-10-04 14:32 -05 · stack real: nginx 127.0.0.1:8080 → gunicorn (develop 99546d5, PR #28 mergeado) → PostGIS
+# Comandos curl tal cual se ejecutaron (zsh/bash). $PW y $ACCESS son variables de shell con la
+# contraseña y el token de acceso; en las respuestas, la contraseña y los tokens están enmascarados.
+# Usuario de prueba: demo_ciudadano (rol ciudadano).
+
+### 1. Sin token: /api/reportes/ es un endpoint protegido y rechaza la petición (401)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/reportes/'
+{"detail":"Las credenciales de autenticación no se proveyeron."}
+[HTTP 401]
+
+### 2. Obtención del JWT (access + refresh) (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -X POST 'http://127.0.0.1:8080/api/auth/token/' -H 'Content-Type: application/json' -d "{\"username\":\"demo_ciudadano\",\"password\":\"$PW\"}"
+{"refresh":"eyJhbGciO…[token enmascarado]…oO6U54","access":"eyJhbGciO…[token enmascarado]…3Aeh-M"}
+[HTTP 200]
+
+$ ACCESS=$(curl -sS -X POST 'http://127.0.0.1:8080/api/auth/token/' -H 'Content-Type: application/json' -d "{\"username\":\"demo_ciudadano\",\"password\":\"$PW\"}" | python3 -c 'import sys,json; print(json.load(sys.stdin)["access"])')
+
+### 3. Consulta autenticada: perfil del usuario del token (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/auth/yo/'
+{"id":4,"username":"demo_ciudadano","email":"demo@vigia.local","rol":"ciudadano","municipio_residencia":null,"entidad":null}
+[HTTP 200]
+
+### 4. Consulta autenticada: reportes propios del ciudadano (200)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/reportes/'
+{"count":0,"next":null,"previous":null,"results":[]}
+[HTTP 200]
+
+### 5. Permiso por rol: un ciudadano no puede validar reportes; solo el administrador (403)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' -X POST -H "Authorization: Bearer $ACCESS" 'http://127.0.0.1:8080/api/reportes/1/validar/'
+{"detail":"Usted no tiene permiso para realizar esta acción."}
+[HTTP 403]
+
+### 6. Focos de incendio (200). /api/focos/ es público por diseño: lo consume el Mapa Interactivo, que no exige sesión
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=2026-10-01&hasta=2026-10-04&fuente=NASA_FIRMS&bbox=-76,5,-74,7'
+{"count":20,"next":null,"previous":null,"results":[{"id":2031745,"fuente":"NASA_FIRMS","latitud":5.68169,"longitud":-74.58807,"fecha_hora":"2026-10-01T15:46:00-05:00","confianza":"71","brillo_frp":5.74,"satelite":"Aqua"},{"id":2031744,"fuente":"NASA_FIRMS","latitud":5.67812,"longitud":-74.54758,"fecha_hora":"2026-10-01T15:46:00-05:00","confianza":"75","brillo_frp":7.98,"satelite":"Aqua"},{"id":2031743,"fuente":"NASA_FIRMS","latitud":5.66887,"longitud":-74.54627,"fecha_hora":"2026-10-01T15:46:00-05:00","confianza":"79","brillo_frp":13.19,"satelite":"Aqua"},{"id":2030275,"fuente":"NASA_FIRMS","latitud":5.67666,"longitud":-74.54693,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":11.33,"satelite":"N20"},{"id":2030276,"fuente":"NASA_FIRMS","latitud":5.83733,"longitud":-75.9563,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"l","brillo_frp":2.8,"satelite":"N20"},{"id":2030277,"fuente":"NASA_FIRMS","latitud":5.95661,"longitud":-74.60928,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":10.94,"satelite":"N20"},{"id":2030278,"fuente":"NASA_FIRMS","latitud":6.01596,"longitud":-74.53339,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":14.52,"satelite":"N20"},{"id":2030279,"fuente":"NASA_FIRMS","latitud":6.67335,"longitud":-74.75476,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":5.3,"satelite":"N20"},{"id":2030280,"fuente":"NASA_FIRMS","latitud":6.67441,"longitud":-74.75276,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":6.88,"satelite":"N20"},{"id":2030282,"fuente":"NASA_FIRMS","latitud":6.98469,"longitud":-74.59381,"fecha_hora":"2026-10-01T13:56:00-05:00","confianza":"n","brillo_frp":28.04,"satelite":"N20"},{"id":2031393,"fuente":"NASA_FIRMS","latitud":5.67806,"longitud":-74.54662,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":30.02,"satelite":"N"},{"id":2031395,"fuente":"NASA_FIRMS","latitud":5.68611,"longitud":-74.58365,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":3.39,"satelite":"N"},{"id":2031401,"fuente":"NASA_FIRMS","latitud":5.95634,"longitud":-74.61093,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":8.13,"satelite":"N"},{"id":2031402,"fuente":"NASA_FIRMS","latitud":6.01821,"longitud":-74.53452,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":2.11,"satelite":"N"},{"id":2031403,"fuente":"NASA_FIRMS","latitud":6.48673,"longitud":-74.65828,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":3.97,"satelite":"N"},{"id":2031405,"fuente":"NASA_FIRMS","latitud":6.67449,"longitud":-74.75687,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":2.17,"satelite":"N"},{"id":2031406,"fuente":"NASA_FIRMS","latitud":6.89559,"longitud":-74.36156,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":1.14,"satelite":"N"},{"id":2031407,"fuente":"NASA_FIRMS","latitud":6.98568,"longitud":-74.59535,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":34.74,"satelite":"N"},{"id":2031408,"fuente":"NASA_FIRMS","latitud":6.98621,"longitud":-74.59181,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":31.82,"satelite":"N"},{"id":2031409,"fuente":"NASA_FIRMS","latitud":6.98956,"longitud":-74.59231,"fecha_hora":"2026-10-01T13:36:00-05:00","confianza":"n","brillo_frp":31.82,"satelite":"N"}]}
+[HTTP 200]
+
+### 7. Validación de entrada: rango de fechas mayor a 31 días (400)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=2026-01-01&hasta=2026-09-01'
+{"desde":"El rango máximo es de 31 días."}
+[HTTP 400]
+
+### 8. Validación de entrada: fecha con formato inválido (400)
+$ curl -sS -w '\n[HTTP %{http_code}]\n' 'http://127.0.0.1:8080/api/focos/?desde=04-10-2026'
+{"desde":"Formato inválido, usar AAAA-MM-DD o ISO 8601."}
+[HTTP 400]
+

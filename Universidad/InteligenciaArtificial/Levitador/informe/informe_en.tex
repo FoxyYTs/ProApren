@@ -1,0 +1,790 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------
+% Final report — Pneumatic levitator (Artificial Intelligence)
+% Build:  latexmk -pdf informe_en.tex
+% ---------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Pneumatic levitator — four AI controllers}
+\fancyhead[R]{\small ING10071 · PCJIC}
+\fancyfoot[L]{\scriptsize\color{gray}\textcopyright{} 2026 J.\,A. Daza Gallego and V. Sánchez Loaiza · All rights reserved · For grading use only}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{graphicx}
+\graphicspath{{../Datos/}}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, breaklines=true,
+        keywordstyle=\color{blue!60!black}\bfseries, commentstyle=\color{gray}\itshape,
+        columns=fullflexible, numbers=none, showstringspaces=false}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\tikzset{
+  inicio/.style={rectangle, rounded corners=8pt, draw, fill=gray!15, minimum width=3cm, minimum height=0.8cm, align=center, font=\small},
+  proceso/.style={rectangle, draw, fill=blue!8, text width=5.2cm, minimum height=0.8cm, align=center, font=\small},
+  decision/.style={diamond, draw, fill=orange!15, aspect=2.2, inner sep=1pt, text width=2.6cm, align=center, font=\small},
+  datos/.style={trapezium, trapezium left angle=72, trapezium right angle=108, draw, fill=green!10, text width=4.2cm, align=center, font=\small},
+  flecha/.style={-{Stealth[length=2.5mm]}, thick},
+}
+
+% Value still to be measured on the levitator: shown in red so it is not forgotten
+\newcommand{\pend}{\textcolor{red}{\textbf{[pending]}}}
+% Plot of a run: included if the PNG already exists in Datos/, otherwise a pending box
+\newcommand{\corrida}[2]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{../Datos/#1}%
+      {\includegraphics[width=0.8\linewidth]{#1}}%
+      {\fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering\small\color{red}%
+        Plot pending\\[2pt]\texttt{Datos/\detokenize{#1}}}}}%
+    \caption{#2}
+  \end{figure}}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\_\do.\do/}
+\usepackage{hyperxmp}
+\hypersetup{pdftitle={Pneumatic levitator: comparison of four artificial intelligence controllers},
+            pdfauthor={José Andrés Daza Gallego; Valentina Sánchez Loaiza},
+            pdfsubject={ING10071 Artificial Intelligence — Final report of the pneumatic levitator},
+            pdfkeywords={pneumatic levitator, fuzzy logic, neural network, Q-learning, transformer, ESP32},
+            pdfcopyright={Copyright (c) 2026 José Andrés Daza Gallego and Valentina Sánchez Loaiza. All rights reserved. For use only in grading ING10071 (PCJIC); any other use, including full or partial publication, requires written permission from the authors.},
+            pdflicenseurl={},
+            pdfdate={2026-12-04}}
+
+% ===============================================================
+\begin{document}
+\sloppy
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\large Politécnico Colombiano Jaime Isaza Cadavid\par}
+  {\normalsize Faculty of Engineering · Computer Engineering\par}
+  \vspace{2.5cm}
+  {\LARGE\bfseries Pneumatic levitator\par}
+  \vspace{0.6cm}
+  {\Large Comparison of four artificial intelligence controllers: fuzzy logic, neural network, reinforcement learning and a hybrid controller (transformer + reinforcement learning)\par}
+  \vspace{2.5cm}
+  {\large Final report\par}
+  \vspace{0.3cm}
+  {\normalsize ING10071 — Artificial Intelligence\par}
+  \vfill
+  {\large José Andrés Daza Gallego\par}
+  {\large Valentina Sánchez Loaiza\par}
+  \vspace{0.8cm}
+  {\normalsize Professor: Diego León Ramírez Bedoya\par}
+  \vspace{0.8cm}
+  {\normalsize Rionegro, Antioquia · December 2026\par}
+  \vspace{0.8cm}
+  {\footnotesize \textcopyright{} 2026 José Andrés Daza Gallego and Valentina Sánchez Loaiza. All rights reserved.\par}
+\end{titlepage}
+
+% ---------------- Copyright notice ----------------
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{small}
+\textbf{\textcopyright{} 2026 José Andrés Daza Gallego and Valentina Sánchez Loaiza. All rights reserved.}
+
+This report, its figures, tables and diagrams, the ESP32 firmware, the Python scripts, and the measured data that come with it are original works of their authors, made as coursework for ING10071 Artificial Intelligence (Politécnico Colombiano Jaime Isaza Cadavid, 2026-2).
+
+The course professor is given a limited, non-exclusive, non-transferable and revocable permission to read, run and copy these works only to grade the authors' work. Without prior, express and written permission from the authors, it is not allowed to publish, distribute or copy them, fully or partly (including text, figures, tables, code, data and analysis), in articles, conference papers, books, course material or any other medium; to make derivative works; to credit their authorship or co-authorship to anyone else; or to use them for commercial purposes or to train artificial intelligence models.
+
+The authors keep their moral rights under Colombian Law~23 of 1982 and Andean Decision~351 of 1993. The course example code and the network from the aprendemachinelearning.com article on which some parts were based belong to their respective authors.
+\end{small}
+\newpage
+
+\tableofcontents
+\newpage
+
+% ===============================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+In this project we controlled the height of a ball inside a tube using a fan, an HC-SR04 ultrasonic sensor and an ESP32. The goal was to keep the ball still at 15~cm and to compare four control methods from the course: (1) fuzzy logic with three defuzzification methods (centroid, mean of maximum and center of sums), (2) a neural network that learns to copy the fuzzy controller, (3) reinforcement learning with Q-learning, and (4) a hybrid controller, where a transformer (the one from class, which looks at the last 3 time steps) gives the main correction and Q-learning learns a small extra adjustment. We tested all of them on the real levitator with the same protocol. The hybrid controller had the lowest average error (1.38~cm over 3 runs), followed by the neural network (1.60~cm over 7 runs) and fuzzy logic with center of sums (1.97~cm over 3 runs). Q-learning trained from zero did not manage to control the ball well (6.31~cm over 3 runs), but with a table pretrained in simulation it went down to 1.52~cm (3 runs).
+
+% ===============================================================
+\clearpage
+\section{Introduction}
+
+A pneumatic levitator is a vertical tube with a fan at the bottom and a light ball inside. If the fan blows too little, the ball stays at the bottom; if it blows too much, the ball sticks to the top. The challenge is to find, at every moment, the right power so the ball stays at the height we want (the \emph{setpoint}).
+
+It sounds easy, but in our setup the useful range is very small: the ball goes from the bottom to the top between 63~\% and 66~\% of fan power (Figure~\ref{fig:barrido}). Also, the sensor is noisy and the power that holds the ball changes from one test to another (because the fan warms up or the voltage changes). That makes it a good problem to try artificial intelligence techniques.
+
+The goal of this work was to build and compare four controllers:
+\begin{enumerate}
+  \item \textbf{Fuzzy logic}: we write the rules ourselves.
+  \item \textbf{Neural network}: it learns by copying examples from the fuzzy controller.
+  \item \textbf{Reinforcement learning (Q-learning)}: it learns by itself, by trial and error.
+  \item \textbf{Hybrid (transformer + reinforcement learning)}: a transformer that copies the fuzzy controller gives the base and reinforcement learning improves it.
+\end{enumerate}
+
+% ===============================================================
+\clearpage
+\section{Setup and plant characterization}
+
+\begin{table}[H]
+\centering
+\caption{Levitator components.}
+\begin{tabular}{ll}
+\toprule
+Component & Detail \\
+\midrule
+Microcontroller & ESP32 (PlatformIO, Arduino framework) \\
+Actuator & 12~V fan driven by PWM on GPIO25 \\
+Driver & 2N2222 transistor with a 1N4007 protection diode \\
+Sensor & HC-SR04 on top of the tube (TRIGGER GPIO4, ECHO GPIO2) \\
+Useful travel & 31~cm (height 0 = bottom) \\
+Control cycle & 60~ms (the shortest the HC-SR04 can handle) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before controlling, we did an open-loop sweep: we raised the power from 0 to 100~\% in steps of 1~\% and measured the height at each step (Figure~\ref{fig:barrido}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{barrido_potencia_distancia.png}
+  \caption{Ball height vs.\ fan power (open loop).}
+  \label{fig:barrido}
+\end{figure}
+
+\textbf{What the plot shows.} The horizontal axis is the fan power (0 to 100~\%) and the vertical axis is the ball height in centimeters (0 is the bottom). Each dot is one measurement. Up to 60~\% the line stays at 0: the ball does not leave the bottom. Around 61~\% there is a single 6~cm spike (the ball jumped and fell back), and between 63~\% and 66~\% the line goes up almost vertically to about 29~cm: the air force becomes larger than the ball's weight and the ball shoots up to the top. From there the line stays flat. This tells us there is no fixed power that keeps the ball at mid-height, so closed-loop control is needed. The top height reads between 28.6 and 29~cm instead of 31~cm, because the HC-SR04 cannot measure well closer than about 2~cm; the small drop at the end is sensor error, not real movement.
+
+% ===============================================================
+\clearpage
+\section{Methodology}
+
+\subsection{Common framework}
+
+To make the comparison fair, all controllers use the same measurement and the same integral action. The only thing that changes is the function that computes the PWM \textbf{correction} (Figure~\ref{fig:flujo-comun}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Start (every 60 ms)};
+  \node (b) [datos, below=of a] {Read distance with the HC-SR04};
+  \node (c) [proceso, below=of b] {Height = bottom $-$ distance\\ and median of the last 3};
+  \node (d) [proceso, below=of c] {Error $e$ = height $-$ setpoint\\ filtered $de/dt$ ($\alpha = 0.5$)};
+  \node (e) [proceso, below=of d] {Equilibrium $\mathrel{-}= K_i \cdot e \cdot dt$\\ ($K_i = 0.4$, between 130 and 185)};
+  \node (f) [decision, below=of e] {Which method?};
+  \node (g) [proceso, below=1.0cm of f] {PWM = equilibrium + correction\\ (clipped to 0--255)};
+  \node (h) [inicio, below=of g] {Apply PWM to the fan};
+  \node (m0) [proceso, text width=2.3cm, left=1.6cm of f] {Fuzzy\\ m0, m1, m2};
+  \node (m3) [proceso, text width=2.3cm, right=1.6cm of f] {ANN m3 / Q m5\\ Hybrid m6};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d);
+  \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- (m0); \draw [flecha] (f) -- (m3);
+  \draw [flecha] (m0) |- (g); \draw [flecha] (m3) |- (g);
+  \draw [flecha] (g) -- (h);
+  \draw [flecha] (h.east) -- ++(4.6,0) |- (a.east);
+\end{tikzpicture}
+\caption{Flowchart of the common control loop (\texttt{pasoControl()} in \texttt{src/main.cpp}).}
+\label{fig:flujo-comun}
+\end{figure}
+
+\textbf{Explanation.} Every 60~ms the ESP32 reads the distance, turns it into height (zero is the bottom, measured at startup) and takes the median of the last three readings to remove false echoes. With the height it computes the error and the ball speed ($de/dt$), smoothed with a filter. Then comes the integral part: the ``equilibrium'' is the PWM that holds the ball, and it is adjusted little by little according to the error. We added this because the real equilibrium changes between tests (from 135 to 155); without it the ball stayed at 11 or 17~cm instead of 15. In the end, each method only decides how much to add to or subtract from the equilibrium.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Core of \texttt{pasoControl()}.}]
+float error = altura - setpointCM;
+derivadaFiltrada = ALFA_DERIVADA * derivada + (1 - ALFA_DERIVADA) * derivadaFiltrada;
+equilibrioAjustado = constrain(equilibrioAjustado - KI_EQUILIBRIO * error * dt,
+                               EQUILIBRIO_MIN, EQUILIBRIO_MAX);
+float correccion = metodo == RED_NEURONAL ? redNeuronal(error, derivadaFiltrada)
+                 : metodo == Q_LEARNING   ? qLearning(error, derivadaFiltrada)
+                 : inferir(error, derivadaFiltrada, metodo);   // fuzzy
+int pwm = constrain((int)(equilibrioAjustado + correccion), 0, 255);
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Test protocol and metrics}
+
+\begin{itemize}
+  \item Setpoint of 15~cm, 120~s test that always starts with the ball at the bottom (initial error $\approx -15$~cm).
+  \item After restarting the ESP32 we do a 30~s warm-up, because the first test used to get stuck at the bottom.
+  \item A test only counts if it starts with $e_0 \approx -15$~cm (we accept a difference of up to about 0.5~cm).
+  \item The tests are from several days (October, November and December 8, 2026). On December 8 we repositioned the sensor and checked the fan connection, so the setup is not identical between dates. That day we ran the Q-learning and hybrid tests, and repeated fuzzy logic and the network to be able to compare.
+  \item On December 8 the fan stopped by itself during a centroid test. We discarded that test and, after checking the connection, continued with the rest.
+  \item Data is recorded with \texttt{scripts/leer\_error.py} and metrics are computed with \texttt{scripts/comparar.py}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Metrics used for the comparison.}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Metric & What it means \\
+\midrule
+Average error & Mean of $|e|$ over the whole test. It shows how close the ball stayed overall. \\
+Maximum error & Largest $|e|$ after settling (the initial error is always 15~cm, so it is not counted). \\
+Oscillation & Mean peak-to-peak distance between ups and downs after settling, ignoring changes smaller than 0.5~cm (sensor noise). \\
+Settling time & First moment from which the error stays within $\pm 4$~cm for 5 seconds in a row. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\subsection{Training of Q-learning and the hybrid}
+
+These two methods learn on the levitator itself. With the command \texttt{e<n>} the ESP32 runs $n$ episodes of 20~s: in each one it drops the ball to the bottom, controls while exploring, and at the end lowers $\varepsilon$ and saves the table in its memory (NVS). Each episode prints its mean error, which gives the learning curve. We trained 60 episodes per method and then ran the same 120~s tests as with the other methods, without random actions. In those tests the table keeps updating while it controls, but each test starts with the table saved at the end of training.
+
+% ===============================================================
+\clearpage
+\section{Algorithm 1: Fuzzy logic}
+
+\subsection{How it works}
+
+It is a Mamdani controller with two inputs: the error $e$ (is the ball below, at the point, or above?) and the speed $de/dt$ (is it falling, still or rising?). Each input has three trapezoidal sets and the output has five (from ``very low'' to ``very high''), which represent a PWM correction between $-45$ and $+45$.
+
+\begin{table}[H]
+\centering
+\caption{9-rule base (output = PWM correction).}
+\begin{tabular}{l|ccc}
+\toprule
+ & Falling & Still & Rising \\
+\midrule
+Below & Very high & Very high & Medium \\
+At point & High & Medium & Low \\
+Above & Medium & Low & Very low \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The speed is what brakes: if the ball is below but already rising, we do not give it more air, so it does not overshoot.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inputs $e$ and $de/dt$};
+  \node (b) [proceso, below=of a] {Fuzzify: membership degree in each set (trapezoids)};
+  \node (c) [proceso, below=of b] {Strength of each rule = min($\mu_e$, $\mu_{de}$) for the 9 rules};
+  \node (d) [proceso, below=of c] {Sweep the output from $-45$ to $45$ in steps of 0.5 and clip each consequent with its strength};
+  \node (e) [decision, below=of d] {Method?};
+  \node (f2) [proceso, text width=3.2cm, below=0.9cm of e] {\textbf{m1 Mean of maximum}\\ average of the $x$ with the highest value};
+  \node (f1) [proceso, text width=3.2cm, left=0.5cm of f2] {\textbf{m0 Centroid}\\ center of mass of the max of the sets};
+  \node (f3) [proceso, text width=3.2cm, right=0.5cm of f2] {\textbf{m2 Center of sums}\\ like the centroid but adding the sets};
+  \node (g) [inicio, below=0.8cm of f2] {PWM correction};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -| (f1); \draw [flecha] (e) -- (f2); \draw [flecha] (e) -| (f3);
+  \draw [flecha] (f1) |- (g); \draw [flecha] (f2) -- (g); \draw [flecha] (f3) |- (g);
+\end{tikzpicture}
+\caption{Flowchart of the fuzzy inference (\texttt{inferir()} in \texttt{src/main.cpp}).}
+\label{fig:flujo-difuso}
+\end{figure}
+
+\textbf{Explanation.} First we compute how much the error and the speed belong to each set (for example, an error of $-3$~cm is a bit ``below'' and a bit ``at point''). The minimum of the two degrees gives the strength of each rule. Then we sweep the output from $-45$ to $45$ and each output set is clipped to the strength of its rule. The only difference between the three methods is how that shape is turned into a single number:
+\begin{itemize}
+  \item \textbf{Centroid (center of mass)}: takes the maximum of the clipped sets and computes its center of gravity.
+  \item \textbf{Mean of maximum}: averages the $x$ values where the shape is highest.
+  \item \textbf{Center of sums}: like the centroid, but it adds the sets instead of taking the maximum, so the areas where rules overlap weigh more.
+\end{itemize}
+
+The eFLL library used in the professor's example only has the centroid, so we wrote the inference by hand.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={The three defuzzification methods inside \texttt{inferir()}.}]
+if (m == CENTROIDE)        { num += x * agregado; den += agregado; }
+else if (m == CENTRO_SUMAS) { num += x * suma;     den += suma; }
+else { /* MEDIA_MAXIMOS: keeps the x with the highest degree and averages them */ }
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Results on the real levitator}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{error_tiempo.png}
+  \caption{Error vs.\ time for the three defuzzification methods (real levitator).}
+  \label{fig:difuso}
+\end{figure}
+
+\textbf{What the plot shows.} The horizontal axis is the test time (120~s) and the vertical axis is the error (height $-$ setpoint) in centimeters. The dashed line at 0 is the setpoint: the closer a curve stays to it, the better the control. Negative error means the ball is below 15~cm and positive means it is above. Each color is one defuzzification method: blue centroid, red mean of maximum and green center of sums.
+
+All three tests start at $-15$~cm. In the first 3--4~s the fan lifts the ball and it overshoots the setpoint: about $+15.7$~cm with centroid and mean of maximum, but only $+6.7$~cm with center of sums. Between 10 and 20~s the centroid and mean of maximum fall below again ($-8$ and $-6.6$~cm), while the center of sums settles without a big drop. After about 20~s all three keep oscillating around $\pm 2$--3~cm from the setpoint.
+
+To see them better, we compare them two at a time.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_tiempo_mom_vs_centroide.png}
+  \caption{Mean of maximum (red) vs.\ centroid (blue).}
+\end{figure}
+
+\textbf{What the plot shows.} Both methods have almost the same start: they reach the setpoint at 4~s, overshoot to almost $+15.7$~cm between 5 and 10~s and drop below the setpoint around 14~s. The centroid drops deeper ($-8$~cm) and settles earlier (14.4~s); the mean of maximum makes a second drop to $-5.7$~cm at 19~s and settles later (19.1~s). After that the difference is clear: the blue curve has many short noise spikes (down to $-4.7$~cm at 118~s), while the red one gets smoother over time and from 70~s on barely moves ($\pm 0.5$~cm). That is why the mean of maximum has a lower average error (1.83 vs.\ 2.13~cm) and lower oscillation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_tiempo_mom_vs_centro_sumas.png}
+  \caption{Mean of maximum (red) vs.\ center of sums (green).}
+\end{figure}
+
+\textbf{What the plot shows.} The big difference is at the start: the green curve (center of sums) only goes up to $+6.7$~cm, it does not have the big drops of the red one ($-6.6$ and $-5.7$~cm), and it settles first (11.2~s vs.\ 19.1~s). After that both stay within about $\pm 3$~cm, but in different ways: the green one has frequent short spikes and drifts to $-2.4$~cm at the end, while the red one is slower but smoother. In this test center of sums gets the lowest average error (1.66~cm) and mean of maximum the lowest oscillation.
+
+\textbf{When we repeated the tests.} That advantage of center of sums at the start did not hold: in its other two valid tests it overshot by $+14.5$ and $+16$~cm, like the others. With all the valid tests, the three methods are almost equal: 1.97~cm for center of sums (3 tests), 1.98~cm for centroid (2 tests) and 2.11~cm for mean of maximum (4 tests).
+
+% ===============================================================
+\clearpage
+\section{Algorithm 2: Neural network}
+
+\subsection{How it works}
+
+Instead of writing rules, we trained a neural network to \textbf{copy} what the fuzzy controller does. This is supervised learning: the network's ``teacher'' is the fuzzy controller. The network gets the same inputs ($e$ and $de/dt$) and returns the PWM correction. It is trained on the computer with Python and the weights are exported to a \texttt{.h} file that the ESP32 uses directly.
+
+\begin{table}[H]
+\centering
+\caption{Network architecture.}
+\begin{tabular}{ll}
+\toprule
+Part & Value \\
+\midrule
+Inputs & $e/20$ and $(de/dt)/50$, clipped to $[-1, 1]$, plus a bias \\
+Hidden layer & 10 neurons with hyperbolic tangent \\
+Output & 1 neuron $\tanh \times 45$ (correction between $-45$ and $45$) \\
+Training & Backpropagation, rate 0.03, 600\,000 iterations, seed 2 \\
+Data & One real fuzzy test (centroid and center of sums) \\
+Validation & Another real test the network never saw \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Start (on the PC)};
+  \node (b) [datos, below=of a] {Read the CSV of a real fuzzy test};
+  \node (c) [proceso, below=of b] {Redo the integral to know the equilibrium and get correction = PWM $-$ equilibrium};
+  \node (d) [proceso, below=of c] {Scale inputs to $[-1,1]$ and give the same weight to each $(e, de/dt)$ zone};
+  \node (e) [proceso, below=of d] {Take a random sample, run the forward pass and fix the weights with backpropagation};
+  \node (f) [decision, below=of e] {600\,000 iterations?};
+  \node (g) [proceso, below=0.8cm of f] {Measure the error on the validation test};
+  \node (h) [datos, below=of g] {Export \texttt{red\_neuronal.h} and check that C++ gives the same as Python};
+  \node (i) [inicio, below=of h] {On the ESP32: \texttt{redNeuronal(e, de)}};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- node[right]{yes} (g);
+  \draw [flecha] (f.east) -- node[above]{no} ++(1.2,0) |- (e.east);
+  \draw [flecha] (g) -- (h); \draw [flecha] (h) -- (i);
+\end{tikzpicture}
+\caption{Flowchart of the network training (\texttt{scripts/entrenar\_ann.py}).}
+\label{fig:flujo-red}
+\end{figure}
+
+\textbf{Explanation.} The test CSV stores the PWM, but not the correction. Since $\text{PWM} = \text{equilibrium} + \text{correction}$, we redo the firmware integral to know the equilibrium at each moment and get the correction the network must learn. We had to solve two problems:
+\begin{enumerate}
+  \item Almost all samples are near the setpoint, and very few are from when the ball rises fast. Without balancing, the network never learned to brake the rise. So we split the data into cells of 2~cm by 5~cm/s and give the same weight to each cell.
+  \item Center of sums only had data up to $e = +7$~cm, and beyond that the network gave corrections with the wrong sign. We fixed it by training with centroid and center of sums together.
+\end{enumerate}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Network forward pass on the ESP32 (\texttt{include/red\_neuronal.h}).}]
+float salida = ANN_PESOS_SALIDA[ANN_OCULTAS];          // output bias
+for (int i = 0; i < ANN_OCULTAS; i++) {
+  float suma = 0;
+  for (int j = 0; j < 3; j++) suma += entrada[j] * ANN_PESOS_OCULTA[j][i];
+  salida += tanhf(suma) * ANN_PESOS_SALIDA[i];
+}
+return tanhf(salida) * ANN_ESC_SALIDA;                  // correction in +-45
+\end{lstlisting}
+\end{minipage}\par
+
+As a baseline we also trained a linear regression with the same data: $\text{correction} = 2.12 - 36.04\,(e/20) - 42.72\,(de/dt)/50$. It shows how much it helps that the network is not linear.
+
+\subsection{Results on the real levitator}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_ann.png}
+  \caption{Error vs.\ time of the neural network, first valid test.}
+\end{figure}
+
+\textbf{What the plot shows.} As before, the horizontal axis is time, the vertical axis is error and the dashed line is the setpoint. The ball leaves the bottom at 3~s and overshoots a lot: it reaches $+15$~cm (almost the top) between 5 and 10~s. So the network did not copy the soft start of center of sums. Then it comes down, makes a small dip to $-3.7$~cm around 13~s, and from there it stays between $-2$ and $+2$~cm with short downward spikes, which are noisy sensor readings. In this test it took 10.6~s to settle and had a 1.63~cm average error.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_ann_2min.png}
+  \caption{Error vs.\ time of the neural network, another valid test.}
+\end{figure}
+
+\textbf{What the plot shows.} In this test the same network barely overshot: the peak was only $+3.5$~cm and it settled in 4.3~s, with a 1.26~cm average error, the best of the seven. After that it stays almost always between $-2$ and $+2.5$~cm. Comparing both plots shows that the start changes a lot between tests, even with the same controller: it depends on the state of the fan and where the sensor zero ended up.
+
+Over the seven valid tests the network had a 1.60~cm average error (between 1.26 and 1.84~cm) and usually settled faster than the fuzzy controller (between 4 and 12~s, vs.\ 11 to 24~s). The three tests from December 8 gave 1.57~cm, very close to the 1.63~cm of the four from November. The linear regression is close (1.79~cm, mean of 3 tests), which shows that this problem is quite similar to a linear PD controller.
+
+% ===============================================================
+\clearpage
+\section{Algorithm 3: Reinforcement learning (Q-learning)}
+
+\subsection{How it works}
+
+Here the controller \textbf{gets no rules and no examples}. It tries actions, gets a reward or a punishment, and fills a $Q$ table that says how good each action is in each state.
+
+\begin{itemize}
+  \item \textbf{State}: 45 cells = 9 error bands (finer near 0) $\times$ 5 speed bands. Speed is needed because with height alone we cannot tell if the ball is going up or down.
+  \item \textbf{Actions}: 7 PWM corrections: $-35, -20, -8, 0, 8, 20, 35$.
+  \item \textbf{Reward}: $r = -|e| - 0.02\,|de/dt|$ (punishes being far away and moving abruptly).
+  \item \textbf{Update}: $Q(s,a) \leftarrow Q(s,a) + \alpha\,[\,r + \gamma \max_{a'} Q(s',a') - Q(s,a)\,]$.
+  \item \textbf{Exploration}: $\varepsilon$-greedy, $\varepsilon$ starts at 0.3 and goes down $\times 0.97$ every episode until 0.02.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inputs $e$ and $de/dt$};
+  \node (b) [decision, below=of a] {Height $< 1$ or $> 29.5$ cm?};
+  \node (b2) [proceso, text width=3.2cm, right=1.2cm of b] {Fixed max or min push and \textbf{no learning}};
+  \node (c) [proceso, below=0.8cm of b] {State $s$ = error band $\times$ speed band};
+  \node (d) [proceso, below=of c] {Reward $r = -|e| - 0.02|de/dt|$ and update $Q(s_{prev}, a_{prev})$};
+  \node (e) [decision, below=of d] {Random number $< \varepsilon$?};
+  \node (f1) [proceso, text width=2.8cm, below left=0.8cm and -0.6cm of e] {Explore: random action};
+  \node (f2) [proceso, text width=2.8cm, below right=0.8cm and -0.6cm of e] {Exploit: action with the highest $Q(s,a)$};
+  \node (g) [proceso, below=2.2cm of e] {Save $s$ and $a$ for the next step};
+  \node (h) [inicio, below=of g] {Correction = chosen action};
+  \draw [flecha] (a) -- (b);
+  \draw [flecha] (b) -- node[above]{yes} (b2);
+  \draw [flecha] (b) -- node[right]{no} (c);
+  \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -| node[above left]{yes} (f1); \draw [flecha] (e) -| node[above right]{no} (f2);
+  \draw [flecha] (f1) |- (g); \draw [flecha] (f2) |- (g);
+  \draw [flecha] (g) -- (h);
+\end{tikzpicture}
+\caption{Flowchart of one Q-learning step (\texttt{qLearning()} in \texttt{src/main.cpp}).}
+\label{fig:flujo-q}
+\end{figure}
+
+\textbf{Explanation.} At each step we check which table cell the ball is in. With the reward of the current step we correct the value of the action taken in the previous step (this is how it learns which action led where). Then it picks the next action: almost always the best one in the table, but sometimes a random one to keep exploring. One key detail: when the ball is stuck at the bottom or the top, nothing is learned and the maximum or minimum push is applied. Without this, the ball resting at the bottom filled the table with useless punishments and it never learned. The table and $\varepsilon$ are saved in the ESP32 memory (NVS), so they survive a restart. The firmware trains with the command \texttt{e<n>} ($n$ episodes of 20~s).
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={$Q$ table update.}]
+float r = -fabsf(error) - 0.02f * fabsf(derivada);
+float &q = Q[qEstadoPrevio][qAccionPrevia];
+q += Q_ALFA * (r + Q_GAMMA * Q[s][mejorAccion(s)] - q);
+int a = qExplorar && random(1000) < qEpsilon * 1000 ? random(Q_N_ACCIONES) : mejorAccion(s);
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Results on the real levitator}
+
+\corrida{error_ql_curva.png}{Q-learning learning curve: mean error per episode.}
+
+\textbf{What the plot shows.} The horizontal axis is the episode number (each one is 20~s from the bottom) and the vertical axis is the mean error of that episode. If the controller is learning, the curve should go down over the episodes; the jumps up are episodes where it explores random actions. Here it \textbf{did not go down}: the first 10 episodes averaged 9.96~cm and the last 10 averaged 9.76~cm. A few single episodes were better (6.71~cm in episode 14), but that did not last.
+
+This is the second training. We repeated the first one because the fan failed that same day and we could not be sure it had not been affected. The first one gave something similar: from 9.96 to 9.73~cm, and a 7.40~cm average error in its three tests.
+
+\corrida{error_ql_corrida2.png}{Error vs.\ time of the trained Q-learning (real levitator), the middle one of the three tests.}
+
+\textbf{What the plot shows.} It is the same 120~s test as for the other methods, now without random actions: time on the horizontal axis, error on the vertical axis and the dashed line as the setpoint. The ball overshoots up to $+16$~cm, and between 50 and 90~s it goes up and down several times through almost the whole tube. At times it stays near the setpoint (for example, between 100 and 112~s), but then it leaves again up to $+15.7$~cm. The average error was 6.66~cm. The other two tests gave 5.02 and 7.24~cm, and in the last one it never stayed within $\pm 4$~cm for 5~s in a row.
+
+\textbf{Why we think it did not learn.} Each action lasts only 60~ms and the ball takes longer than that to react, so it is hard to know which action caused what. The table from the first training shows it: in many cells the 7 actions ended up with almost the same value, and in some the best action makes no sense (more power with the ball high and rising). We did not run a separate test to confirm this cause.
+
+\subsection{Second attempt: table pretrained in simulation}
+
+Since 60 episodes on the levitator were not enough, we trained the table beforehand on the PC, with a simulated model of the levitator (\path{scripts/preentrenar_q.py}). The states, actions and reward are the same. We changed three things:
+
+\begin{itemize}
+  \item \textbf{More episodes}: 1000 instead of 60, with $\alpha$ going down from 0.1 to 0.02.
+  \item \textbf{Eligibility traces} ($\lambda = 0.8$): each reward is shared among the last actions and not only the previous one, because the ball takes time to react.
+  \item \textbf{A different simulated levitator in each episode} (random delays, gain and equilibrium), so the table does not depend on a single model.
+\end{itemize}
+
+We trained 24 tables with different seeds and chose the best one in simulation. On the ESP32 (mode \path{m7}) that table is fixed: it is only used to pick the best action and it \textbf{does not learn on the levitator}.
+
+\corrida{error_qpre_corrida4.png}{Error vs.\ time of Q-learning with the pretrained table (real levitator), the middle one of the three valid tests.}
+
+\textbf{What the plot shows.} The ball overshoots up to $+10$~cm, settles at 7.6~s and no longer travels through the tube as before. The average error was 1.38~cm; the other two valid tests gave 1.88 and 1.29~cm. The mean is 1.52~cm, vs.\ 6.31~cm when training from zero. The oscillation (2.24~cm) is still higher than for the network or the hybrid, probably because there are only 7 actions and the output changes in jumps. Since we changed several things at once, we do not know how much each one helped.
+
+% ===============================================================
+\clearpage
+\section{Algorithm 4: Hybrid (transformer + reinforcement learning)}
+
+\subsection{Part 1: the transformer}
+
+The transformer is the one we saw in class. Unlike the neural network, which only sees the current moment, the transformer gets the \textbf{last 3 time steps} (180~ms) and, with an \emph{attention} mechanism, decides which step to pay more attention to. Each step has three values: $[e,\ de/dt,\ \text{previous correction}]$. Like the network, it learns to copy the fuzzy controller (it is supervised).
+\begin{gather*}
+Q = XW_q,\qquad K = XW_k,\qquad V = XW_v,\\
+A = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{3}}\right),\qquad Z = AV,\qquad \text{correction} = Z_{\text{last}}\,W_o + b
+\end{gather*}
+
+The class code did not work as it was, so we kept its architecture (one $3\times3$ attention head and a linear output) and fixed what was missing:
+
+\begin{table}[H]
+\centering
+\caption{Changes to the class transformer.}
+\small
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+Problem in the class example & What we did \\
+\midrule
+It trained with a single made-up sequence & 3-step windows taken from real fuzzy tests (3\,994 windows) \\
+No normalization (PWM $\approx 150$ vs.\ error $\approx 1$) & Normalize each column with mean and standard deviation; the constants go in the \texttt{.h} \\
+It predicted the full PWM & It predicts the correction, to keep the integral action \\
+Attention did not know which step was the newest & A learned $3\times3$ position added to the input \\
+Rate of 0.00001 and 150 epochs: it barely learned & Adam with batches of 64 and 20\,000 iterations \\
+No validation & Validated with another real test it never saw \\
+No C++ code for the forward pass & We wrote \texttt{transformerCorreccion()} in \texttt{include/transformer.h} and checked it gives the same as Python \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Start (on the PC)};
+  \node (b) [datos, below=of a] {Read real fuzzy tests and rebuild the correction};
+  \node (c) [proceso, below=of b] {Build 3-step windows $[e, de/dt, \text{prev. corr.}]$ and normalize};
+  \node (d) [proceso, below=of c] {Check backpropagation with a numerical gradient};
+  \node (e) [proceso, below=of d] {Balanced batch of 64: attention, prediction and hand-written backpropagation through the softmax; Adam};
+  \node (f) [decision, below=of e] {20\,000 iterations?};
+  \node (g) [proceso, below=0.8cm of f] {Measure the error on the validation test};
+  \node (h) [datos, below=of g] {Export \texttt{transformer.h}, compile it with g++ and compare with Python};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- node[right]{yes} (g);
+  \draw [flecha] (f.east) -- node[above]{no} ++(1.2,0) |- (e.east);
+  \draw [flecha] (g) -- (h);
+\end{tikzpicture}
+\caption{Flowchart of the transformer training (\texttt{scripts/entrenar\_transformer.py}).}
+\label{fig:flujo-transformer}
+\end{figure}
+
+\textbf{Explanation.} We used the same data and the same balanced sampling as the network, so they are comparable. Before training, the script checks that the hand-written derivatives match a numerical gradient; this way we know the backpropagation is correct. At the end it compiles the \texttt{.h} file with g++ and checks that the C++ code gives the same correction as Python. On the validation test the transformer copied the fuzzy controller with an error (RMSE) of 3.72 PWM units, vs.\ 4.15 for the network; so seeing the history did help a little. Looking at the attention, it gives 95~\% to the current step, 4~\% to the previous one and 1~\% to the oldest.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Transformer forward pass (\texttt{entrenar\_transformer.py}).}]
+Xp = X + p["P"]                                   # learned position
+Q, K, V = Xp @ p["Wq"], Xp @ p["Wk"], Xp @ p["Wv"]
+S = Q @ K.transpose(0, 2, 1) / np.sqrt(3)
+A = softmax(S)                                    # 3x3 attention
+Z = A @ V
+pred = Z[:, -1] @ p["Wo"] + p["b"]                # only the last step predicts
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Part 2: reinforcement learning on top}
+
+Plain Q-learning wastes a lot of time because it starts knowing nothing. The idea of the hybrid is to join both: the transformer (which already knows how to control because it copied the fuzzy controller) gives the main correction, and a $Q$ table learns a \textbf{small adjustment} that is added on top:
+\[
+\text{correction} = \text{transformer}(\text{last 3 steps}) + \text{adj}_Q(s), \qquad \text{adj} \in \{-6, -3, -1.5, 0, 1.5, 3, 6\}
+\]
+The transformer is not trained again; only the table learns. It uses the same 45 states, the same reward and the same $\alpha$, $\gamma$ and $\varepsilon$ as Q-learning, to keep the comparison fair. Near the bottom or the top only the transformer acts and nothing is learned.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inputs $e$ and $de/dt$};
+  \node (a2) [proceso, below=of a] {Add $[e, de/dt, \text{previous base}]$ to the 3-step buffer};
+  \node (b) [proceso, below=of a2] {Base = transformer(buffer)};
+  \node (c) [decision, below=of b] {Height $< 1$ or $> 29.5$ cm?};
+  \node (c2) [proceso, text width=3cm, right=1.2cm of c] {Correction = base, no learning};
+  \node (d) [proceso, below=0.8cm of c] {State $s$, reward and update $Q$ (same as in Q-learning)};
+  \node (e) [proceso, below=of d] {Choose a small adjustment with $\varepsilon$-greedy};
+  \node (f) [inicio, below=of e] {Correction = base + adjustment};
+  \draw [flecha] (a) -- (a2); \draw [flecha] (a2) -- (b); \draw [flecha] (b) -- (c);
+  \draw [flecha] (c) -- node[above]{yes} (c2);
+  \draw [flecha] (c) -- node[right]{no} (d);
+  \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+\end{tikzpicture}
+\caption{Flowchart of the hybrid controller (\texttt{mixto()} in \texttt{src/main.cpp}).}
+\label{fig:flujo-mixto}
+\end{figure}
+
+\textbf{Explanation.} Firmware mode \texttt{m6} uses the transformer from \texttt{include/transformer.h}. At each step it stores the new row in a 3-step buffer, computes the transformer correction and lets its own $Q$ table (separate from the \texttt{m5} one) decide whether to raise or lower it a bit. An important detail: as ``previous correction'' the transformer receives \textbf{its own output}, not the total correction. If it received the total, the noise from Q-learning exploration would reach it as input and it would see data it never saw in training. The adjustments go from $-6$ to $+6$ so they are small compared with the transformer correction ($\pm 45$).
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Hybrid controller on the ESP32 (\texttt{mixto()}).}]
+float base = transformerCorreccion(trHist);   // last 3 steps
+trBasePrev = base;                            // feed back its own output
+if (altura < Q_ALTURA_FONDO || altura > Q_ALTURA_TOPE) {
+  qEstadoPrevio = -1;                         // at the ends only the transformer
+  return base;
+}
+return base + QM_ACCIONES[pasoTabla(QM, qmEpsilon, error, derivada)];  // learned adjustment
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Results on the real levitator}
+
+\corrida{error_mixto_curva.png}{Hybrid learning curve: mean error per episode.}
+
+\textbf{What the plot shows.} Same as the Q-learning curve: episode on the horizontal axis and mean error on the vertical axis. Since the transformer already knows how to control, this curve starts much lower than the Q-learning one: 6.00~cm in the first 10 episodes vs.\ 9.96~cm. We expected the table to lower it a bit more, but that \textbf{did not happen}: the last 10 episodes averaged 6.07~cm. These values are higher than in the tests because each episode lasts only 20~s, and the rise from the bottom weighs a lot.
+
+\corrida{error_mixto_corrida3.png}{Error vs.\ time of the trained hybrid controller (real levitator), the middle one of the three valid tests.}
+
+\textbf{What the plot shows.} 120~s test of the hybrid controller, like the others. At the start it overshoots up to $+15.8$~cm, like almost all the methods, and it settles at 9.4~s. Around 45~s it drifts to $+3.7$~cm and recovers; from 60~s on it barely leaves the setpoint. The average error was 1.38~cm. The other two valid tests gave 1.54 and 1.22~cm.
+
+Compared with plain Q-learning (6.31~cm) the difference is huge. Compared with the network (1.60~cm overall and 1.57~cm that same day) it is small, and the ranges overlap: 1.22 to 1.54~cm for the hybrid and 1.26 to 1.84~cm for the network. Since the training curve did not go down, the good result most likely comes from the transformer and not from reinforcement learning. To confirm it we would have to test the transformer alone on the levitator, which we did not do.
+
+% ===============================================================
+\clearpage
+\section{Results}
+
+\subsection{Real levitator}
+
+\begin{table}[H]
+\centering
+\caption{Results on the real levitator (setpoint 15~cm, 120~s). Each row is the mean of its valid tests. Linear regression was only tested in November.}
+\label{tab:real}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Algorithm & Variant & \makecell{Average\\ error (cm)} & \makecell{Maximum\\ error (cm)} & \makecell{Oscillation\\ (cm)} & \makecell{Settling\\ time (s)} \\
+\midrule
+\multirow{3}{*}{Fuzzy logic} & Centroid (2 tests) & 1.98 & 4.37 & 1.77 & 13.08 \\
+ & Mean of maximum (4 tests) & 2.11 & 4.58 & 2.31 & 17.03 \\
+ & Center of sums (3 tests) & 1.97 & 4.76 & 2.26 & 12.28 \\
+\midrule
+Neural network & 10 hidden (7 tests) & 1.60 & 4.14 & 1.73 & 9.80 \\
+Linear regression (baseline) & 3 tests & 1.79 & 4.75 & 1.78 & 10.50 \\
+\midrule
+Q-learning & From zero (3 tests) & 6.31 & 15.68* & 3.70* & 27.0 / 98.6 / no* \\
+ & Pretrained (3 tests) & 1.52 & 4.58 & 2.24 & \textbf{7.96} \\
+Hybrid & Transformer + Q (3 tests) & \textbf{1.38} & \textbf{3.79} & \textbf{1.42} & 9.68 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize * One of the three Q-learning tests from zero never settled. The maximum error and the oscillation are the mean of the other two, which met the 5~s criterion but drifted away again later.}
+\end{table}
+
+\subsection{Comparison table of changes per algorithm}
+
+\begin{table}[H]
+\centering
+\caption{Changes we made to each algorithm, why, and what happened.}
+\small
+\begin{tabularx}{\linewidth}{p{2.1cm}XXX}
+\toprule
+Algorithm & Change & Why & Result \\
+\midrule
+\multirow{4}{*}{Fuzzy} & 1 input (distance), 3 rules, PWM 0--255 (professor's example) $\to$ 2 inputs ($e$, $de/dt$), 9 rules, correction $\pm 45$ & The ball bounced from bottom to top every 5~s & From a 10.7~cm deviation to $\pm 1.1$~cm \\
+ & Add integral action on the equilibrium & The equilibrium changes between tests (135--155) & Removed the fixed error (it stayed at 11 or 17~cm) \\
+ & Rule ``below + still'' from high to very high & With $+14$ the ball did not lift off & It always lifts off \\
+ & Cycle from 700~ms to 60~ms with median of 3 & The ball crossed half the tube between readings & Much finer control \\
+\midrule
+\multirow{3}{*}{\makecell[l]{Neural\\ network}} & Copy only center of sums $\to$ centroid + center of sums & Beyond $e = +7$~cm it gave the wrong sign & Corrections with the right sign \\
+ & Balanced sampling by cells & Without it, it did not learn to brake the rise & It learned to brake \\
+ & Predict the correction, not the PWM & The equilibrium changes between tests & Works with any equilibrium \\
+\midrule
+Q-learning & No learning at the bottom or top & The table filled with useless punishments & It avoided that problem, but on the levitator it was not enough to learn to control \\
+ & Table pretrained in simulation (1000 episodes, traces, random levitators) and fixed on the ESP32 & 60 episodes from zero were not enough & It went down from 6.31 to 1.52~cm \\
+\midrule
+\multirow{4}{*}{Hybrid} & Class transformer $\to$ real windows, normalization, learned position, Adam & The example as it was did not learn & Copies the fuzzy controller better than the network (RMSE 3.72 vs.\ 4.15) \\
+ & Predict the correction, not the PWM & Keep the integral action & Works with any equilibrium \\
+ & Feed back only the transformer output, not the total correction & So exploration noise does not reach it as input & The transformer always sees data like its training data \\
+ & Adjustments of $\pm 6$ (Q-learning uses $\pm 35$) & So reinforcement only polishes and does not override the transformer & It controlled well (1.38~cm), but the error did not go down during training \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Table of best parameters}
+
+\begin{table}[H]
+\centering
+\caption{Best parameters found for each algorithm.}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Algorithm & Best parameters \\
+\midrule
+Common to all & 60~ms cycle, median of 3, $de/dt$ filter $\alpha = 0.5$, $K_i = 0.4$, initial equilibrium 152 (limits 130--185) \\
+Fuzzy logic & Mamdani, 2 inputs $\times$ 3 sets, 9 rules, output $\pm 45$ in steps of 0.5. The three defuzzification methods were very close (1.97 to 2.11~cm) \\
+Neural network & 2 inputs + bias, 10 hidden $\tanh$, output $\tanh \times 45$, rate 0.03, 600\,000 iterations, centroid + center of sums data with balanced sampling \\
+Q-learning & 45 states, 7 actions ($\pm 35$), $\alpha = 0.3$, $\gamma = 0.95$, $\varepsilon$ 0.3 $\to$ 0.02 ($\times 0.97$ per episode), 20~s episodes, no learning with height $< 1$ or $> 29.5$~cm. Best version: table pretrained with 1000 simulated episodes, $\alpha$ 0.1 $\to$ 0.02, $\gamma = 0.95$, $\lambda = 0.8$, fixed on the ESP32 \\
+\makecell[l]{Transformer\\ (hybrid base)} & 3-step window $[e, de/dt, \text{prev. corr.}]$, $d = 3$, one head, learned position, linear output, Adam (rate 0.003, batches of 64, 20\,000 iterations), same data and balance as the network \\
+Hybrid & Transformer + 45-state $Q$ table with adjustments $\{0, \pm 1.5, \pm 3, \pm 6\}$, feeding back only the transformer output, $\alpha = 0.3$, $\gamma = 0.95$, same $\varepsilon$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{General comparison table}
+
+\begin{table}[H]
+\centering
+\caption{General comparison of the four algorithms.}
+\small
+\begin{tabularx}{\linewidth}{lXXXX}
+\toprule
+ & Fuzzy logic & Neural network & Q-learning & Hybrid \\
+\midrule
+Type of learning & Does not learn (written rules) & Supervised & Reinforcement & Supervised + reinforcement \\
+What it needs & Knowing the system to write the rules & A working controller to copy & Only the reward & A controller to copy + the reward \\
+Where it learns & — & On the PC & On the levitator (the pretrained version, on the PC) & On the PC, then on the levitator \\
+Can it beat its source? & — & In principle no, although here it was slightly better & Yes & Yes \\
+How easy to understand & High (rules can be read) & Low (just weights) & Medium (table can be read) & Low \\
+Sees the history & No & No & No & Yes (3 steps) \\
+Memory on the ESP32 & 9 rules, 11 sets & 41 weights & 315 values & 52 values + 315 in the table \\
+Tested on the levitator & Yes & Yes & Yes & Yes \\
+Average error & 1.97~cm (center of sums) & 1.60~cm & 6.31~cm from zero; 1.52~cm pretrained & 1.38~cm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\clearpage
+\section{Conclusions}
+
+\begin{enumerate}
+  \item The levitator cannot be controlled with a fixed power: the ball goes from the bottom to the top with only 3~\% more power. That is why every method needed the integral action, which adjusts the equilibrium point by itself. Without it, no method reached 15~cm.
+  \item In fuzzy logic, the defuzzification method changed the average error very little (between 1.97 and 2.11~cm). In the first comparison center of sums seemed to start better, but that advantage did not hold when we repeated the tests. Mean of maximum took the longest to settle (17.0~s on average).
+  \item The neural network had a 1.60~cm average error, a bit better than the fuzzy controller it copies (1.97~cm with center of sums). The hardest part was not the network but preparing the data: rebuilding the correction and balancing the samples. Linear regression was close, so the problem is almost linear.
+  \item Q-learning starts knowing nothing, so it needs many episodes to fill the table, and 45 cells give a coarse control compared with fuzzy logic and the network, which change the output smoothly. On the levitator 60 episodes were not enough: the error per episode barely went down (from 9.96 to 9.76~cm) and in the tests it ended at 6.31~cm, the worst of all. With the table pretrained in simulation it went down to 1.52~cm, at the level of the network and the hybrid. So the 45-cell table is enough to control; what failed was learning from zero with so little experience.
+  \item The transformer copied the fuzzy controller better than the network (RMSE 3.72 vs.\ 4.15) because it sees the last 3 steps, although almost all its attention (95~\%) goes to the current step. To make it work we had to fix several things in the class example: real data, normalization, learned position and predicting the correction.
+  \item The hybrid (transformer + reinforcement learning) does not have to learn from zero: the transformer already knows how to control and reinforcement learning only learns a small adjustment. So that exploration does not confuse the transformer, it receives its own output and not the total correction. It had the lowest average error (1.38~cm, vs.\ 6.31~cm for Q-learning from zero), although its advantage over the network and the pretrained Q-learning is small and with 3 tests we cannot be sure it is better. Also, the error did not go down during training, so we have no evidence that reinforcement learning helped: the credit most likely belongs to the transformer.
+  \item The variation between tests of the same method is almost as large as the difference between methods (for example, the network went from 1.26 to 1.84~cm). So several tests per method are needed before saying which one is better.
+  \item As an improvement, the sensor could be moved 2--3~cm to get it out of its blind zone near the top, traces could also be used to train on the levitator, and the transformer could be tested alone to find out how much reinforcement learning adds to the hybrid.
+\end{enumerate}
+
+% ===============================================================
+\clearpage
+\section{AI usage log}
+
+We recorded every query we made to an AI tool during the lab.
+
+\textbf{Team:} José Andrés Daza Gallego, Valentina Sánchez Loaiza.
+
+\begin{table}[H]
+\centering
+\caption{AI usage log.}
+\scriptsize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{1.2cm}>{\raggedright}p{1.3cm}>{\raggedright}p{1.0cm}>{\raggedright}X>{\raggedright}X>{\raggedright}p{1.5cm}>{\raggedright\arraybackslash}X}
+\toprule
+Date & Algorithm & Tool & Prompt (summary) & What did we get? & Did it work on the plant? & What did we change and why? \\
+\midrule
+2026-09-11 & Setup & Claude Code & Firmware to sweep the power from 0 to 100~\% and a script to save the power--distance table & Sweep firmware and \path{leer_barrido.py} & Yes & We closed the VS Code serial monitor because it blocked the port for uploading \\
+2026-09-20 & Fuzzy & Claude Code & Integrate the professor's fuzzy logic example (eFLL) into the levitator & Fuzzy with 1 input, 3 rules, PWM 0--255 & No: the ball bounced from bottom to top & We asked for a redesign (next row) \\
+2026-09-25 & Fuzzy & Claude Code & The ball oscillates from 0 to 30~cm, fix the control & PD fuzzy with 2 inputs and 9 rules + integral action, 60~ms cycle & Yes: 15~cm $\pm 1.1$ & We raised ``below + still'' to very high because the ball did not lift off \\
+2026-10-02 & Fuzzy & Claude Code & Add the three defuzzification methods and plot error vs.\ time & Own Mamdani inference and \path{leer_error.py} & Yes & We added a 30~s warm-up because the first test got stuck \\
+2026-10-15 & Compar\-ison & Claude Code & Write the comparison of the defuzzification methods with metrics & \path{comparacion_controladores.tex} and \path{comparar.py} & Not applicable & We set the $\pm 4$~cm band because with $\pm 2$ no method settled \\
+2026-11-06 & Neural network & Claude Code & Train a network that copies the fuzzy controller and export it to the ESP32 & \path{entrenar_ann.py} and \path{red_neuronal.h} & Yes: 1.63~cm & We mixed centroid and center of sums and balanced the data because the network did not brake the rise \\
+2026-11-06 & Linear regression & Claude Code & Linear regression with the same data as a baseline & \path{entrenar_lr.py} and \path{regresion_lineal.h} & Yes: 2.04~cm & Nothing \\
+2026-11-20 & Q-learning & Claude Code & Q-learning on the ESP32 that learns by episodes & Mode \path{m5}, command \path{e<n>} and table in NVS & It did not control well: 6.31~cm & No learning at the ends, because the table filled with punishments \\
+2026-12-04 & Hybrid & Claude Code & Hybrid controller, first with the network as base and Q-learning learning an adjustment & First version with the network as base & Not tested & Change of plan: the hybrid had to be transformer + reinforcement learning (next row) \\
+2026-12-04 & Hybrid & Claude Code & Train the class transformer with real data and use it as the hybrid base & \path{entrenar_transformer.py}, \path{transformer.h} and mode \path{m6} & Yes: 1.38~cm & The transformer feeds back only its own output, so exploration does not confuse it, and the adjustments are $\pm 6$ so they do not override the transformer \\
+2026-12-04 & Report & Claude Code & Write the report in LaTeX in Spanish and English & This document & Not applicable & We reviewed and corrected it ourselves \\
+2026-12-08 & All & Claude Code & Run the missing tests on the levitator and complete the report in both languages & Trainings, 120~s tests, metrics and result texts & Yes, after checking the setup & We repositioned the sensor, which gave false readings, and checked the fan, which stopped by itself \\
+2026-12-08 & Q-learning & Claude Code & Try Q-learning again & \path{preentrenar_q.py}, \path{tabla_q.h} and mode \path{m7} & Yes: 1.52~cm & Nothing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

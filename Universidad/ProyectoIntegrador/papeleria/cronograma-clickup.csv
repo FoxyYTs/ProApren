@@ -1,0 +1,28 @@
+Task Name,Start Date,Due Date,Status,Tags,Description
+"A1 - Definición del problema, PIN y justificación",2026-08-10,2026-08-29,complete,Análisis,Fase: Análisis
+A2 - Levantamiento de requisitos y definición del alcance,2026-08-24,2026-09-07,complete,Análisis,Fase: Análisis
+A3 - Identificación de fuentes de datos y credenciales de APIs,2026-09-01,2026-09-09,complete,Análisis,Fase: Análisis
+D1 - Modelo de datos (ER con PostGIS),2026-09-04,2026-09-07,complete,Diseño,Fase: Diseño
+"D2 - Diagramas UML (clases, casos de uso, secuencia, despliegue)",2026-09-07,2026-09-09,complete,Diseño,Fase: Diseño
+D3 - Mapa de navegación,2026-09-15,2026-09-21,complete,Diseño,Fase: Diseño
+"D4 - Diseño del modelo de recurrencia (variables, etiquetas y métricas)",2026-09-24,2026-09-30,to do,Diseño,Fase: Diseño
+D5 - Diseño de la interfaz de predicción y del módulo de informes,2026-09-28,2026-10-05,to do,Diseño,Fase: Diseño
+I1 - Incremento 1 - Ingesta satelital: cliente NASA FIRMS,2026-09-09,2026-09-09,complete,Implementación,Fase: Implementación
+I1b - Incremento 1 - Ingesta satelital: cliente INPE QUEIMADAS,2026-09-24,2026-09-27,to do,Implementación,Fase: Implementación
+I1c - Incremento 1 - Ingesta histórica: clientes IDEAM y UNGRD,2026-09-28,2026-10-02,to do,Implementación,Fase: Implementación
+I2 - Incremento 2 - Histórico de incendios y modelo de recurrencia,2026-10-06,2026-10-20,to do,Implementación,Fase: Implementación
+"I3 - Incremento 3 - API REST, autenticación y roles",2026-10-13,2026-10-27,to do,Implementación,Fase: Implementación
+I4 - Incremento 4 - Motor de alertas y notificaciones (FCM y Telegram),2026-10-21,2026-11-10,to do,Implementación,Fase: Implementación
+"I5 - Incremento 5 - Aplicación Flutter (mapa, reportes ciudadanos, predicción)",2026-10-27,2026-11-20,to do,Implementación,Fase: Implementación
+I6 - Incremento 6 - Panel de administración y generación de informes,2026-11-10,2026-11-24,to do,Implementación,Fase: Implementación
+V1 - Plan de pruebas por módulo,2026-10-19,2026-11-06,to do,Verificación,Fase: Verificación
+V2 - Pruebas unitarias y de integración con pytest (continuas por incremento),2026-10-06,2026-11-27,to do,Verificación,Fase: Verificación
+V3 - Simulación de escenarios de alerta con datos de prueba,2026-11-16,2026-11-27,to do,Verificación,Fase: Verificación
+C1 - Manual técnico,2026-11-09,2026-12-04,to do,Cierre,Fase: Cierre
+C2 - Póster para el Encuentro de Ingeniería,2026-11-16,2026-12-05,to do,Cierre,Fase: Cierre
+C3 - Preparación de la sustentación final,2026-12-01,2026-12-07,to do,Cierre,Fase: Cierre
+HITO - Parcial_1 - presentación de avance,2026-10-05,2026-10-05,to do,Hito,Hito de evaluación
+HITO - Seguimiento_4 - avances del ciclo de desarrollo,2026-10-31,2026-10-31,to do,Hito,Hito de evaluación
+HITO - Seguimiento_4* - gestión de la calidad,2026-11-07,2026-11-07,to do,Hito,Hito de evaluación
+HITO - Seguimiento_5 - póster,2026-12-05,2026-12-05,to do,Hito,Hito de evaluación
+HITO - Parcial_2 - sustentación,2026-12-07,2026-12-07,to do,Hito,Hito de evaluación

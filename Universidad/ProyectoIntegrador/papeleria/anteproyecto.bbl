@@ -1,0 +1,1005 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/apasortcite//global/global/global}
+    \entry{ley1523}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{Ley 1523 de 2012: Por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el {Sistema Nacional de Gestión del Riesgo de Desastres}}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+    \endentry
+    \entry{espectador2026deforestacion}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7d1f8751825621b45b632c1c57692bd0}{%
+           family={{El Espectador}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{bibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorbibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authornamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Creció la deforestación en {Colombia}: en 2025 el país perdió 119.000 hectáreas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+      \verb{url}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+    \endentry
+    \entry{infobae2026balance}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Colombia enfrenta 15 incendios forestales activos, nueve en {Tolima}; {Cali} reportó más de 70 hectáreas quemadas y dos bomberos lesionados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+    \endentry
+    \entry{infobae2026incendios}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Incendios en {Colombia}: autoridades confirmaron 14 focos activos y otros 10 ya fueron controlados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/21/incendios-en-tolima-en-vivo-hay-mas-de-22-conflagraciones-incluyendo-a-melgar/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/21/incendios-en-tolima-en-vivo-hay-mas-de-22-conflagraciones-incluyendo-a-melgar/
+      \endverb
+    \endentry
+    \entry{infobae2026terremoto}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{3}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Temblor de 7{,}4 en {Colombia} el 10 de agosto: 289 fallecidos, 4.187 heridos y 143 desaparecidos}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+    \endentry
+    \entry{infobae2026villadeleyva}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{4}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Voraz incendio forestal afecta los cerros de {Villa de Leyva}: autoridades piden apoyo para contener las llamas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+    \endentry
+    \entry{ideam2026geovisor}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ABC} del geovisor de datos y estadísticas del monitoreo de bosques del {Ideam}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+      \verb{url}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+    \endentry
+    \entry{inpe2026dados}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e9680740b99392bd22194e3a4b6327f1}{%
+           family={{Instituto Nacional de Pesquisas Espaciais}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{bibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorbibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authornamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Dados abertos: Programa Queimadas}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+      \verb{url}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+    \endentry
+    \entry{datosgov2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b2b180bf3234eb76694b29ab64521fdf}{%
+           family={{Ministerio de Tecnologías de la Información y las Comunicaciones}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{bibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorbibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authornamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Portal de datos abiertos del {Estado} colombiano}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/
+      \endverb
+    \endentry
+    \entry{nasa2026latencia}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data Latency}
+      \field{urlday}{9}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+      \verb{url}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+    \endentry
+    \entry{firms2026mapkey}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} {API}: Request a {MAP\_KEY}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+    \endentry
+    \entry{noticentro2026sep}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{828 incendios forestales han afectado cerca de 3.140 hectáreas en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+    \endentry
+    \entry{noticentro2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Agosto concentra el 81{,}7\,\% de las hectáreas afectadas por incendios en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+    \endentry
+    \entry{caracol2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=450c144d4b06b42b560480174e96d892}{%
+           family={{Noticias Caracol}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhashraw}{450c144d4b06b42b560480174e96d892}
+      \strng{bibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorbibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authornamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhashraw}{450c144d4b06b42b560480174e96d892}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{13 incendios forestales siguen activos en {Colombia}: {MinAmbiente} suspende quemas controladas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+      \verb{url}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+    \endentry
+    \entry{onu2015}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb36582c35e1238e15e3df5a7b4b3db5}{%
+           family={{Organización de las Naciones Unidas}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{bibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorbibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authornamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Objetivos de Desarrollo Sostenible}
+      \field{urlday}{26}
+      \field{urlmonth}{8}
+      \field{urlyear}{2026}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+      \verb{url}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{ley1523}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{Ley 1523 de 2012: Por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el {Sistema Nacional de Gestión del Riesgo de Desastres}}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+    \endentry
+    \entry{espectador2026deforestacion}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7d1f8751825621b45b632c1c57692bd0}{%
+           family={{El Espectador}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{bibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorbibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authornamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Creció la deforestación en {Colombia}: en 2025 el país perdió 119.000 hectáreas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+      \verb{url}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+    \endentry
+    \entry{infobae2026balance}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Colombia enfrenta 15 incendios forestales activos, nueve en {Tolima}; {Cali} reportó más de 70 hectáreas quemadas y dos bomberos lesionados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+    \endentry
+    \entry{infobae2026incendios}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Incendios en {Colombia}: autoridades confirmaron 14 focos activos y otros 10 ya fueron controlados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/21/incendios-en-tolima-en-vivo-hay-mas-de-22-conflagraciones-incluyendo-a-melgar/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/21/incendios-en-tolima-en-vivo-hay-mas-de-22-conflagraciones-incluyendo-a-melgar/
+      \endverb
+    \endentry
+    \entry{infobae2026terremoto}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{3}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Temblor de 7{,}4 en {Colombia} el 10 de agosto: 289 fallecidos, 4.187 heridos y 143 desaparecidos}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+    \endentry
+    \entry{infobae2026villadeleyva}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{4}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Voraz incendio forestal afecta los cerros de {Villa de Leyva}: autoridades piden apoyo para contener las llamas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+    \endentry
+    \entry{ideam2026geovisor}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ABC} del geovisor de datos y estadísticas del monitoreo de bosques del {Ideam}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+      \verb{url}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+    \endentry
+    \entry{inpe2026dados}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e9680740b99392bd22194e3a4b6327f1}{%
+           family={{Instituto Nacional de Pesquisas Espaciais}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{bibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorbibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authornamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Dados abertos: Programa Queimadas}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+      \verb{url}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+    \endentry
+    \entry{datosgov2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b2b180bf3234eb76694b29ab64521fdf}{%
+           family={{Ministerio de Tecnologías de la Información y las Comunicaciones}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{bibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorbibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authornamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Portal de datos abiertos del {Estado} colombiano}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/
+      \endverb
+    \endentry
+    \entry{nasa2026latencia}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data Latency}
+      \field{urlday}{9}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+      \verb{url}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+    \endentry
+    \entry{firms2026mapkey}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} {API}: Request a {MAP\_KEY}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+    \endentry
+    \entry{noticentro2026sep}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{828 incendios forestales han afectado cerca de 3.140 hectáreas en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+    \endentry
+    \entry{noticentro2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Agosto concentra el 81{,}7\,\% de las hectáreas afectadas por incendios en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+    \endentry
+    \entry{caracol2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=450c144d4b06b42b560480174e96d892}{%
+           family={{Noticias Caracol}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhashraw}{450c144d4b06b42b560480174e96d892}
+      \strng{bibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorbibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authornamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhashraw}{450c144d4b06b42b560480174e96d892}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{13 incendios forestales siguen activos en {Colombia}: {MinAmbiente} suspende quemas controladas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+      \verb{url}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+    \endentry
+    \entry{onu2015}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb36582c35e1238e15e3df5a7b4b3db5}{%
+           family={{Organización de las Naciones Unidas}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{bibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorbibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authornamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Objetivos de Desarrollo Sostenible}
+      \field{urlday}{26}
+      \field{urlmonth}{8}
+      \field{urlyear}{2026}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+      \verb{url}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

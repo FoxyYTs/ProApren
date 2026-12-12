@@ -1,0 +1,2411 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/apasortcite//global/global/global}
+    \entry{cabrera2024}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=d3526f46b502cee347bba8a148fafc7e}{%
+           family={Cabrera},
+           familyi={C\bibinitperiod},
+           given={Ailin},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=98c27702716b4025666ef56dd8c9f794}{%
+           family={Ferro},
+           familyi={F\bibinitperiod},
+           given={Camilo},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b41966800f0b003061ae840a8456501f}{%
+           family={López-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{25d6c87b9590324a19d9063d56fdfd63}
+      \strng{fullhash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{fullhashraw}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{bibnamehash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authorbibnamehash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authornamehash}{25d6c87b9590324a19d9063d56fdfd63}
+      \strng{authorfullhash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authorfullhashraw}{28d7b810e3124e244c251b8c9fe73c4a}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{3410}
+      \field{journaltitle}{Sustainability}
+      \field{number}{8}
+      \field{title}{Wildfire Scenarios for Assessing Risk of Cover Loss in a Megadiverse Zone within the {Colombian} {Caribbean}}
+      \field{volume}{16}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.3390/su16083410
+      \endverb
+    \endentry
+    \entry{casallas2022}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2c5b943e4be27e1d0bea4463182c7558}{%
+           family={Jiménez-Saenz},
+           familyi={J\bibinithyphendelim S\bibinitperiod},
+           given={Camila},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=af033b2f6de2ddbcff23ba987771bb19}{%
+           family={Torres},
+           familyi={T\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f4beb207e165b06ae6ed21769a0aec3a}{%
+           family={Quirama-Aguilar},
+           familyi={Q\bibinithyphendelim A\bibinitperiod},
+           given={Miguel},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=30c71b90d92e074b60e055c2c4de23db}{%
+           family={Lizcano},
+           familyi={L\bibinitperiod},
+           given={Augusto},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e452c4b32e9aa7024cd7709c3e0b515d}{%
+           family={Lopez-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=98c27702716b4025666ef56dd8c9f794}{%
+           family={Ferro},
+           familyi={F\bibinitperiod},
+           given={Camilo},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=056680f391b62374f849426823463a80}{%
+           family={Celis},
+           familyi={C\bibinitperiod},
+           given={Nathalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a16845bb1b280d33ab71df96479db75}{%
+           family={Arenas},
+           familyi={A\bibinitperiod},
+           given={Ricardo},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e9eb80905b0250a385473e9898255dbf}
+      \strng{fullhash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{fullhashraw}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{bibnamehash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authorbibnamehash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authornamehash}{e9eb80905b0250a385473e9898255dbf}
+      \strng{authorfullhash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authorfullhashraw}{2fbfc06ad0fbd97e9be151614410d119}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{8790}
+      \field{journaltitle}{Sensors}
+      \field{number}{22}
+      \field{title}{Design of a Forest Fire Early Alert System through a Deep {3D-CNN} Structure and a {WRF-CNN} Bias Correction}
+      \field{volume}{22}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.3390/s22228790
+      \endverb
+    \endentry
+    \entry{celis2023}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=056680f391b62374f849426823463a80}{%
+           family={Celis},
+           familyi={C\bibinitperiod},
+           given={Nathalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e452c4b32e9aa7024cd7709c3e0b515d}{%
+           family={Lopez-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f56bf1570cb267a003c8cc6fda1679f}{%
+           family={Felician},
+           familyi={F\bibinitperiod},
+           given={Martina},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0ad17ab2895aa7c615556356d2e08986}{%
+           family={De\bibnamedelima Marchi},
+           familyi={D\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Massimo},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0dc3cdec84764867de62c38f46f9231c}{%
+           family={Pappalardo},
+           familyi={P\bibinitperiod},
+           given={Salvatore\bibnamedelima E.},
+           giveni={S\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6a337b2a8dd13e34c9ae69091fe84577}
+      \strng{fullhash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{fullhashraw}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{bibnamehash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authorbibnamehash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authornamehash}{6a337b2a8dd13e34c9ae69091fe84577}
+      \strng{authorfullhash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authorfullhashraw}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{436}
+      \field{journaltitle}{ISPRS International Journal of Geo-Information}
+      \field{number}{10}
+      \field{title}{Climate Change, Forest Fires, and Territorial Dynamics in the {Amazon} Rainforest: An Integrated Analysis for Mitigation Strategies}
+      \field{volume}{12}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.3390/ijgi12100436
+      \endverb
+    \endentry
+    \entry{ley1523}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{1}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{Ley 1523 de 2012: Por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el {Sistema Nacional de Gestión del Riesgo de Desastres}}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+    \endentry
+    \entry{ley1581}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{2}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{10}
+      \field{title}{Ley 1581 de 2012: Por la cual se dictan disposiciones generales para la protección de datos personales}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html
+      \endverb
+    \endentry
+    \entry{ley1712}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{title}{Ley 1712 de 2014: Por medio de la cual se crea la Ley de Transparencia y del Derecho de Acceso a la Información Pública Nacional y se dictan otras disposiciones}
+      \field{year}{2014}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1712_2014.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1712_2014.html
+      \endverb
+    \endentry
+    \entry{espectador2026deforestacion}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7d1f8751825621b45b632c1c57692bd0}{%
+           family={{El Espectador}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{bibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorbibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authornamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Creció la deforestación en {Colombia}: en 2025 el país perdió 119.000 hectáreas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+      \verb{url}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+    \endentry
+    \entry{gatial2024}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=601d094a9e8ddf766468c910719e255e}{%
+           family={Gatial},
+           familyi={G\bibinitperiod},
+           given={Emil},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5c47d058dcf6988b12fe40b659bac0fc}{%
+           family={Balogh},
+           familyi={B\bibinitperiod},
+           given={Zoltán},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a74be2576cf391e03cda2fa93e18f8d7}{%
+           family={Hassankhani\bibnamedelima Dolatabadi},
+           familyi={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+           given={Sepideh},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c549266a58c277d88f8835c14d383f98}{%
+           family={Molina},
+           familyi={M\bibinitperiod},
+           given={Mariana\bibnamedelima Soledad},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5e4539000045944ff6477727ae2369f0}{%
+           family={Kasig},
+           familyi={K\bibinitperiod},
+           given={Timo},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=367870f5d26c47cbf1d7926b80766519}{%
+           family={Yousefi\bibnamedelima Mojir},
+           familyi={Y\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Kayvan},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=880d7d510cfac604032c1aa0fa3cf5b6}{%
+           family={Wawrzyniak},
+           familyi={W\bibinitperiod},
+           given={Marcin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=986bd0f8f5ccaf28b5c0dd14fed010fc}{%
+           family={Grunwald},
+           familyi={G\bibinitperiod},
+           given={Dominika},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d596101de47f3d8fc2c94de6d36f5aa}{%
+           family={Przybyszewski},
+           familyi={P\bibinitperiod},
+           given={Marcin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0b992d4989ee2648afb87bff2ee4f984}
+      \strng{fullhash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{fullhashraw}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{bibnamehash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authorbibnamehash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authornamehash}{0b992d4989ee2648afb87bff2ee4f984}
+      \strng{authorfullhash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authorfullhashraw}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the International {ISCRAM} Conference}
+      \field{title}{Engaging the Public in Forest Fire Awareness through a Mobile Application}
+      \field{volume}{21}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.59297/k9c51b50
+      \endverb
+    \endentry
+    \entry{infobae2026balance}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Colombia enfrenta 15 incendios forestales activos, nueve en {Tolima}; {Cali} reportó más de 70 hectáreas quemadas y dos bomberos lesionados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+    \endentry
+    \entry{infobae2026terremoto}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Temblor de 7{,}4 en {Colombia} el 10 de agosto: 289 fallecidos, 4.187 heridos y 143 desaparecidos}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+    \endentry
+    \entry{infobae2026villadeleyva}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{3}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Voraz incendio forestal afecta los cerros de {Villa de Leyva}: autoridades piden apoyo para contener las llamas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+    \endentry
+    \entry{ideam2026cambio}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Sistema de Monitoreo de Bosques y Carbono (SMByC)}
+      \field{title}{Cambio en la superficie cubierta por bosque natural: capas 2018--2025}
+      \field{urlday}{1}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/smbyc/
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/smbyc/
+      \endverb
+    \endentry
+    \entry{ideam2026geovisor}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ABC} del geovisor de datos y estadísticas del monitoreo de bosques del {Ideam}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+      \verb{url}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+    \endentry
+    \entry{inpe2026dados}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e9680740b99392bd22194e3a4b6327f1}{%
+           family={{Instituto Nacional de Pesquisas Espaciais}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{bibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorbibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authornamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Dados abertos: Programa Queimadas}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+      \verb{url}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+    \endentry
+    \entry{iso29119-3}{manual}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ISO}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ISO/IEC/IEEE} 29119-3:2021. {Software} and systems engineering — {Software} testing — {Part} 3: {Test} documentation}
+      \field{year}{2021}
+      \verb{urlraw}
+      \verb https://www.iso.org/standard/79429.html
+      \endverb
+      \verb{url}
+      \verb https://www.iso.org/standard/79429.html
+      \endverb
+    \endentry
+    \entry{iso25010}{manual}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ISO}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ISO/IEC} 25010:2023. {Systems} and software engineering — {Systems} and software {Quality} {Requirements} and {Evaluation} ({SQuaRE}) — {Product} quality model}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://www.iso.org/standard/78176.html
+      \endverb
+      \verb{url}
+      \verb https://www.iso.org/standard/78176.html
+      \endverb
+    \endentry
+    \entry{datosgov2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b2b180bf3234eb76694b29ab64521fdf}{%
+           family={{Ministerio de Tecnologías de la Información y las Comunicaciones}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{bibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorbibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authornamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Portal de datos abiertos del {Estado} colombiano}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/
+      \endverb
+    \endentry
+    \entry{nasa2026latencia}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data Latency}
+      \field{urlday}{9}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+      \verb{url}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+    \endentry
+    \entry{firmsalertas}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Fire Alert Subscription}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/
+      \endverb
+    \endentry
+    \entry{firms2026mapkey}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{3}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{3}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} {API}: Request a {MAP\_KEY}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+    \endentry
+    \entry{firmsnotas}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{4}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{4}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} Fire Alerts: Important Notes}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/notes.php
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/notes.php
+      \endverb
+    \endentry
+    \entry{noticentro2026sep}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{828 incendios forestales han afectado cerca de 3.140 hectáreas en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+    \endentry
+    \entry{noticentro2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Agosto concentra el 81{,}7\,\% de las hectáreas afectadas por incendios en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+    \endentry
+    \entry{caracol2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=450c144d4b06b42b560480174e96d892}{%
+           family={{Noticias Caracol}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhashraw}{450c144d4b06b42b560480174e96d892}
+      \strng{bibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorbibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authornamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhashraw}{450c144d4b06b42b560480174e96d892}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{13 incendios forestales siguen activos en {Colombia}: {MinAmbiente} suspende quemas controladas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+      \verb{url}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+    \endentry
+    \entry{onu2015}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb36582c35e1238e15e3df5a7b4b3db5}{%
+           family={{Organización de las Naciones Unidas}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{bibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorbibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authornamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Objetivos de Desarrollo Sostenible}
+      \field{urlday}{26}
+      \field{urlmonth}{8}
+      \field{urlyear}{2026}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+      \verb{url}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+    \endentry
+    \entry{pedregosa2011}{article}{}{}
+      \name{author}{16}{}{%
+        {{un=0,uniquepart=base,hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=504ea1986689f1047a6f0beda2cb3822}{%
+           family={Michel},
+           familyi={M\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f3fc06fb9fcbb01b9cc0985eaf0a71c}{%
+           family={Thirion},
+           familyi={T\bibinitperiod},
+           given={Bertrand},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=721be0317527f44db425f7a97dcab15e}{%
+           family={Grisel},
+           familyi={G\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d3b6c8582cea4e8b6576137b6a72cadc}{%
+           family={Blondel},
+           familyi={B\bibinitperiod},
+           given={Mathieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86e647e5c801f3ce733927f75f029463}{%
+           family={Prettenhofer},
+           familyi={P\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=89d698773eaf2fae761ff0008031c7be}{%
+           family={Weiss},
+           familyi={W\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b255e99d411f28c789a231829f765c64}{%
+           family={Dubourg},
+           familyi={D\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a08a00cf90823600b731a138afc28949}{%
+           family={Vanderplas},
+           familyi={V\bibinitperiod},
+           given={Jake},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=afb9a37bec11b531f1f0f33793a7f1fe}{%
+           family={Passos},
+           familyi={P\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9fd9ed8466bbb96364ae008f2a665e6e}{%
+           family={Cournapeau},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=281ac3097ec8447c2d26e9f3cfde6082}{%
+           family={Brucher},
+           familyi={B\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=23403cde972dddbdb48efe2bcc07dc3c}{%
+           family={Perrot},
+           familyi={P\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e2f7a458c7c1f0d13cbcaad5c415ad54}{%
+           family={Duchesnay},
+           familyi={D\bibinitperiod},
+           given={Édouard},
+           giveni={É\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{fullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{fullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \strng{bibnamehash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authorbibnamehash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authornamehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{authorfullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authorfullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{title}{Scikit-learn: Machine Learning in {Python}}
+      \field{volume}{12}
+      \field{year}{2011}
+      \field{pages}{2825\bibrangedash 2830}
+      \range{pages}{6}
+    \endentry
+    \entry{siata}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6eaeb58a2a6109b4c4d741ca740d805c}{%
+           family={{Sistema de Alerta Temprana de Medellín y el Valle de Aburrá}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{fullhash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{fullhashraw}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{bibnamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorbibnamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authornamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorfullhash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorfullhashraw}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Quiénes somos}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://siata.gov.co/siata_nuevo/
+      \endverb
+      \verb{url}
+      \verb https://siata.gov.co/siata_nuevo/
+      \endverb
+    \endentry
+    \entry{ungrd2023}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9d2e181a8f06ac871d5339bb423ef3ea}{%
+           family={{Unidad Nacional para la Gestión del Riesgo de Desastres}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{fullhash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{fullhashraw}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{bibnamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorbibnamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authornamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorfullhash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorfullhashraw}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Conjuntos wwkg-r6te y rgre-6ak4 en Datos Abiertos Colombia}
+      \field{title}{Emergencias {UNGRD} 2019--2022 y 2023--2024}
+      \field{urlday}{1}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/resource/rgre-6ak4.json
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/resource/rgre-6ak4.json
+      \endverb
+    \endentry
+    \entry{undrr2017}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ee19f5368ac256d1250cca3a5bd77c6d}{%
+           family={{United Nations Office for Disaster Risk Reduction}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{fullhash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{fullhashraw}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{bibnamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorbibnamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authornamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorfullhash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorfullhashraw}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Definition: Early warning system}
+      \field{year}{2017}
+      \verb{urlraw}
+      \verb https://www.undrr.org/terminology/early-warning-system
+      \endverb
+      \verb{url}
+      \verb https://www.undrr.org/terminology/early-warning-system
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{cabrera2024}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=d3526f46b502cee347bba8a148fafc7e}{%
+           family={Cabrera},
+           familyi={C\bibinitperiod},
+           given={Ailin},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=98c27702716b4025666ef56dd8c9f794}{%
+           family={Ferro},
+           familyi={F\bibinitperiod},
+           given={Camilo},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b41966800f0b003061ae840a8456501f}{%
+           family={López-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{25d6c87b9590324a19d9063d56fdfd63}
+      \strng{fullhash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{fullhashraw}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{bibnamehash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authorbibnamehash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authornamehash}{25d6c87b9590324a19d9063d56fdfd63}
+      \strng{authorfullhash}{28d7b810e3124e244c251b8c9fe73c4a}
+      \strng{authorfullhashraw}{28d7b810e3124e244c251b8c9fe73c4a}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{3410}
+      \field{journaltitle}{Sustainability}
+      \field{number}{8}
+      \field{title}{Wildfire Scenarios for Assessing Risk of Cover Loss in a Megadiverse Zone within the {Colombian} {Caribbean}}
+      \field{volume}{16}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.3390/su16083410
+      \endverb
+    \endentry
+    \entry{casallas2022}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2c5b943e4be27e1d0bea4463182c7558}{%
+           family={Jiménez-Saenz},
+           familyi={J\bibinithyphendelim S\bibinitperiod},
+           given={Camila},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=af033b2f6de2ddbcff23ba987771bb19}{%
+           family={Torres},
+           familyi={T\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f4beb207e165b06ae6ed21769a0aec3a}{%
+           family={Quirama-Aguilar},
+           familyi={Q\bibinithyphendelim A\bibinitperiod},
+           given={Miguel},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=30c71b90d92e074b60e055c2c4de23db}{%
+           family={Lizcano},
+           familyi={L\bibinitperiod},
+           given={Augusto},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e452c4b32e9aa7024cd7709c3e0b515d}{%
+           family={Lopez-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=98c27702716b4025666ef56dd8c9f794}{%
+           family={Ferro},
+           familyi={F\bibinitperiod},
+           given={Camilo},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=056680f391b62374f849426823463a80}{%
+           family={Celis},
+           familyi={C\bibinitperiod},
+           given={Nathalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a16845bb1b280d33ab71df96479db75}{%
+           family={Arenas},
+           familyi={A\bibinitperiod},
+           given={Ricardo},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e9eb80905b0250a385473e9898255dbf}
+      \strng{fullhash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{fullhashraw}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{bibnamehash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authorbibnamehash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authornamehash}{e9eb80905b0250a385473e9898255dbf}
+      \strng{authorfullhash}{2fbfc06ad0fbd97e9be151614410d119}
+      \strng{authorfullhashraw}{2fbfc06ad0fbd97e9be151614410d119}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{8790}
+      \field{journaltitle}{Sensors}
+      \field{number}{22}
+      \field{title}{Design of a Forest Fire Early Alert System through a Deep {3D-CNN} Structure and a {WRF-CNN} Bias Correction}
+      \field{volume}{22}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.3390/s22228790
+      \endverb
+    \endentry
+    \entry{celis2023}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=056680f391b62374f849426823463a80}{%
+           family={Celis},
+           familyi={C\bibinitperiod},
+           given={Nathalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55da09b1871e761418bf63594205515c}{%
+           family={Casallas},
+           familyi={C\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e452c4b32e9aa7024cd7709c3e0b515d}{%
+           family={Lopez-Barrera},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Ellie\bibnamedelima Anne},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f56bf1570cb267a003c8cc6fda1679f}{%
+           family={Felician},
+           familyi={F\bibinitperiod},
+           given={Martina},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0ad17ab2895aa7c615556356d2e08986}{%
+           family={De\bibnamedelima Marchi},
+           familyi={D\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Massimo},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0dc3cdec84764867de62c38f46f9231c}{%
+           family={Pappalardo},
+           familyi={P\bibinitperiod},
+           given={Salvatore\bibnamedelima E.},
+           giveni={S\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6a337b2a8dd13e34c9ae69091fe84577}
+      \strng{fullhash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{fullhashraw}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{bibnamehash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authorbibnamehash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authornamehash}{6a337b2a8dd13e34c9ae69091fe84577}
+      \strng{authorfullhash}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \strng{authorfullhashraw}{6d4e93f1f3fe62fe0cda0ddf11492e3d}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{436}
+      \field{journaltitle}{ISPRS International Journal of Geo-Information}
+      \field{number}{10}
+      \field{title}{Climate Change, Forest Fires, and Territorial Dynamics in the {Amazon} Rainforest: An Integrated Analysis for Mitigation Strategies}
+      \field{volume}{12}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.3390/ijgi12100436
+      \endverb
+    \endentry
+    \entry{ley1523}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{1}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{Ley 1523 de 2012: Por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el {Sistema Nacional de Gestión del Riesgo de Desastres}}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html
+      \endverb
+    \endentry
+    \entry{ley1581}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{2}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{10}
+      \field{title}{Ley 1581 de 2012: Por la cual se dictan disposiciones generales para la protección de datos personales}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html
+      \endverb
+    \endentry
+    \entry{ley1712}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a8e9c8918df2f6e7135ef51eb86f868f}{%
+           family={{Congreso de la República de Colombia}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{fullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{bibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorbibnamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authornamehash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhash}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \strng{authorfullhashraw}{a8e9c8918df2f6e7135ef51eb86f868f}
+      \field{extraname}{3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{title}{Ley 1712 de 2014: Por medio de la cual se crea la Ley de Transparencia y del Derecho de Acceso a la Información Pública Nacional y se dictan otras disposiciones}
+      \field{year}{2014}
+      \verb{urlraw}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1712_2014.html
+      \endverb
+      \verb{url}
+      \verb http://www.secretariasenado.gov.co/senado/basedoc/ley_1712_2014.html
+      \endverb
+    \endentry
+    \entry{espectador2026deforestacion}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7d1f8751825621b45b632c1c57692bd0}{%
+           family={{El Espectador}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{fullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{bibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorbibnamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authornamehash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhash}{7d1f8751825621b45b632c1c57692bd0}
+      \strng{authorfullhashraw}{7d1f8751825621b45b632c1c57692bd0}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Creció la deforestación en {Colombia}: en 2025 el país perdió 119.000 hectáreas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+      \verb{url}
+      \verb https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/
+      \endverb
+    \endentry
+    \entry{gatial2024}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=601d094a9e8ddf766468c910719e255e}{%
+           family={Gatial},
+           familyi={G\bibinitperiod},
+           given={Emil},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5c47d058dcf6988b12fe40b659bac0fc}{%
+           family={Balogh},
+           familyi={B\bibinitperiod},
+           given={Zoltán},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a74be2576cf391e03cda2fa93e18f8d7}{%
+           family={Hassankhani\bibnamedelima Dolatabadi},
+           familyi={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+           given={Sepideh},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c549266a58c277d88f8835c14d383f98}{%
+           family={Molina},
+           familyi={M\bibinitperiod},
+           given={Mariana\bibnamedelima Soledad},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5e4539000045944ff6477727ae2369f0}{%
+           family={Kasig},
+           familyi={K\bibinitperiod},
+           given={Timo},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=367870f5d26c47cbf1d7926b80766519}{%
+           family={Yousefi\bibnamedelima Mojir},
+           familyi={Y\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Kayvan},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=880d7d510cfac604032c1aa0fa3cf5b6}{%
+           family={Wawrzyniak},
+           familyi={W\bibinitperiod},
+           given={Marcin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=986bd0f8f5ccaf28b5c0dd14fed010fc}{%
+           family={Grunwald},
+           familyi={G\bibinitperiod},
+           given={Dominika},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d596101de47f3d8fc2c94de6d36f5aa}{%
+           family={Przybyszewski},
+           familyi={P\bibinitperiod},
+           given={Marcin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0b992d4989ee2648afb87bff2ee4f984}
+      \strng{fullhash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{fullhashraw}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{bibnamehash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authorbibnamehash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authornamehash}{0b992d4989ee2648afb87bff2ee4f984}
+      \strng{authorfullhash}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \strng{authorfullhashraw}{9ab8b16c8b9fe44185ca157d573b0b54}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the International {ISCRAM} Conference}
+      \field{title}{Engaging the Public in Forest Fire Awareness through a Mobile Application}
+      \field{volume}{21}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.59297/k9c51b50
+      \endverb
+    \endentry
+    \entry{infobae2026balance}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Colombia enfrenta 15 incendios forestales activos, nueve en {Tolima}; {Cali} reportó más de 70 hectáreas quemadas y dos bomberos lesionados}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/
+      \endverb
+    \endentry
+    \entry{infobae2026terremoto}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Temblor de 7{,}4 en {Colombia} el 10 de agosto: 289 fallecidos, 4.187 heridos y 143 desaparecidos}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/
+      \endverb
+    \endentry
+    \entry{infobae2026villadeleyva}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=67c02f59c769ce0df2c15d009aeb31ce}{%
+           family={{Infobae}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{fullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{bibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorbibnamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authornamehash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhash}{67c02f59c769ce0df2c15d009aeb31ce}
+      \strng{authorfullhashraw}{67c02f59c769ce0df2c15d009aeb31ce}
+      \field{extraname}{3}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Voraz incendio forestal afecta los cerros de {Villa de Leyva}: autoridades piden apoyo para contener las llamas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+      \verb{url}
+      \verb https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/
+      \endverb
+    \endentry
+    \entry{ideam2026cambio}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Sistema de Monitoreo de Bosques y Carbono (SMByC)}
+      \field{title}{Cambio en la superficie cubierta por bosque natural: capas 2018--2025}
+      \field{urlday}{1}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/smbyc/
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/smbyc/
+      \endverb
+    \endentry
+    \entry{ideam2026geovisor}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cae2710f2d4f1691178c4e9f18ed7914}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{fullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{bibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorbibnamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authornamehash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhash}{cae2710f2d4f1691178c4e9f18ed7914}
+      \strng{authorfullhashraw}{cae2710f2d4f1691178c4e9f18ed7914}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ABC} del geovisor de datos y estadísticas del monitoreo de bosques del {Ideam}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+      \verb{url}
+      \verb https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam
+      \endverb
+    \endentry
+    \entry{inpe2026dados}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e9680740b99392bd22194e3a4b6327f1}{%
+           family={{Instituto Nacional de Pesquisas Espaciais}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{fullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{bibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorbibnamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authornamehash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhash}{e9680740b99392bd22194e3a4b6327f1}
+      \strng{authorfullhashraw}{e9680740b99392bd22194e3a4b6327f1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Dados abertos: Programa Queimadas}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+      \verb{url}
+      \verb https://data.inpe.br/queimadas/dados-abertos/
+      \endverb
+    \endentry
+    \entry{iso29119-3}{manual}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ISO}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ISO/IEC/IEEE} 29119-3:2021. {Software} and systems engineering — {Software} testing — {Part} 3: {Test} documentation}
+      \field{year}{2021}
+      \verb{urlraw}
+      \verb https://www.iso.org/standard/79429.html
+      \endverb
+      \verb{url}
+      \verb https://www.iso.org/standard/79429.html
+      \endverb
+    \endentry
+    \entry{iso25010}{manual}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ISO}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ISO/IEC} 25010:2023. {Systems} and software engineering — {Systems} and software {Quality} {Requirements} and {Evaluation} ({SQuaRE}) — {Product} quality model}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://www.iso.org/standard/78176.html
+      \endverb
+      \verb{url}
+      \verb https://www.iso.org/standard/78176.html
+      \endverb
+    \endentry
+    \entry{datosgov2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b2b180bf3234eb76694b29ab64521fdf}{%
+           family={{Ministerio de Tecnologías de la Información y las Comunicaciones}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{fullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{bibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorbibnamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authornamehash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhash}{b2b180bf3234eb76694b29ab64521fdf}
+      \strng{authorfullhashraw}{b2b180bf3234eb76694b29ab64521fdf}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Portal de datos abiertos del {Estado} colombiano}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/
+      \endverb
+    \endentry
+    \entry{nasa2026latencia}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data Latency}
+      \field{urlday}{9}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+      \verb{url}
+      \verb https://www.earthdata.nasa.gov/learn/backgrounders/data-latency
+      \endverb
+    \endentry
+    \entry{firmsalertas}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Fire Alert Subscription}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/
+      \endverb
+    \endentry
+    \entry{firms2026mapkey}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{3}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{3}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} {API}: Request a {MAP\_KEY}}
+      \field{urlday}{30}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/api/map_key/
+      \endverb
+    \endentry
+    \entry{firmsnotas}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=72f826272be1a819ed284b8ed8310d76}{%
+           family={{National Aeronautics and Space Administration}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{fullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \strng{bibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorbibnamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authornamehash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhash}{72f826272be1a819ed284b8ed8310d76}
+      \strng{authorfullhashraw}{72f826272be1a819ed284b8ed8310d76}
+      \field{extraname}{4}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{4}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{FIRMS} Fire Alerts: Important Notes}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/notes.php
+      \endverb
+      \verb{url}
+      \verb https://firms.modaps.eosdis.nasa.gov/alerts/notes.php
+      \endverb
+    \endentry
+    \entry{noticentro2026sep}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{828 incendios forestales han afectado cerca de 3.140 hectáreas en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/
+      \endverb
+    \endentry
+    \entry{noticentro2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bbba66c5250f2e58860e71af4e005b98}{%
+           family={{Noticentro Colombia}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{fullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{bibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorbibnamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authornamehash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhash}{bbba66c5250f2e58860e71af4e005b98}
+      \strng{authorfullhashraw}{bbba66c5250f2e58860e71af4e005b98}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Agosto concentra el 81{,}7\,\% de las hectáreas afectadas por incendios en {Cundinamarca} durante 2026}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+      \verb{url}
+      \verb https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/
+      \endverb
+    \endentry
+    \entry{caracol2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=450c144d4b06b42b560480174e96d892}{%
+           family={{Noticias Caracol}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{fullhashraw}{450c144d4b06b42b560480174e96d892}
+      \strng{bibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorbibnamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authornamehash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhash}{450c144d4b06b42b560480174e96d892}
+      \strng{authorfullhashraw}{450c144d4b06b42b560480174e96d892}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{13 incendios forestales siguen activos en {Colombia}: {MinAmbiente} suspende quemas controladas}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+      \verb{url}
+      \verb https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10
+      \endverb
+    \endentry
+    \entry{onu2015}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb36582c35e1238e15e3df5a7b4b3db5}{%
+           family={{Organización de las Naciones Unidas}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{fullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{bibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorbibnamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authornamehash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhash}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \strng{authorfullhashraw}{fb36582c35e1238e15e3df5a7b4b3db5}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Objetivos de Desarrollo Sostenible}
+      \field{urlday}{26}
+      \field{urlmonth}{8}
+      \field{urlyear}{2026}
+      \field{year}{2015}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+      \verb{url}
+      \verb https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/
+      \endverb
+    \endentry
+    \entry{pedregosa2011}{article}{}{}
+      \name{author}{16}{}{%
+        {{un=0,uniquepart=base,hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=504ea1986689f1047a6f0beda2cb3822}{%
+           family={Michel},
+           familyi={M\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f3fc06fb9fcbb01b9cc0985eaf0a71c}{%
+           family={Thirion},
+           familyi={T\bibinitperiod},
+           given={Bertrand},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=721be0317527f44db425f7a97dcab15e}{%
+           family={Grisel},
+           familyi={G\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d3b6c8582cea4e8b6576137b6a72cadc}{%
+           family={Blondel},
+           familyi={B\bibinitperiod},
+           given={Mathieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86e647e5c801f3ce733927f75f029463}{%
+           family={Prettenhofer},
+           familyi={P\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=89d698773eaf2fae761ff0008031c7be}{%
+           family={Weiss},
+           familyi={W\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b255e99d411f28c789a231829f765c64}{%
+           family={Dubourg},
+           familyi={D\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a08a00cf90823600b731a138afc28949}{%
+           family={Vanderplas},
+           familyi={V\bibinitperiod},
+           given={Jake},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=afb9a37bec11b531f1f0f33793a7f1fe}{%
+           family={Passos},
+           familyi={P\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9fd9ed8466bbb96364ae008f2a665e6e}{%
+           family={Cournapeau},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=281ac3097ec8447c2d26e9f3cfde6082}{%
+           family={Brucher},
+           familyi={B\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=23403cde972dddbdb48efe2bcc07dc3c}{%
+           family={Perrot},
+           familyi={P\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e2f7a458c7c1f0d13cbcaad5c415ad54}{%
+           family={Duchesnay},
+           familyi={D\bibinitperiod},
+           given={Édouard},
+           giveni={É\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{fullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{fullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \strng{bibnamehash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authorbibnamehash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authornamehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{authorfullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authorfullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{title}{Scikit-learn: Machine Learning in {Python}}
+      \field{volume}{12}
+      \field{year}{2011}
+      \field{pages}{2825\bibrangedash 2830}
+      \range{pages}{6}
+    \endentry
+    \entry{siata}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6eaeb58a2a6109b4c4d741ca740d805c}{%
+           family={{Sistema de Alerta Temprana de Medellín y el Valle de Aburrá}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{fullhash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{fullhashraw}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{bibnamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorbibnamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authornamehash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorfullhash}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \strng{authorfullhashraw}{6eaeb58a2a6109b4c4d741ca740d805c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Quiénes somos}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://siata.gov.co/siata_nuevo/
+      \endverb
+      \verb{url}
+      \verb https://siata.gov.co/siata_nuevo/
+      \endverb
+    \endentry
+    \entry{ungrd2023}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9d2e181a8f06ac871d5339bb423ef3ea}{%
+           family={{Unidad Nacional para la Gestión del Riesgo de Desastres}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{fullhash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{fullhashraw}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{bibnamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorbibnamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authornamehash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorfullhash}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \strng{authorfullhashraw}{9d2e181a8f06ac871d5339bb423ef3ea}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Conjuntos wwkg-r6te y rgre-6ak4 en Datos Abiertos Colombia}
+      \field{title}{Emergencias {UNGRD} 2019--2022 y 2023--2024}
+      \field{urlday}{1}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datos.gov.co/resource/rgre-6ak4.json
+      \endverb
+      \verb{url}
+      \verb https://www.datos.gov.co/resource/rgre-6ak4.json
+      \endverb
+    \endentry
+    \entry{undrr2017}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ee19f5368ac256d1250cca3a5bd77c6d}{%
+           family={{United Nations Office for Disaster Risk Reduction}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{fullhash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{fullhashraw}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{bibnamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorbibnamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authornamehash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorfullhash}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \strng{authorfullhashraw}{ee19f5368ac256d1250cca3a5bd77c6d}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Definition: Early warning system}
+      \field{year}{2017}
+      \verb{urlraw}
+      \verb https://www.undrr.org/terminology/early-warning-system
+      \endverb
+      \verb{url}
+      \verb https://www.undrr.org/terminology/early-warning-system
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

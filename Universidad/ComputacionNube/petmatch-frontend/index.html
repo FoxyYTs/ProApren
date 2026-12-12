@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetMatch — Adopta a tu próxima mejor amistad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20302a;
+    --ink-soft:#4b5c53;
+    --paper:#f3ecda;
+    --paper-deep:#e8dcc0;
+    --forest:#22423b;
+    --forest-deep:#152d28;
+    --marigold:#d79c2c;
+    --marigold-deep:#b17e1c;
+    --clay:#b15a34;
+    --card:#fffdf7;
+    --line:#d6c69f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:650;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  a{color:inherit;}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:var(--paper);
+    position:sticky;top:0;z-index:40;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;}
+  .brand .paw{font-size:1.4rem;transform:rotate(-8deg);display:inline-block;}
+  .topbar-right{display:flex;align-items:center;gap:14px;}
+  .status-pill{
+    display:flex;align-items:center;gap:6px;
+    font-size:.78rem;color:var(--ink-soft);
+    padding:6px 10px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);
+  }
+  .status-dot{width:7px;height:7px;border-radius:50%;background:#c95a3a;}
+  .status-dot.live{background:#3e7d5a;}
+  .gear-btn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);font-size:1rem;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Config popover ---------- */
+  .config-pop{
+    position:fixed;top:66px;right:6vw;z-index:50;
+    width:min(320px,86vw);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:0 10px 30px rgba(20,30,25,.18);
+    display:none;
+  }
+  .config-pop.open{display:block;}
+  .config-pop label{font-size:.78rem;color:var(--ink-soft);display:block;margin-bottom:6px;}
+  .config-pop input{
+    width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    font-size:.85rem;margin-bottom:10px;background:var(--paper);
+  }
+  .config-pop .hint{font-size:.72rem;color:var(--ink-soft);margin-bottom:10px;}
+  .btn-small{
+    background:var(--forest);color:var(--paper);border:none;padding:8px 14px;
+    border-radius:8px;font-size:.82rem;font-weight:600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 15% 0%, var(--forest) 0%, var(--forest-deep) 70%);
+    color:var(--paper);
+    padding:64px 6vw 96px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero h1{font-size:clamp(2.3rem,4.4vw,3.6rem);color:#faf4e3;line-height:1.05;}
+  .hero p.lede{font-size:1.05rem;color:#cfe0d6;max-width:46ch;margin-top:18px;}
+  .hero .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap;}
+  .stats div b{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--marigold);}
+  .stats div span{font-size:.78rem;color:#b9cdc2;}
+
+  .collage{position:relative;height:340px;}
+  .polaroid{
+    position:absolute;background:#fffdf7;padding:10px 10px 34px;border-radius:6px;
+    box-shadow:0 14px 28px rgba(0,0,0,.35);
+    width:190px;
+  }
+  .polaroid img{border-radius:2px;height:160px;object-fit:cover;width:100%;}
+  .polaroid span{
+    position:absolute;bottom:8px;left:12px;font-family:'Fraunces',serif;font-size:.85rem;color:#2c2c2c;
+  }
+  .p1{top:0;left:20px;transform:rotate(-7deg);z-index:2;}
+  .p2{top:60px;left:180px;transform:rotate(6deg);z-index:3;}
+  .p3{top:170px;left:30px;transform:rotate(3deg);z-index:1;}
+
+  /* ---------- Filter strip ---------- */
+  .filter-wrap{
+    margin:-46px 6vw 0;position:relative;z-index:10;
+  }
+  .filter-strip{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:0 16px 30px rgba(20,30,25,.14);
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  }
+  .filter-strip input[type=search]{
+    flex:1;min-width:180px;border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;background:var(--paper);font-size:.9rem;
+  }
+  .chip-group{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    border:1px solid var(--line);background:var(--paper);border-radius:999px;
+    padding:8px 14px;font-size:.82rem;font-weight:600;color:var(--ink-soft);
+  }
+  .chip.active{background:var(--forest);color:var(--paper);border-color:var(--forest);}
+
+  /* ---------- Catalog ---------- */
+  .catalog{padding:70px 6vw 30px;}
+  .catalog-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px;flex-wrap:wrap;gap:8px;}
+  .catalog-head h2{font-size:1.7rem;}
+  .catalog-head .count{font-size:.85rem;color:var(--ink-soft);}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(20,30,25,.12);}
+  .card .photo{height:190px;overflow:hidden;background:var(--paper-deep);}
+  .card .photo img{width:100%;height:100%;object-fit:cover;}
+  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .card h3{font-size:1.15rem;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{
+    font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:var(--paper-deep);color:var(--ink-soft);
+  }
+  .tag.type{background:#dcebe1;color:#25543c;}
+  .card p.desc{font-size:.85rem;color:var(--ink-soft);flex:1;}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+  .loc{font-size:.78rem;color:var(--ink-soft);}
+  .btn-outline{
+    background:transparent;border:1.5px solid var(--marigold-deep);color:var(--marigold-deep);
+    padding:7px 14px;border-radius:8px;font-size:.8rem;font-weight:700;
+  }
+  .empty{
+    grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(21,45,40,.55);display:none;
+    align-items:center;justify-content:center;padding:20px;z-index:60;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--card);border-radius:18px;max-width:520px;width:100%;
+    max-height:88vh;overflow:auto;padding:0;
+  }
+  .modal .photo{height:230px;background:var(--paper-deep);}
+  .modal .photo img{width:100%;height:100%;object-fit:cover;}
+  .modal .content{padding:22px 24px 26px;}
+  .modal h3{font-size:1.5rem;margin-bottom:6px;}
+  .modal .desc{color:var(--ink-soft);font-size:.92rem;margin:12px 0 18px;}
+  .modal .close{
+    position:absolute;top:14px;right:14px;background:rgba(255,253,247,.9);
+    border:none;width:32px;height:32px;border-radius:50%;font-size:1rem;
+  }
+  .modal-inner{position:relative;}
+
+  form.adopt-form{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+  form.adopt-form input,form.adopt-form textarea{
+    border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+    font-size:.88rem;font-family:inherit;background:var(--paper);
+  }
+  form.adopt-form textarea{min-height:70px;resize:vertical;}
+  .btn-primary{
+    background:var(--marigold);color:#2b1e05;border:none;padding:11px 16px;
+    border-radius:9px;font-weight:700;font-size:.92rem;
+  }
+  .form-note{font-size:.76rem;color:var(--ink-soft);margin-top:2px;}
+  .toast{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--forest);color:var(--paper);padding:12px 20px;border-radius:10px;
+    font-size:.86rem;opacity:0;transition:all .25s ease;z-index:80;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  footer{
+    background:var(--forest-deep);color:#b9cdc2;padding:30px 6vw;font-size:.8rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width:800px){
+    .hero{grid-template-columns:1fr;padding-bottom:180px;}
+    .collage{height:260px;margin-top:10px;}
+    .p1{left:6px;}
+    .p2{left:150px;top:40px;}
+    .p3{top:150px;left:20px;}
+    .filter-wrap{margin-top:-140px;}
+  }
+  /* ---------- Historial de adopciones ---------- */
+  .nav-link{
+    font-size:.85rem;font-weight:600;color:var(--forest);text-decoration:none;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  }
+  .nav-link:hover{background:var(--paper-deep);}
+  .history{padding-top:20px;padding-bottom:60px;}
+  .history-list{display:flex;flex-direction:column;gap:12px;}
+  .history-item{
+    display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;
+  }
+  .history-item .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--paper-deep);}
+  .history-item h4{margin:0;font-family:'Fraunces',serif;font-size:1.05rem;}
+  .history-item .meta{font-size:.82rem;color:var(--ink-soft);}
+  .history-item .msg{font-size:.88rem;margin-top:4px;color:var(--ink);font-style:italic;}
+  .history-item .side{text-align:right;font-size:.8rem;color:var(--ink-soft);white-space:nowrap;}
+  .estado{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:#f6e3b8;color:#7a5510;margin-bottom:4px;}
+  .estado.aprobada{background:#dcebe1;color:#25543c;}
+  .estado.rechazada{background:#f3d3c6;color:#8a3a1c;}
+  .nl-short{display:none;}
+  @media (max-width:600px){
+    .nl-long{display:none;}
+    .nl-short{display:inline;}
+    .topbar-right{gap:8px;}
+    .history-item{grid-template-columns:52px 1fr;}
+    .history-item .thumb{width:52px;height:52px;}
+    .history-item .side{grid-column:1/-1;text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand"><span class="paw">🐾</span> PetMatch</div>
+    <div class="topbar-right">
+      <a class="nav-link" href="#historial"><span class="nl-long">Historial de adopciones</span><span class="nl-short">Historial</span></a>
+      <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Modo demo</span></div>
+      <button class="gear-btn" id="gearBtn" title="Conectar con la API">⚙</button>
+    </div>
+  </header>
+
+  <div class="config-pop" id="configPop">
+    <label for="apiInput">URL del API (ALB)</label>
+    <input id="apiInput" type="text" placeholder="http://petmatch-alb-xxxx.us-east-1.elb.amazonaws.com">
+    <div class="hint">Se guarda en tu navegador. Déjalo vacío para explorar con datos de ejemplo.</div>
+    <button class="btn-small" id="saveApiBtn">Guardar y recargar</button>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>Encuentra a tu próxima<br>mejor amistad.</h1>
+      <p class="lede">Refugios de todo el país publican mascotas listas para un hogar. Filtra por tipo, tamaño y ubicación, y envía tu solicitud de adopción en minutos.</p>
+      <div class="stats">
+        <div><b id="statPets">5,000+</b><span>mascotas registradas</span></div>
+        <div><b>200</b><span>solicitudes al día</span></div>
+        <div><b>10k</b><span>personas navegando hoy</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="polaroid p1"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=60" alt="Perro en adopción"><span>Mostaza</span></div>
+      <div class="polaroid p2"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=400&q=60" alt="Gato en adopción"><span>Luna</span></div>
+      <div class="polaroid p3"><img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400&q=60" alt="Perro en adopción"><span>Tofu</span></div>
+    </div>
+  </section>
+
+  <div class="filter-wrap">
+    <div class="filter-strip">
+      <input type="search" id="searchInput" placeholder="Buscar por nombre o ubicación…">
+      <div class="chip-group" id="typeChips">
+        <button class="chip active" data-type="">Todos</button>
+        <button class="chip" data-type="perro">Perros</button>
+        <button class="chip" data-type="gato">Gatos</button>
+        <button class="chip" data-type="otro">Otros</button>
+      </div>
+      <div class="chip-group" id="sizeChips">
+        <button class="chip active" data-size="">Cualquier tamaño</button>
+        <button class="chip" data-size="pequeño">Pequeño</button>
+        <button class="chip" data-size="mediano">Mediano</button>
+        <button class="chip" data-size="grande">Grande</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="catalog">
+    <div class="catalog-head">
+      <h2>Mascotas disponibles</h2>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <section class="catalog history" id="historial">
+    <div class="catalog-head">
+      <h2>Historial de adopciones</h2>
+      <span class="count" id="historyCount"></span>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <footer>
+    <span>PetMatch — plataforma de adopción de mascotas</span>
+    <span id="apiFooterNote">Sin API configurada · mostrando datos de ejemplo</span>
+  </footer>
+
+  <div class="overlay" id="detailOverlay">
+    <div class="modal">
+      <div class="modal-inner">
+        <button class="close" id="closeDetail">✕</button>
+        <div class="photo"><img id="detailImg" src="" alt=""></div>
+        <div class="content">
+          <h3 id="detailName"></h3>
+          <div class="tags" id="detailTags"></div>
+          <p class="desc" id="detailDesc"></p>
+          <button class="btn-primary" id="openAdoptBtn">Solicitar adopción</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="adoptOverlay">
+    <div class="modal">
+      <div class="modal-inner">
+        <button class="close" id="closeAdopt">✕</button>
+        <div class="content">
+          <h3>Solicitud de adopción</h3>
+          <p class="desc">Cuéntale al refugio un poco sobre ti. Te contactarán pronto.</p>
+          <form class="adopt-form" id="adoptForm">
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="email" name="email" placeholder="Tu correo" required>
+            <input type="tel" name="telefono" placeholder="Tu teléfono">
+            <textarea name="mensaje" placeholder="¿Por qué quieres adoptar a esta mascota?"></textarea>
+            <button class="btn-primary" type="submit">Enviar solicitud</button>
+            <div class="form-note">Se enviará a POST /adoptions de la API de PetMatch.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const DEMO_PETS = [
+  {id:'1',nombre:'Mostaza',tipo:'perro',tamaño:'mediano',ubicacion:'Bogotá',descripcion:'Juguetón, le encanta correr en el parque y aprender trucos nuevos.',foto:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=70'},
+  {id:'2',nombre:'Luna',tipo:'gato',tamaño:'pequeño',ubicacion:'Medellín',descripcion:'Tranquila y cariñosa, perfecta para apartamentos.',foto:'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=600&q=70'},
+  {id:'3',nombre:'Tofu',tipo:'perro',tamaño:'pequeño',ubicacion:'Cali',descripcion:'Un compañero curioso que se lleva bien con niños y otros perros.',foto:'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=70'},
+  {id:'4',nombre:'Nube',tipo:'gato',tamaño:'mediano',ubicacion:'Bogotá',descripcion:'Dormilona profesional, ronronea al primer minuto de caricias.',foto:'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=600&q=70'},
+  {id:'5',nombre:'Rocky',tipo:'perro',tamaño:'grande',ubicacion:'Rionegro',descripcion:'Guardián leal, necesita espacio y paseos largos.',foto:'https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=70'},
+  {id:'6',nombre:'Pepa',tipo:'otro',tamaño:'pequeño',ubicacion:'Medellín',descripcion:'Coneja curiosa y dócil, ideal para familias tranquilas.',foto:'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&q=70'},
+];
+
+// URL pública del ALB que expone el backend en ECS
+const DEFAULT_API = 'http://jyj-load-balancer-410047455.us-east-1.elb.amazonaws.com';
+
+const state = {
+  apiBase: (function(){ try{ return localStorage.getItem('petmatch_api')||DEFAULT_API; }catch(e){ return DEFAULT_API; } })(),
+  type:'', size:'', q:'',
+  pets:[],
+};
+
+const $ = s => document.querySelector(s);
+const grid = $('#grid');
+
+function setStatus(live){
+  $('#statusDot').classList.toggle('live', live);
+  $('#statusText').textContent = live ? 'API conectada' : 'Modo demo';
+  $('#apiFooterNote').textContent = live
+    ? 'Conectado a ' + state.apiBase
+    : 'Sin API configurada · mostrando datos de ejemplo';
+}
+
+async function loadPets(){
+  if(state.apiBase){
+    try{
+      const res = await fetch(state.apiBase.replace(/\/$/,'') + '/pets');
+      if(!res.ok) throw new Error('bad status');
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.pets || data.items || []);
+      state.pets = list.map(p => ({
+        id:p.id, nombre:p.nombre||p.name, tipo:p.tipo||p.type,
+        tamaño:normTamano(p.tamaño||p.tamano||p.size), ubicacion:p.ubicacion||p.location,
+        descripcion:p.descripcion||p.description,
+        foto:(p.fotos&&p.fotos[0]) || p.foto || p.photo_url || (p.photos&&p.photos[0]) || ''
+      }));
+      setStatus(true);
+    }catch(e){
+      state.pets = DEMO_PETS;
+      setStatus(false);
+    }
+  } else {
+    state.pets = DEMO_PETS;
+    setStatus(false);
+  }
+  render();
+}
+
+function render(){
+  const q = state.q.trim().toLowerCase();
+  const filtered = state.pets.filter(p=>{
+    if(state.type && p.tipo!==state.type) return false;
+    if(state.size && p.tamaño!==state.size) return false;
+    if(q && !(`${p.nombre} ${p.ubicacion}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  $('#resultCount').textContent = filtered.length + (filtered.length===1?' mascota':' mascotas');
+  grid.innerHTML = '';
+  if(filtered.length===0){
+    grid.innerHTML = '<div class="empty">No encontramos mascotas con esos filtros. Intenta ampliar la búsqueda.</div>';
+    return;
+  }
+  filtered.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='card';
+    card.innerHTML = `
+      <div class="photo"><img src="${p.foto}" alt="${p.nombre}" loading="lazy"></div>
+      <div class="body">
+        <h3>${p.nombre}</h3>
+        <div class="tags">
+          <span class="tag type">${cap(p.tipo)}</span>
+          <span class="tag">${cap(p.tamaño)}</span>
+        </div>
+        <p class="desc">${p.descripcion||''}</p>
+        <div class="row">
+          <span class="loc">📍 ${p.ubicacion||''}</span>
+          <button class="btn-outline">Ver más</button>
+        </div>
+      </div>`;
+    card.querySelector('.btn-outline').addEventListener('click', ()=>openDetail(p));
+    card.querySelector('.photo').addEventListener('click', ()=>openDetail(p));
+    grid.appendChild(card);
+  });
+}
+// El backend guarda 'tamano' sin ñ ('pequeno'); se normaliza para los filtros y etiquetas
+function normTamano(t){ return t === 'pequeno' ? 'pequeño' : t; }
+function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
+
+let currentPet = null;
+function openDetail(p){
+  currentPet = p;
+  $('#detailImg').src = p.foto;
+  $('#detailImg').alt = p.nombre;
+  $('#detailName').textContent = p.nombre;
+  $('#detailTags').innerHTML = `<span class="tag type">${cap(p.tipo)}</span><span class="tag">${cap(p.tamaño)}</span><span class="tag">📍 ${p.ubicacion||''}</span>`;
+  $('#detailDesc').textContent = p.descripcion||'';
+  $('#detailOverlay').classList.add('open');
+}
+$('#closeDetail').addEventListener('click', ()=>$('#detailOverlay').classList.remove('open'));
+$('#detailOverlay').addEventListener('click', e=>{ if(e.target.id==='detailOverlay') $('#detailOverlay').classList.remove('open'); });
+
+$('#openAdoptBtn').addEventListener('click', ()=>{
+  $('#detailOverlay').classList.remove('open');
+  $('#adoptOverlay').classList.add('open');
+});
+$('#closeAdopt').addEventListener('click', ()=>$('#adoptOverlay').classList.remove('open'));
+$('#adoptOverlay').addEventListener('click', e=>{ if(e.target.id==='adoptOverlay') $('#adoptOverlay').classList.remove('open'); });
+
+$('#adoptForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const payload = {
+    pet_id: currentPet ? currentPet.id : null,
+    nombre: fd.get('nombre'), email: fd.get('email'),
+    telefono: fd.get('telefono'), mensaje: fd.get('mensaje'),
+  };
+  if(state.apiBase){
+    try{
+      const res = await fetch(state.apiBase.replace(/\/$/,'') + '/adoptions', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error();
+      showToast('¡Solicitud enviada! El refugio te contactará pronto.');
+      loadHistory();
+    }catch(err){ showToast('No se pudo enviar la solicitud. Intenta de nuevo.'); }
+  } else {
+    showToast('Modo demo: configura la URL del API (⚙) para enviar solicitudes reales.');
+  }
+  $('#adoptOverlay').classList.remove('open');
+  e.target.reset();
+});
+
+// ---------- Historial de adopciones (GET /adoptions) ----------
+function esc(t){ const d=document.createElement('div'); d.textContent=t??''; return d.innerHTML; }
+function fecha(iso){
+  try{ return new Date(iso).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return iso||''; }
+}
+async function loadHistory(){
+  const list = $('#historyList');
+  if(!state.apiBase){
+    $('#historyCount').textContent = '';
+    list.innerHTML = '<div class="empty">Conecta el API (⚙) para ver el historial de solicitudes.</div>';
+    return;
+  }
+  try{
+    const res = await fetch(state.apiBase.replace(/\/$/,'') + '/adoptions');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    $('#historyCount').textContent = data.length + (data.length===1?' solicitud':' solicitudes');
+    if(data.length===0){
+      list.innerHTML = '<div class="empty">Todavía no hay solicitudes de adopción.</div>';
+      return;
+    }
+    list.innerHTML = data.map(a => `
+      <div class="history-item">
+        ${a.pet_foto ? `<img class="thumb" src="${esc(a.pet_foto)}" alt="${esc(a.pet_nombre)}">` : '<div class="thumb"></div>'}
+        <div>
+          <h4>${esc(a.pet_nombre || 'Mascota')} <span class="meta">· ${esc(cap(a.pet_tipo))}</span></h4>
+          <div class="meta">Solicitada por <b>${esc(a.nombre)}</b> · ${esc(a.email)}${a.telefono ? ' · ' + esc(a.telefono) : ''}</div>
+          ${a.mensaje ? `<div class="msg">“${esc(a.mensaje)}”</div>` : ''}
+        </div>
+        <div class="side">
+          <span class="estado ${esc(a.estado)}">${esc(cap(a.estado))}</span><br>${esc(fecha(a.creado))}
+        </div>
+      </div>`).join('');
+  }catch(e){
+    $('#historyCount').textContent = '';
+    list.innerHTML = '<div class="empty">No se pudo cargar el historial (' + esc(e.message) + ').</div>';
+  }
+}
+
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3600);
+}
+
+document.querySelectorAll('#typeChips .chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#typeChips .chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.type = btn.dataset.type;
+    render();
+  });
+});
+document.querySelectorAll('#sizeChips .chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#sizeChips .chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.size = btn.dataset.size;
+    render();
+  });
+});
+$('#searchInput').addEventListener('input', e=>{ state.q = e.target.value; render(); });
+
+$('#gearBtn').addEventListener('click', ()=>{
+  $('#apiInput').value = state.apiBase;
+  $('#configPop').classList.toggle('open');
+});
+$('#saveApiBtn').addEventListener('click', ()=>{
+  const val = $('#apiInput').value.trim();
+  try{ localStorage.setItem('petmatch_api', val); }catch(e){}
+  state.apiBase = val;
+  $('#configPop').classList.remove('open');
+  loadPets();
+  loadHistory();
+});
+
+loadPets();
+loadHistory();
+</script>
+</body>
+</html>

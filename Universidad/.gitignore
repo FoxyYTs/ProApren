@@ -1,0 +1,35 @@
+# Artefactos regenerables
+node_modules/
+.terraform/
+.venv/
+venv/
+.pio/
+target/
+__pycache__/
+dist/
+ProgramacionDistribuida/ros2_ws/build/
+ProgramacionDistribuida/ros2_ws/install/
+ProgramacionDistribuida/ros2_ws/log/
+ComputacionNube/**/infra/build/
+# Repo de terceros clonado
+ProgramacionDistribuida/docker-ros/Hands-On-Workshop-TurtleBot-3-Simulation-in-Gazebo/
+# Secretos y estado de infraestructura: solo locales
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+*.tfvars
+secrets.h
+secrets.ini
+# LaTeX auxiliares
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.bcf
+*.blg
+*.run.xml
+TeoriaInformacion/main

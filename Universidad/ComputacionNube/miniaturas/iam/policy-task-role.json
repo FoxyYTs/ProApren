@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "LeerOriginales", "Effect": "Allow", "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::jadg-thumbs-originales/*" },
+    { "Sid": "EscribirMiniaturas", "Effect": "Allow", "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::jadg-thumbs-miniaturas/*" },
+    { "Sid": "Registro", "Effect": "Allow", "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:us-east-1:497502378363:table/jadg-thumbs-registros" }
+  ]
+}

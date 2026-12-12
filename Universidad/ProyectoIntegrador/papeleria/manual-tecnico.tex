@@ -1,0 +1,564 @@
+\documentclass[12pt]{article}
+
+% Codificación y lenguaje
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Fuente Times New Roman
+\usepackage{times}
+
+% Márgenes APA v7: 1 pulgada por todos los lados
+\usepackage[margin=1in]{geometry}
+
+% Interlineado doble
+\usepackage{setspace}
+\setstretch{1.15}
+
+% Sangría primera línea de cada párrafo
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Encabezado con número de página (esquina superior derecha)
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Formato de secciones APA v7
+% Nivel 1: centrado, negrita
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing{\section}{0pt}{*2}{*1}
+% Nivel 2: alineado a la izquierda, negrita
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing{\subsection}{0pt}{*1}{*0.5}
+
+% Bibliografía APA 7
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber, sortcites=true, sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+% Hipervínculos sin color visible al imprimir
+\usepackage[hidelinks]{hyperref}
+
+% Listas
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep}
+\setlist[enumerate]{noitemsep}
+
+% Diagrama de árbol (mapa de navegación)
+\usepackage{caption}
+\usepackage{forest}
+\usepackage{float}
+\usepackage{placeins}
+
+% Cronograma
+\usepackage{longtable}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage{graphicx}
+
+\usepackage{array}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible, keepspaces=true,
+  frame=single, rulecolor=\color{gray!50}, backgroundcolor=\color{gray!8}, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+\usepackage{textcomp}
+\usepackage{needspace}
+\let\guionbajo\_
+\renewcommand{\_}{\guionbajo\allowbreak}
+\lstset{aboveskip=4pt, belowskip=8pt}
+\BeforeBeginEnvironment{lstlisting}{\needspace{5\baselineskip}}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\captura}[3]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{evidencias/#2}\caption{#3}\end{figure}}
+
+\begin{document}
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \begin{center}
+        \vspace*{0.6in}
+        {\fontsize{20}{24}\selectfont\bfseries \MakeUppercase{Vigía: Manual Técnico}}
+
+        \vspace*{2\baselineskip}
+        {\fontsize{14}{16}\selectfont Instalación, operación, mantenimiento y guía de uso\\[0.1in] Versión 0.8.1}
+
+        \vspace*{3\baselineskip}
+        {\fontsize{12}{14}\selectfont José Andrés Daza Gallego}
+        \vfill
+        {\fontsize{11}{13}\selectfont
+        Ingeniería Informática, Facultad de Ingenierías\\[0.15in]
+        Politécnico Colombiano Jaime Isaza Cadavid\\[0.15in]
+        Rionegro, Antioquia\\[0.15in]
+        Diciembre, 2026}
+        \vspace*{0.6in}
+    \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+\section{Propósito y Público}
+
+Este manual explica cómo instalar Vigía, cómo operarlo y cómo está construido. Sirve a quien
+administre un servidor, a quien vaya a modificar el código y, en la última sección, a quien
+use la plataforma. Describe la versión 0.8.1.
+
+Vigía reúne focos de calor satelitales (NASA FIRMS e INPE Queimadas), deforestación (IDEAM) e
+incendios reportados (UNGRD). Con esos datos muestra un mapa, genera alertas, recibe reportes
+ciudadanos, predice zonas de incendio recurrente y produce informes.
+
+\begin{itemize}
+  \item Aplicación web: \url{https://vigia.foxyyts.qzz.io}
+  \item Código fuente (licencia GPL v3): \url{https://github.com/FoxyYTs/Vigia}
+  \item Documentación de la API: \url{https://vigia.foxyyts.qzz.io/api/docs/}
+\end{itemize}
+
+\section{Arquitectura}
+
+La Figura~\ref{fig:arq} muestra los componentes. La web y la aplicación Android salen del mismo
+código Flutter y consumen la misma API. Nginx es la única entrada: entrega la web y reenvía
+\texttt{/api/} y \texttt{/admin/} a Django. El trabajo lento o periódico lo hace Celery.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{fig-arquitectura}}
+\caption{Componentes de Vigía y su comunicación}\label{fig:arq}
+\end{figure}
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{3.2cm}L{4.1cm}L{8.2cm}@{}}
+\caption{Servicios de \texttt{docker-compose.yml}}\\* \hline
+\textbf{Servicio} & \textbf{Tecnología} & \textbf{Función} \\ \hline \endhead
+\texttt{db} & PostgreSQL 16, PostGIS 3.4 & Datos y consultas geográficas \\
+\texttt{redis} & Redis 7 & Cola de Celery, límites de consultas y caché \\
+\texttt{backend} & Django 5.2, DRF, Gunicorn & API y administración; aplica las migraciones al arrancar \\
+\texttt{celery-worker} & Celery 5.6 & Ingesta, alertas, correos, purga de fotos y modelo \\
+\texttt{celery-beat} & django-celery-beat & Programa las tareas periódicas \\
+\texttt{nginx} & Nginx & Web, proxy, cabeceras de seguridad y fotos privadas \\
+\texttt{cloudflared} & Cloudflare Tunnel & Publica el sitio sin abrir puertos. Solo con el perfil \texttt{publico} \\ \hline
+\end{longtable}
+
+\section{Instalación desde Cero}
+
+El procedimiento se probó el 6 de diciembre de 2026 en una copia limpia del repositorio.
+
+\subsection{Requisitos}
+
+\begin{itemize}
+  \item Linux con Git, Docker y el complemento Docker Compose.
+  \item Flutter 3.47 (Dart 3.13) en el equipo donde se compila la web. El servidor no lo necesita.
+  \item Unos 10~GB libres para imágenes y datos, y al menos 4~GB de memoria: solo el
+        entrenamiento del modelo usa cerca de 1,2~GB.
+  \item Una clave gratuita de NASA FIRMS, que se pide en
+        \url{https://firms.modaps.eosdis.nasa.gov/api/map_key/}. Sin ella el sistema funciona,
+        pero solo recibe los focos del INPE.
+\end{itemize}
+
+\needspace{16\baselineskip}
+\subsection{Pasos}
+
+\textbf{1. Descargar el código y crear la configuración.}
+\begin{lstlisting}
+git clone https://github.com/FoxyYTs/Vigia.git
+cd Vigia
+cp .env.example .env
+chmod 600 .env
+\end{lstlisting}
+
+\textbf{2. Generar dos secretos y copiarlos en \texttt{.env}.} El primero va en
+\texttt{DJANGO\_SECRET\_KEY}. El segundo va en \texttt{POSTGRES\_PASSWORD} y también dentro de
+\texttt{DATABASE\_URL}, donde la plantilla indica la contraseña.
+\begin{lstlisting}
+openssl rand -base64 48 | tr -d '\n=+/'
+openssl rand -hex 24
+\end{lstlisting}
+
+\textbf{3. Compilar la aplicación web.}
+\begin{lstlisting}
+cd app
+flutter pub get
+flutter build web --release
+cd ..
+\end{lstlisting}
+
+\textbf{4. Construir e iniciar los servicios.} El comando termina cuando todos responden.
+\begin{lstlisting}
+docker compose up -d --build --wait
+docker compose ps
+\end{lstlisting}
+
+\textbf{5. Crear la primera cuenta del equipo (rol \textit{staff}).}
+\begin{lstlisting}
+docker compose exec backend python manage.py createsuperuser
+\end{lstlisting}
+
+\textbf{6. Comprobar.} La web queda en \url{http://localhost:8080/}, la API en
+\texttt{/api/docs/} y la administración de Django en \texttt{/admin/}. En producción, la sesión
+de \texttt{/admin/} exige HTTPS, así que se usa a través del dominio.
+
+\needspace{16\baselineskip}
+\subsection{Variables de Entorno}
+
+\begin{longtable}{@{}L{5.3cm}L{1.9cm}L{8.3cm}@{}}
+\caption{Variables del archivo \texttt{.env}}\\ \hline
+\textbf{Variable} & \textbf{Obligatoria} & \textbf{Uso} \\ \hline \endhead
+\texttt{DJANGO\_SECRET\_KEY} & Sí & Firma de sesiones y tokens. El backend no arranca con una clave débil \\
+\texttt{DJANGO\_ALLOWED\_HOSTS} & Sí & Dominios aceptados, separados por comas \\
+\texttt{POSTGRES\_DB}, \texttt{POSTGRES\_USER}, \texttt{POSTGRES\_PASSWORD} & Sí & Base de datos \\
+\texttt{DATABASE\_URL} & Sí & Conexión de Django, con la misma contraseña \\
+\texttt{REDIS\_URL} & Sí & Cola de tareas \\
+\texttt{NASA\_FIRMS\_MAP\_KEY} & Para FIRMS & Clave de la NASA \\
+\texttt{INPE\_QUEIMADAS\_WFS\_URL} & Sí & Dirección del servicio del INPE; ya viene puesta \\
+\texttt{UNGRD\_SOCRATA\_APP\_TOKEN} & No & Token de datos.gov.co. La carga también funcionó sin él \\
+\texttt{EMAIL\_*}, \texttt{DEFAULT\_FROM\_EMAIL} & No & Correo para recuperar la contraseña. Vacío, el mensaje sale en el log del worker \\
+\texttt{TELEGRAM\_BOT\_TOKEN}, \texttt{TELEGRAM\_CANAL\_*\_ID} & Para alertas & Bot y sus tres canales. Vacíos, la alerta se guarda y el envío queda como fallido \\
+\texttt{CLOUDFLARE\_TUNNEL\_TOKEN} & Para publicar & Token del túnel \\
+\texttt{COMPOSE\_PROFILES} & Para publicar & \texttt{publico} inicia el túnel. Solo en el servidor \\
+\texttt{NGINX\_PUERTO} & No & Puerto local; por defecto \texttt{127.0.0.1:8080} \\ \hline
+\end{longtable}
+
+\textbf{Importante:} en un equipo de desarrollo se dejan vacías \texttt{TELEGRAM\_*} y
+\texttt{COMPOSE\_PROFILES}. Con los valores de producción, ese equipo publicaría alertas reales
+y recibiría parte del tráfico del dominio.
+
+\section{Carga Inicial de Datos}
+
+Los municipios van primero, porque los demás datos se asignan a ellos. Todos los comandos se
+pueden repetir sin duplicar información.
+
+\begin{lstlisting}
+docker compose exec backend python manage.py cargar_municipios --ejecutar
+docker compose exec backend python manage.py cargar_incendios_ungrd
+docker compose exec backend python manage.py cargar_deforestacion_ideam
+docker compose exec backend python manage.py cargar_historico_firms
+docker compose exec backend python manage.py entrenar_modelo_recurrencia
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{5.6cm}L{9.9cm}@{}}
+\caption{Comandos de administración}\\ \hline
+\textbf{Comando} & \textbf{Qué hace} \\ \hline \endhead
+\texttt{cargar\_municipios} & 1.122 municipios con código DANE y polígono, y la jurisdicción de Cornare. Sin \texttt{-{}-ejecutar} solo simula \\
+\texttt{cargar\_incendios\_ungrd} & Incendios forestales reportados entre 2019 y 2024 \\
+\texttt{cargar\_deforestacion\_ideam} & Descarga un ráster por año (unos 50~MB), verifica su huella SHA-256 y suma las hectáreas por municipio. Acepta años concretos \\
+\texttt{cargar\_historico\_firms} & Focos de VIIRS NOAA-20 desde abril de 2018. Requiere la clave de la NASA y es la carga más larga; acepta \texttt{-{}-desde} y \texttt{-{}-hasta} \\
+\texttt{entrenar\_modelo\_recurrencia} & Entrena y guarda la predicción de tres meses. Requiere el histórico de FIRMS \\
+\texttt{validar\_modelo\_ungrd} & Compara el modelo con los incendios reportados \\
+\texttt{depurar\_focos\_fuera\_de\_colombia} & Borra focos fuera del país. Sin \texttt{-{}-ejecutar} solo simula \\
+\texttt{simular\_alertas} & Genera los cuatro tipos de alerta con datos de prueba; \texttt{-{}-limpiar} los borra. \textbf{No usarlo en producción:} enviaría mensajes reales \\ \hline
+\end{longtable}
+
+Los focos recientes llegan solos cada tres horas. Para no esperar la primera vez:
+\begin{lstlisting}
+docker compose exec backend python manage.py shell -c "from apps.satelital.tasks import sincronizar_focos; print(sincronizar_focos())"
+\end{lstlisting}
+Con el bot configurado, esta orden también envía el resumen de alertas al canal privado.
+
+\needspace{16\baselineskip}
+\section{Organización del Código y Datos}
+
+\begin{longtable}{@{}L{3.4cm}L{12.1cm}@{}}
+\caption{Módulos de \texttt{backend/apps/}}\\ \hline
+\textbf{Módulo} & \textbf{Responsabilidad} \\ \hline \endhead
+\texttt{usuarios} & Cuentas, roles, entidades, municipios, sesión y recuperación de contraseña \\
+\texttt{satelital} & Clientes de FIRMS e INPE, filtro del territorio y focos \\
+\texttt{historico} & Incendios de la UNGRD y deforestación del IDEAM \\
+\texttt{prediccion} & Variables, entrenamiento, validación y zonas recurrentes \\
+\texttt{reportes} & Reportes ciudadanos, tratamiento de fotos y su retención \\
+\texttt{alertas} & Motor con las cuatro reglas de alerta \\
+\texttt{notificaciones} & Mensajes de Telegram, reparto por canal y estado del bot \\
+\texttt{administracion} & Estadísticas e informes en PDF, Excel y CSV \\ \hline
+\end{longtable}
+
+En \texttt{app/lib/}, \texttt{data/} contiene el cliente de la API y los modelos;
+\texttt{providers/}, el estado; \texttt{screens/}, las pantallas, y \texttt{widgets/}, las piezas
+compartidas. La Figura~\ref{fig:datos} resume la base de datos. La definición exacta está en el
+\texttt{models.py} de cada módulo.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{fig-datos}}
+\caption{Entidades principales del modelo de datos}\label{fig:datos}
+\end{figure}
+
+Tres decisiones ayudan a leer el modelo:
+\begin{itemize}
+  \item Los focos recientes e históricos están en una sola tabla. La combinación de fuente,
+        ubicación y fecha es única, y por eso repetir una carga no duplica.
+  \item Un reporte guarda dos puntos: dónde estaba la persona y dónde está el incendio. Las
+        reglas de alerta usan el segundo.
+  \item Cada corrida del modelo guarda sus propias zonas, para poder compararlas. La aplicación
+        muestra las de la más reciente.
+\end{itemize}
+
+\section{API, Roles y Permisos}
+
+La API usa JSON bajo \texttt{/api/}. La documentación interactiva está en \texttt{/api/docs/} y
+el esquema OpenAPI, en \texttt{/api/schema/}. Las rutas privadas exigen la cabecera
+\texttt{Authorization: Bearer <token>}.
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{6.2cm}cccc@{}}
+\caption{Permisos por rol}\\ \hline
+\textbf{Acción} & \textbf{Anónimo} & \textbf{Ciudadano} & \textbf{Administrador} & \textbf{Staff} \\ \hline \endhead
+Mapa, predicción e histórico & Sí & Sí & Sí & Sí \\
+Crear un reporte & -- & Sí & -- & -- \\
+Ver reportes & -- & Los suyos & Su jurisdicción & Todos \\
+Validar o rechazar reportes & -- & -- & Su jurisdicción & -- \\
+Estadísticas e informes & -- & -- & Su jurisdicción & Todo el país \\
+Ver históricos y estado del bot & -- & -- & Sí & Sí \\
+Actualizar la UNGRD y probar el bot & -- & -- & -- & Sí \\
+Cambiar roles y entidades & -- & -- & -- & Sí \\ \hline
+\end{longtable}
+
+El rol se comprueba en el servidor en cada petición; ocultar botones en la aplicación es solo
+una ayuda visual. La \textbf{jurisdicción} son los municipios de la entidad del administrador.
+Si no tiene entidad, o su entidad no tiene municipios con polígono, \textbf{ve todo el país}: por
+eso conviene asignar la entidad antes que el rol.
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{6.9cm}L{8.6cm}@{}}
+\caption{Rutas principales de la API}\\ \hline
+\textbf{Ruta} & \textbf{Uso} \\ \hline \endhead
+\texttt{POST auth/registro/} & Crea una cuenta, siempre de ciudadano \\
+\texttt{POST auth/token/}, \texttt{auth/token/refresh/}, \texttt{auth/logout/} & Iniciar, renovar y cerrar sesión \\
+\texttt{POST auth/recuperar/}, \texttt{auth/recuperar/confirmar/} & Cambiar la contraseña con un código enviado al correo \\
+\texttt{GET | DELETE auth/yo/} & Ver el perfil o eliminar la cuenta \\
+\texttt{GET focos/}, \texttt{focos/ultimo/} & Focos por fecha, fuente y recuadro; máximo 31 días \\
+\texttt{GET zonas-recurrentes/}, \texttt{zonas-recurrentes/meses/} & Predicción por mes \\
+\texttt{GET historico/capa/}, \texttt{incendios-reportados/} & IDEAM y UNGRD por municipio y año \\
+\texttt{GET | POST reportes/} & Consultar o crear reportes \\
+\texttt{POST reportes/\{id\}/validar/}, \texttt{rechazar/} & Resolver un reporte \\
+\texttt{GET reportes/\{id\}/foto/} & Foto, con los permisos del reporte \\
+\texttt{GET alertas/} & Alertas generadas; exige sesión \\
+\texttt{GET estadisticas/}, \texttt{informes/} & Cifras y archivos del periodo \\
+\texttt{GET bot-telegram/}, \texttt{PATCH usuarios/\{id\}/} & Estado del bot y permisos \\ \hline
+\end{longtable}
+
+Errores habituales: 400, datos inválidos; 401, falta la sesión o venció; 403, el rol no lo
+permite; 404, no existe o está fuera de la jurisdicción; 409, el reporte ya estaba resuelto;
+429, demasiados intentos.
+
+\needspace{16\baselineskip}
+\section{Procesos Automáticos}
+
+\subsection{Tareas Programadas}
+
+\begin{longtable}{@{}L{5cm}L{4.2cm}L{6.3cm}@{}}
+\caption{Tareas de Celery beat}\\ \hline
+\textbf{Tarea} & \textbf{Frecuencia} & \textbf{Resultado} \\ \hline \endhead
+\texttt{sincronizar\_focos} & Cada 3 horas & Focos nuevos y sus alertas \\
+\texttt{purgar\_fotos\_reportes} & Todos los días, 3:30 & Borra las fotos vencidas \\
+\texttt{ejecutar\_corrida} & Día 2 de cada mes, 4:00 & Reentrena el modelo \\ \hline
+\end{longtable}
+
+Si una fuente falla, la otra se procesa igual. Después de una caída, la sincronización recupera
+hasta 30 días, pero los focos de más de 24 horas no generan alertas.
+
+\subsection{Motor de Alertas}
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{3.2cm}L{7.6cm}L{4.7cm}@{}}
+\caption{Reglas de alerta y canales de Telegram}\\ \hline
+\textbf{Tipo} & \textbf{Condición} & \textbf{Canal} \\ \hline \endhead
+Detección satelital & Foco nuevo que no sea de confianza baja y sin otra alerta satelital a 5~km en 24 horas & Privado, en un resumen por sincronización \\
+Coincidencia & Reporte a 10~km o menos de un foco de las últimas 24 horas & Público y privado \\
+Acumulación & Tres ciudadanos distintos en 5~km y en menos de una hora, con cuentas de más de 24 horas & Privado e interno \\
+Validación manual & Un administrador valida el reporte & Público y privado \\ \hline
+\end{longtable}
+
+En la coincidencia se publica la ubicación del foco y no la que marcó el ciudadano. Los valores
+de las reglas son constantes al comienzo de \texttt{apps/alertas/motor.py}.
+
+\subsection{Modelo de Recurrencia}
+
+Colombia se divide en 9.373 celdas de 0,1 grados (unos 11~km). Para cada celda, el modelo estima
+la probabilidad de que el satélite detecte fuego en cada uno de los tres meses siguientes. Usa
+trece variables del histórico de FIRMS y un \textit{gradient boosting} por cada mes de
+anticipación. En la corrida del 2 de diciembre de 2026, el AUC a un mes fue de 0,892, frente a
+0,858 de la recurrencia estacional. El modelo indica dónde suele repetirse el fuego; no usa
+clima ni predice una ignición. Los detalles están en el documento \textit{Modelo de Recurrencia}.
+
+\section{Seguridad y Datos Personales}
+
+\begin{itemize}
+  \item \textbf{Sesión:} el token de acceso dura 30 minutos y el de renovación, un día. Cada
+        renovación reemplaza al anterior, y cerrar sesión lo revoca.
+  \item \textbf{Límites por hora:} 60 inicios de sesión, 20 registros, 5 solicitudes de
+        recuperación, 30 reportes, 60 informes y 20.000 consultas públicas. Nginx aplica además
+        su propio límite al inicio de sesión y a \texttt{/admin/}.
+  \item \textbf{Navegador:} Nginx envía una política de contenido (CSP), HSTS y las cabeceras
+        que impiden incrustar el sitio en otra página.
+  \item \textbf{Contenedores:} la aplicación corre con un usuario sin privilegios y la base de
+        datos no publica puertos.
+  \item \textbf{Fotos:} se aceptan JPG, PNG o WebP de hasta 5~MB. El servidor guarda aparte la
+        fecha y la ubicación del EXIF, para contrastarlas, y vuelve a codificar la imagen sin
+        metadatos. No tienen dirección pública.
+  \item \textbf{Retención:} la foto completa se borra a los 7 días si el reporte fue rechazado, a
+        los 30 si sigue pendiente y a los 90 si fue validado. Queda una miniatura.
+  \item \textbf{Ley 1581 de 2012:} el registro pide autorización y guarda la versión aceptada de
+        la política. Al eliminar la cuenta se borran nombre, correo, contraseña, fotos completas,
+        descripciones y ubicaciones de la persona. El reporte queda anónimo.
+\end{itemize}
+
+\textbf{Limitación conocida:} en la versión web, los tokens se guardan en el almacenamiento del
+navegador (\textit{issue} \#31). La CSP, la duración corta y la revocación reducen el riesgo. La
+solución completa es usar una cookie que el código de la página no pueda leer.
+
+\section{Operación y Mantenimiento}
+
+\subsection{Desplegar una Versión}
+
+Se ejecuta en el equipo de desarrollo, en \texttt{main} actualizada y sin cambios locales.
+\begin{lstlisting}
+export VIGIA_SERVIDOR=usuario@servidor
+scripts/desplegar.sh
+\end{lstlisting}
+El script compila la web, respalda la base, deja el servidor en el mismo \textit{commit}, copia
+la web, reconstruye los servicios y comprueba que respondan.
+
+\needspace{16\baselineskip}
+\subsection{Respaldar y Restaurar}
+
+\texttt{scripts/respaldar\_bd.sh} guarda un respaldo comprimido y conserva 14 días. Se programa
+con \texttt{cron}:
+\begin{lstlisting}
+30 2 * * * $HOME/Vigia/scripts/respaldar_bd.sh >> $HOME/respaldo.log 2>&1
+\end{lstlisting}
+Para restaurar, primero se comprueba el archivo y luego se detienen los servicios que escriben.
+\textbf{La restauración reemplaza los datos actuales.}
+\begin{lstlisting}
+docker compose exec -T db pg_restore --list < respaldo.dump | head
+docker compose stop backend celery-worker celery-beat
+docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < respaldo.dump
+docker compose up -d
+\end{lstlisting}
+El respaldo no incluye las fotos, que están en el volumen \texttt{media\_files}. Además, los
+archivos quedan en el mismo disco del servidor: conviene copiarlos a otro equipo.
+
+\subsection{Volver a una Versión Anterior}
+\begin{lstlisting}
+git checkout v0.8.0
+scripts/desplegar.sh v0.8.0
+\end{lstlisting}
+Si la versión retirada cambió la estructura de la base, antes se restaura el respaldo que el
+script tomó al desplegarla.
+
+\subsection{Revisión Periódica}
+\begin{lstlisting}
+docker compose ps
+docker compose logs --since 24h celery-worker | grep -iE "error|warning"
+curl -s https://vigia.foxyyts.qzz.io/api/focos/ultimo/
+\end{lstlisting}
+También conviene mirar \textit{Gestionar Bot de Telegram}, que muestra los envíos fallidos, y que
+exista el respaldo del día.
+
+\needspace{16\baselineskip}
+\subsection{Aplicación Android}
+
+El paquete es \texttt{com.vigia.foxyyts}. Se sube \texttt{version} en \texttt{pubspec.yaml} y se
+compila con la clave de firma, que no está en el repositorio. Los símbolos se guardan junto al
+archivo, porque hacen falta para leer los errores. En \textit{release}, la aplicación usa la dirección pública definida en \texttt{lib/config/app\_config.dart}; otra instalación la cambia con \texttt{-{}-dart-define=API\_BASE\_URL=...}
+\begin{lstlisting}
+cd app
+flutter build appbundle --release --obfuscate --split-debug-info=RUTA_DE_SIMBOLOS
+\end{lstlisting}
+
+\section{Pruebas y Solución de Problemas}
+
+\subsection{Ejecutar las Pruebas}
+\begin{lstlisting}
+docker compose run --rm -v "$PWD/backend:/app" --user "$(id -u):$(id -g)" -e HOME=/tmp backend sh -c "pip install --user -r requirements/local.txt && python -m pytest && python -m ruff check ."
+cd app && flutter analyze && flutter test
+\end{lstlisting}
+El 6 de diciembre de 2026 pasaron las 335 pruebas del backend y las 117 de la aplicación.
+GitHub Actions las repite en cada \textit{pull request}. El plan y los casos están en el documento
+\textit{Gestión de la Calidad}.
+
+\subsection{Problemas Frecuentes}
+
+\needspace{8\baselineskip}
+\begin{longtable}{@{}L{5cm}L{10.5cm}@{}}
+\caption{Síntomas, causas y soluciones}\\ \hline
+\textbf{Síntoma} & \textbf{Causa y solución} \\ \hline \endhead
+La web responde 503 & Falta compilarla: \texttt{flutter build web -{}-release} en \texttt{app/} \\
+El backend no arranca & La clave secreta es débil o \texttt{DATABASE\_URL} no coincide con la contraseña. Ver \texttt{docker compose logs backend} \\
+La contraseña de la base no sirve después de cambiarla & PostgreSQL solo la lee al crear el volumen. Hay que cambiarla también dentro de la base \\
+Error 400 de FIRMS en el log & Falta \texttt{NASA\_FIRMS\_MAP\_KEY} o no es válida. El INPE sigue funcionando \\
+No llegan focos nuevos & Revisar \texttt{celery-beat} y \texttt{celery-worker}. Puede no haber pasado un satélite \\
+La alerta aparece como «Fallido» & Token o canal de Telegram mal puestos, o bot sin permiso para publicar. El \textit{staff} puede enviar una prueba \\
+El mapa sale gris & No hay acceso a OpenStreetMap. Los datos de Vigía se ven igual \\
+No hay predicción & Falta cargar el histórico de FIRMS y entrenar el modelo \\
+Error 429 & Se superó un límite. Esperar; reiniciar el backend no lo borra, porque está en Redis \\
+El puerto 8080 está ocupado & Cambiar \texttt{NGINX\_PUERTO}, por ejemplo a \texttt{127.0.0.1:8081} \\ \hline
+\end{longtable}
+
+\section{Guía de Uso}
+
+\subsection{Sin Cuenta: Mapa Interactivo}
+
+\begin{enumerate}
+  \item Abrir la dirección web o la aplicación. Se ven los focos de las últimas 48 horas.
+  \item Elegir el periodo y la fuente. Un círculo con número agrupa varios focos: al acercar el
+        mapa se separan.
+  \item Tocar un foco para ver satélite, fecha, confianza y potencia.
+  \item Activar \textbf{Zonas de recurrencia} para ver la predicción de un mes, o \textbf{Histórico
+        por municipio} para ver incendios reportados o deforestación de un año.
+\end{enumerate}
+Un foco es un punto caliente visto por satélite. Puede ser un incendio, una quema agrícola u otra
+fuente de calor. \textbf{Ante una emergencia se debe llamar a los bomberos o al 123}; Vigía no
+despacha ayuda.
+
+\captura{0.92}{p2-mapa-prediccion.png}{Mapa con focos y zonas de recurrencia}
+\captura{0.92}{p2-mapa-historico.png}{Capa histórica por municipio}
+
+\subsection{Ciudadano: Reportar un Incendio}
+
+\begin{enumerate}
+  \item Crear una cuenta o iniciar sesión. Si olvidó la contraseña, pedir un código al correo.
+  \item Entrar a \textbf{Gestionar Reportar Focos de Incendios} y crear un reporte, siempre desde
+        un lugar seguro.
+  \item Tomar la foto, permitir la ubicación y marcar en el mapa dónde está el incendio.
+  \item Enviar. El reporte queda pendiente y luego aparece como validado o rechazado.
+\end{enumerate}
+Desde el panel también se puede eliminar la cuenta. Esa acción no se puede deshacer.
+
+\captura{0.85}{p2-reporte-nuevo.png}{Formulario de un reporte nuevo}
+
+\subsection{Administrador de Entidad}
+
+\begin{enumerate}
+  \item En \textbf{Gestionar Reportar Focos de Incendios}, revisar la foto, la ubicación y la
+        distancia a la que estaba la persona.
+  \item Pulsar \textbf{Validar} o \textbf{Rechazar}. La acción es inmediata y no se puede
+        deshacer. \textbf{Validar publica una alerta en el canal público.}
+  \item En \textbf{Gestionar Estadísticas}, elegir el periodo para ver focos, alertas y reportes.
+  \item En \textbf{Gestionar Informes}, descargar el PDF (resumen de hasta un año) o el detalle en
+        Excel o CSV (hasta 92 días).
+\end{enumerate}
+
+\captura{0.42}{p2-admin-reporte-pendiente.png}{Reporte pendiente de validación}
+\captura{0.92}{p2-admin-estadisticas.png}{Estadísticas del periodo}
+\captura{0.85}{p2-admin-informes.png}{Descarga de informes}
+
+\subsection{Staff: Equipo de Vigía}
+
+\begin{enumerate}
+  \item En \textbf{Gestionar Permisos}, dentro de \textbf{Gestionar Usuario}, asignar la entidad y
+        el rol, o desactivar una cuenta.
+  \item En \textbf{Gestionar Históricos}, revisar los datos cargados y actualizar la UNGRD.
+  \item En \textbf{Gestionar Bot de Telegram}, comprobar los canales y enviar una prueba.
+  \item En \texttt{/admin/}, crear entidades y asignarles municipios.
+\end{enumerate}
+
+\captura{0.85}{p2-admin-permisos.png}{Gestión de permisos}
+
+\end{document}

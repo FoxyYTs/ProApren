@@ -1,0 +1,40 @@
+explorer.exe
+cd ROS2LINUX/
+
+docker-compose build
+docker-compose up -d
+sudo apt install x11-xserver-utils
+
+
+
+sudo docker run -it \
+  --env="DISPLAY=$DISPLAY" \
+  --env="QT_X11_NO_MITSHM=1" \
+  --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
+  --volume="$(pwd):/home/robot/workspace:rw" \
+  --workdir="/home/root/workspace" \
+  robotis/turtlebot3:humble-latest
+
+  terminal 1 Docker
+
+source ~/turtlebot3_ws/install/setup.bash
+apt-get update && apt-get install -y     ros-humble-turtlebot3*     ros-humble-gazebo-ros-pkgs     ros-humble-gazebo-ros2-control     && rm -rf /var/lib/apt/lists/*
+#export TURTLEBOT3_MODEL=Burger
+
+export TURTLEBOT3_MODEL=waffle_pi
+export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/opt/ros/humble/share/turtlebot3_gazebo/models
+
+ros2 launch turtlebot3_gazebo turtlebot3_dqn_stage1.launch.py gui:=true use_sim_time:=true
+
+terminal 2
+
+pip install openai
+pip3 install google-cloud-storage google-auth
+pip3 install -U google-generativeai
+source ~/turtlebot3_ws/install/setup.bash
+apt-get update
+apt-get install vim
+vim ejemploros.py
+
+terminal 3
+ros2 run rqt_image_view rqt_image_view

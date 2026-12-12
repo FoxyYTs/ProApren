@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "FirmarSubidas", "Effect": "Allow", "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::jadg-thumbs-originales/*" },
+    { "Sid": "FirmarMiniaturas", "Effect": "Allow", "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::jadg-thumbs-miniaturas/*" },
+    { "Sid": "Registro", "Effect": "Allow", "Action": ["dynamodb:PutItem", "dynamodb:GetItem", "dynamodb:Scan"],
+      "Resource": "arn:aws:dynamodb:us-east-1:497502378363:table/jadg-thumbs-registros" }
+  ]
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 → Lambda</title>
+<script src="config.js"></script>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#182029; --line:#2a3542; --ink:#e6edf3; --soft:#8b98a5;
+    --accent:#ff9900; --ok:#3fb950; --err:#f85149; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
+  h1{margin:0 0 4px;font-size:1.6rem}
+  .sub{color:var(--soft);margin:0 0 24px}
+  .flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:24px;font-size:.85rem}
+  .flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .flow b{color:var(--accent)}
+  /* minmax(0,…) evita que una línea larga de la consola aplaste la otra columna */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:stretch}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;min-width:0}
+  .panel h2{margin:0 0 12px;font-size:1rem}
+  #drop{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;min-height:200px;border:2px dashed var(--line);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;transition:.15s}
+  #drop .icono{font-size:2rem;line-height:1;margin-bottom:8px;color:var(--accent)}
+  #drop:hover,#drop.over{border-color:var(--accent);background:#ff99000d}
+  #drop p{margin:4px 0;color:var(--soft)}
+  #drop strong{color:var(--ink)}
+  #preview{display:none;max-width:100%;max-height:160px;margin-top:12px;border-radius:8px;object-fit:contain}
+  button{margin-top:16px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#111;font-weight:600;font-size:1rem;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  #consola{flex:1;background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.6 var(--mono);min-height:260px;max-height:340px;overflow-y:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  #consola .t{color:var(--soft)}
+  #consola .ok{color:var(--ok)}
+  #consola .err{color:var(--err)}
+  #consola .lambda{color:var(--accent);font-weight:600}
+  .head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 12px}
+  .head h2{margin:0;font-size:1.1rem}
+  .head button{margin:0;width:auto;padding:6px 14px;font-size:.85rem;background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .head button:hover{border-color:var(--accent)}
+  #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card img{width:100%;height:140px;object-fit:cover;display:block;background:#0b0f14}
+  .card .body{padding:10px 12px}
+  .card code{display:block;font:12px/1.4 var(--mono);color:var(--accent);word-break:break-all}
+  .card small{color:var(--soft)}
+  .vacio{color:var(--soft);grid-column:1/-1}
+</style>
+</head>
+<body>
+<main>
+  <h1>Subir imagen → Lambda</h1>
+  <p class="sub">Sube una imagen a S3 y mira cómo la Lambda imprime su nombre.</p>
+  <div class="flow"><span>Navegador</span>→<span><b>S3</b> uploads/</span>→<span><b>Lambda</b> print()</span>→<span>CloudWatch + esta página</span></div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1. Elige una imagen</h2>
+      <label id="drop">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <span class="icono" aria-hidden="true">⬆</span>
+        <p><strong>Arrastra una imagen aquí</strong></p>
+        <p>o haz clic para elegirla · JPG, PNG, WEBP, GIF · máx. 10 MB</p>
+        <img id="preview" alt="Vista previa">
+      </label>
+      <button id="subir" disabled>Subir a S3</button>
+    </section>
+
+    <section class="panel">
+      <h2>2. Consola</h2>
+      <pre id="consola" aria-live="polite"></pre>
+    </section>
+  </div>
+
+  <div class="head"><h2>Archivos procesados por la Lambda</h2><button id="recargar">Recargar</button></div>
+  <div id="lista"><p class="vacio">Cargando…</p></div>
+</main>
+
+<script>
+const API = (window.API_URL || '').replace(/\/$/, '');
+const $ = s => document.querySelector(s);
+const consola = $('#consola'), fileInput = $('#file'), btn = $('#subir'), drop = $('#drop');
+let archivo = null;
+
+function log(texto, clase){
+  const linea = document.createElement('div');
+  const t = document.createElement('span');
+  t.className = 't';
+  t.textContent = new Date().toLocaleTimeString() + '  ';
+  const m = document.createElement('span');
+  if (clase) m.className = clase;
+  m.textContent = texto;
+  linea.append(t, m);
+  consola.append(linea);
+  consola.scrollTop = consola.scrollHeight;
+}
+
+function elegir(f){
+  if (!f) return;
+  if (!f.type.startsWith('image/')) return log('Ese archivo no es una imagen.', 'err');
+  archivo = f;
+  const prev = $('#preview');
+  prev.src = URL.createObjectURL(f);
+  prev.style.display = 'block';
+  btn.disabled = false;
+  log(`Seleccionada: ${f.name} (${(f.size/1024).toFixed(1)} KB)`);
+}
+
+fileInput.addEventListener('change', () => elegir(fileInput.files[0]));
+['dragenter','dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', ev => elegir(ev.dataTransfer.files[0]));
+
+async function api(metodo, body){
+  const r = await fetch(API, {method: metodo, headers: body ? {'Content-Type':'application/json'} : {}, body: body && JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+btn.addEventListener('click', async () => {
+  btn.disabled = true;
+  try {
+    log('Pidiendo URL prefirmada a la API…');
+    const {upload, nombre} = await api('POST', {nombre: archivo.name, tipo: archivo.type});
+    log(`Subiendo a S3 como uploads/${nombre}…`);
+    const form = new FormData();
+    Object.entries(upload.fields).forEach(([k, v]) => form.append(k, v));
+    form.append('file', archivo);
+    const r = await fetch(upload.url, {method: 'POST', body: form});
+    if (!r.ok) throw new Error(`S3 rechazó la subida (HTTP ${r.status})`);
+    log('Subida OK. Esperando a la Lambda…', 'ok');
+    await esperarLambda(nombre);
+  } catch (e) {
+    log('Error: ' + e.message, 'err');
+  } finally {
+    btn.disabled = !archivo;
+  }
+});
+
+async function esperarLambda(nombre){
+  for (let i = 0; i < 20; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const {registros} = await api('GET');
+    const reg = registros.find(r => r.nombre === nombre);
+    if (reg) {
+      log(`Lambda → ${reg.mensaje}`, 'lambda');
+      return pintar(registros);
+    }
+  }
+  log('La Lambda no respondió en 30 s. Revisa CloudWatch.', 'err');
+}
+
+function pintar(registros){
+  const lista = $('#lista');
+  lista.replaceChildren();
+  if (!registros.length) {
+    const p = document.createElement('p');
+    p.className = 'vacio';
+    p.textContent = 'Todavía no hay archivos. ¡Sube el primero!';
+    return lista.append(p);
+  }
+  for (const r of registros) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const img = document.createElement('img');
+    img.src = r.url; img.alt = r.nombre; img.loading = 'lazy';
+    const body = document.createElement('div');
+    body.className = 'body';
+    const code = document.createElement('code');
+    code.textContent = r.mensaje;
+    const small = document.createElement('small');
+    small.textContent = `${(r.bytes/1024).toFixed(1)} KB · ${new Date(r.procesado).toLocaleString()}`;
+    body.append(code, small);
+    card.append(img, body);
+    lista.append(card);
+  }
+}
+
+async function cargar(){
+  try { pintar((await api('GET')).registros); }
+  catch (e) { log('No se pudo cargar la lista: ' + e.message, 'err'); }
+}
+
+$('#recargar').addEventListener('click', cargar);
+if (!API) log('Falta config.js con la URL de la API.', 'err');
+else { log('Lista para subir. API: ' + API); cargar(); }
+</script>
+</body>
+</html>

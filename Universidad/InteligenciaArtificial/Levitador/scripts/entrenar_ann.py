@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""
+Entrena una red neuronal que imita al control difuso del levitador, con los
+datos reales de scripts/leer_error.py, y genera include/red_neuronal.h para el
+ESP32. Es la red del coche de aprendemachinelearning.com (entradas en [-1, 1],
+neurona de bias, capas tanh, entrenamiento por retropropagacion) con otras
+entradas y salidas:
+
+    entradas: error (cm) y de/dt (cm/s)     salida: correccion de PWM
+
+La correccion no esta en el CSV: PWM = equilibrio + correccion, y el equilibrio
+se recalcula con la misma accion integral de pasoControl() en src/main.cpp.
+
+Uso (desde la raiz del proyecto):
+    .venv/bin/python scripts/entrenar_ann.py
+    .venv/bin/python scripts/entrenar_ann.py --metodos centroide --ocultas 6  # otra red
+"""
+
+import argparse
+import csv
+import re
+
+import numpy as np
+
+# Constantes de src/main.cpp
+PWM_EQUILIBRIO_INICIAL = 152.0
+KI_EQUILIBRIO = 0.4
+EQUILIBRIO_MIN, EQUILIBRIO_MAX = 130.0, 185.0
+
+# Escalas a [-1, 1]: cubren lo medido (|e| <= 16 cm, |de/dt| <= 45 cm/s)
+ESC_ERROR, ESC_DERIVADA, ESC_SALIDA = 20.0, 50.0, 45.0
+CELDA_ERROR, CELDA_DERIVADA = 2.0, 5.0  # cm, cm/s
+
+
+def leer_corrida(ruta, metodos):
+    """Devuelve X = [error, de/dt] sin escalar e y = correccion de PWM."""
+    with open(ruta) as f:
+        filas = list(csv.DictReader(f))
+    X, y = [], []
+    for metodo in metodos:
+        eq, t_prev = PWM_EQUILIBRIO_INICIAL, None
+        for r in (r for r in filas if r["metodo"] == metodo):
+            t, e = float(r["t_s"]), float(r["error_cm"])
+            if t_prev is not None:
+                eq = min(EQUILIBRIO_MAX, max(EQUILIBRIO_MIN, eq - KI_EQUILIBRIO * e * (t - t_prev)))
+            t_prev = t
+            X.append([e, float(r["derror_cms"])])
+            y.append(float(r["pwm"]) + 0.5 - eq)  # +0.5: el firmware trunca a entero
+    if not X:
+        raise SystemExit(f"Sin filas de {metodos} en {ruta}")
+    return np.array(X), np.array(y)
+
+
+def escalar(X):
+    return np.clip(X / [ESC_ERROR, ESC_DERIVADA], -1, 1)
+
+
+def probabilidades(X):
+    """Igual peso a cada zona (error, de/dt): el despegue son pocas muestras frente
+    al regimen permanente, y sin esto la red no aprende a frenar la subida."""
+    zonas = np.floor(X / [CELDA_ERROR, CELDA_DERIVADA]).astype(int)
+    _, inv, cuenta = np.unique(zonas, axis=0, return_inverse=True, return_counts=True)
+    p = 1.0 / cuenta[inv.ravel()]
+    return p / p.sum()
+
+
+class NeuralNetwork:
+    """Red 2 -> ocultas -> 1 con tanh y bias como entrada constante 1."""
+
+    def __init__(self, ocultas, rng):
+        self.w1 = rng.uniform(-1, 1, (3, ocultas))
+        self.w2 = rng.uniform(-1, 1, ocultas + 1)
+
+    def predict(self, X):
+        h = np.tanh(np.c_[np.ones(len(X)), X] @ self.w1)
+        return np.tanh(np.c_[h, np.ones(len(X))] @ self.w2)
+
+    def fit(self, X, y, p, learning_rate, epochs, rng):
+        # como en el articulo, cada "epoca" es una muestra al azar
+        Xb = np.c_[np.ones(len(X)), X]
+        for i in rng.choice(len(X), size=epochs, p=p):
+            h = np.tanh(Xb[i] @ self.w1)
+            hb = np.append(h, 1.0)
+            o = np.tanh(hb @ self.w2)
+            d_o = (o - y[i]) * (1 - o * o)
+            d_h = d_o * self.w2[:-1] * (1 - h * h)
+            self.w2 -= learning_rate * d_o * hb
+            self.w1 -= learning_rate * np.outer(Xb[i], d_h)
+
+
+def rmse(red, X, y):
+    return float(np.sqrt(np.mean((red.predict(escalar(X)) * ESC_SALIDA - y) ** 2)))
+
+
+def lista_c(valores):
+    return "{" + ", ".join(f"{v:.8f}f" for v in valores) + "}"
+
+
+def generar_header(red, ruta, origen):
+    ocultas = red.w1.shape[1]
+    filas = ",\n  ".join(lista_c(f) for f in red.w1)
+    texto = f"""// Generado por scripts/entrenar_ann.py ({origen}). No editar a mano.
+#pragma once
+#include <math.h>
+
+const int ANN_OCULTAS = {ocultas};
+const float ANN_ESC_ERROR = {ESC_ERROR:.1f}f;
+const float ANN_ESC_DERIVADA = {ESC_DERIVADA:.1f}f;
+const float ANN_ESC_SALIDA = {ESC_SALIDA:.1f}f;
+// Filas: bias, error, derivada. Columnas: neuronas ocultas.
+const float ANN_PESOS_OCULTA[3][ANN_OCULTAS] = {{
+  {filas}
+}};
+// Una por neurona oculta y la ultima es el bias.
+const float ANN_PESOS_SALIDA[ANN_OCULTAS + 1] = {lista_c(red.w2)};
+
+// Correccion de PWM para error (cm) y derivada del error (cm/s).
+inline float redNeuronal(float error, float derivada) {{
+  const float entrada[3] = {{
+    1.0f,
+    fmaxf(-1.0f, fminf(1.0f, error / ANN_ESC_ERROR)),
+    fmaxf(-1.0f, fminf(1.0f, derivada / ANN_ESC_DERIVADA)),
+  }};
+  float salida = ANN_PESOS_SALIDA[ANN_OCULTAS];
+  for (int i = 0; i < ANN_OCULTAS; i++) {{
+    float suma = 0;
+    for (int j = 0; j < 3; j++) suma += entrada[j] * ANN_PESOS_OCULTA[j][i];
+    salida += tanhf(suma) * ANN_PESOS_SALIDA[i];
+  }}
+  return tanhf(salida) * ANN_ESC_SALIDA;
+}}
+"""
+    with open(ruta, "w") as f:
+        f.write(texto)
+
+
+def verificar_header(red, ruta):
+    """El header debe reproducir la red entrenada (redondeo de float aparte)."""
+    with open(ruta) as f:
+        n = [float(x) for x in re.findall(r"-?\d+\.?\d*(?:e-?\d+)?(?=f[,}\s])", f.read().split("ANN_PESOS_OCULTA")[1])]
+    pesos = np.r_[red.w1.ravel(), red.w2]
+    assert len(n) >= len(pesos) and np.allclose(n[:len(pesos)], pesos, rtol=0, atol=1e-7), "header != red"
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--train", default="Datos/error_tiempo_corrida3.csv", help="Corrida de entrenamiento")
+    p.add_argument("--test", default="Datos/error_tiempo.csv", help="Corrida que la red no ve")
+    # centro_sumas solo llega a e = +7 cm: sin centroide la red da correcciones de signo
+    # contrario con la pelota muy por encima del setpoint
+    p.add_argument("--metodos", default="centroide,centro_sumas", help="Metodos fuzzy a imitar, separados por coma")
+    p.add_argument("--ocultas", type=int, default=10)
+    p.add_argument("--epochs", type=int, default=600000)
+    p.add_argument("--learning-rate", type=float, default=0.03)
+    p.add_argument("--seed", type=int, default=2)
+    p.add_argument("--out", default="include/red_neuronal.h")
+    args = p.parse_args()
+
+    metodos = args.metodos.split(",")
+    Xtr, ytr = leer_corrida(args.train, metodos)
+    Xte, yte = leer_corrida(args.test, metodos)
+
+    rng = np.random.default_rng(args.seed)
+    red = NeuralNetwork(args.ocultas, rng)
+    red.fit(escalar(Xtr), ytr / ESC_SALIDA, probabilidades(Xtr), args.learning_rate, args.epochs, rng)
+
+    print(f"RMSE correccion PWM: train {rmse(red, Xtr, ytr):.2f} | test {rmse(red, Xte, yte):.2f}")
+    generar_header(red, args.out, f"{args.metodos}, {args.ocultas} ocultas")
+    verificar_header(red, args.out)
+    print(f"Pesos guardados en {args.out}")
+
+
+if __name__ == "__main__":
+    main()

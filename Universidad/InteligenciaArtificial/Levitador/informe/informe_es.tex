@@ -1,0 +1,796 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------
+% Informe final — Levitador neumático (Inteligencia Artificial)
+% Compilar:  latexmk -pdf informe_es.tex
+% ---------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Levitador neumático — cuatro controladores de IA}
+\fancyhead[R]{\small ING10071 · PCJIC}
+\fancyfoot[L]{\scriptsize\color{gray}\textcopyright{} 2026 J.\,A. Daza Gallego y V. Sánchez Loaiza · Todos los derechos reservados · Uso exclusivo para evaluación}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{graphicx}
+\graphicspath{{../Datos/}}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, breaklines=true,
+        keywordstyle=\color{blue!60!black}\bfseries, commentstyle=\color{gray}\itshape,
+        columns=fullflexible, numbers=none, showstringspaces=false,
+        literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\tikzset{
+  inicio/.style={rectangle, rounded corners=8pt, draw, fill=gray!15, minimum width=3cm, minimum height=0.8cm, align=center, font=\small},
+  proceso/.style={rectangle, draw, fill=blue!8, text width=5.2cm, minimum height=0.8cm, align=center, font=\small},
+  decision/.style={diamond, draw, fill=orange!15, aspect=2.2, inner sep=1pt, text width=2.6cm, align=center, font=\small},
+  datos/.style={trapezium, trapezium left angle=72, trapezium right angle=108, draw, fill=green!10, text width=4.2cm, align=center, font=\small},
+  flecha/.style={-{Stealth[length=2.5mm]}, thick},
+}
+
+% Dato que falta medir en el levitador: se ve en rojo para no olvidarlo
+\newcommand{\pend}{\textcolor{red}{\textbf{[pendiente]}}}
+% Gráfica de una corrida: si el PNG ya existe en Datos/ se incluye, si no, recuadro de pendiente
+\newcommand{\corrida}[2]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{../Datos/#1}%
+      {\includegraphics[width=0.8\linewidth]{#1}}%
+      {\fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering\small\color{red}%
+        Gráfica pendiente\\[2pt]\texttt{Datos/\detokenize{#1}}}}}%
+    \caption{#2}
+  \end{figure}}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\_\do.\do/}
+\usepackage{hyperxmp}
+\hypersetup{pdftitle={Levitador neumático: comparación de cuatro controladores de inteligencia artificial},
+            pdfauthor={José Andrés Daza Gallego; Valentina Sánchez Loaiza},
+            pdfsubject={ING10071 Inteligencia Artificial — Informe final del levitador neumático},
+            pdfkeywords={levitador neumático, lógica difusa, red neuronal, Q-learning, transformer, ESP32},
+            pdfcopyright={Copyright (c) 2026 José Andrés Daza Gallego y Valentina Sánchez Loaiza. Todos los derechos reservados. Uso exclusivo para la evaluación de ING10071 (PCJIC); cualquier otro uso, incluida su publicación total o parcial, requiere autorización escrita de los autores.},
+            pdflicenseurl={},
+            pdfdate={2026-12-04}}
+
+% ===============================================================
+\begin{document}
+\sloppy
+
+% ---------------- Portada ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\large Politécnico Colombiano Jaime Isaza Cadavid\par}
+  {\normalsize Facultad de Ingenierías · Ingeniería Informática\par}
+  \vspace{2.5cm}
+  {\LARGE\bfseries Levitador neumático\par}
+  \vspace{0.6cm}
+  {\Large Comparación de cuatro controladores de inteligencia artificial: lógica difusa, red neuronal, aprendizaje por refuerzo y un controlador mixto (transformer + refuerzo)\par}
+  \vspace{2.5cm}
+  {\large Informe final\par}
+  \vspace{0.3cm}
+  {\normalsize ING10071 — Inteligencia Artificial\par}
+  \vfill
+  {\large José Andrés Daza Gallego\par}
+  {\large Valentina Sánchez Loaiza\par}
+  \vspace{0.8cm}
+  {\normalsize Docente: Diego León Ramírez Bedoya\par}
+  \vspace{0.8cm}
+  {\normalsize Rionegro, Antioquia · Diciembre de 2026\par}
+  \vspace{0.8cm}
+  {\footnotesize \textcopyright{} 2026 José Andrés Daza Gallego y Valentina Sánchez Loaiza. Todos los derechos reservados.\par}
+\end{titlepage}
+
+% ---------------- Aviso de derechos ----------------
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{small}
+\textbf{\textcopyright{} 2026 José Andrés Daza Gallego y Valentina Sánchez Loaiza. Todos los derechos reservados.}
+
+Este informe, sus figuras, tablas y diagramas, el firmware del ESP32, los scripts de Python, y los datos medidos que lo acompañan son obras originales de sus autores, elaboradas como entrega del curso ING10071 Inteligencia Artificial (Politécnico Colombiano Jaime Isaza Cadavid, 2026-2).
+
+Se concede al docente del curso un permiso limitado, no exclusivo, intransferible y revocable para leer, ejecutar y reproducir estas obras con el único fin de evaluar el trabajo de los autores. Sin autorización previa, expresa y por escrito de los autores no se permite publicarlas, distribuirlas ni reproducirlas, total o parcialmente (incluidos texto, figuras, tablas, código, datos y análisis), en artículos, ponencias, libros, material de curso u otros medios; crear obras derivadas; atribuir su autoría o coautoría a otra persona; ni usarlas con fines comerciales o para entrenar modelos de inteligencia artificial.
+
+Los autores conservan sus derechos morales conforme a la Ley~23 de 1982 y la Decisión Andina~351 de 1993. El código de ejemplo del curso y la red del artículo de aprendemachinelearning.com en que se basaron algunas partes pertenecen a sus respectivos autores.
+\end{small}
+\newpage
+
+\tableofcontents
+\newpage
+
+% ===============================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+En este trabajo controlamos la altura de una pelota dentro de un tubo usando un ventilador, un sensor ultrasónico HC-SR04 y un ESP32. La meta era dejar la pelota quieta a 15~cm y comparar cuatro formas de control vistas en la materia: (1) lógica difusa con tres formas de defuzzificar (centroide, media de máximos y centro de sumas), (2) una red neuronal que aprende a copiar al controlador difuso, (3) aprendizaje por refuerzo con Q-learning y (4) un controlador mixto, donde un transformer (el de la clase, que mira los últimos 3 pasos) da la corrección principal y el Q-learning aprende un pequeño ajuste encima. Todos los probamos en el levitador real con el mismo protocolo. El mixto tuvo el menor error promedio (1,38~cm en 3 pruebas), seguido de la red neuronal (1,60~cm en 7 pruebas) y del difuso con centro de sumas (1,97~cm en 3 pruebas). El Q-learning entrenado desde cero no logró controlar bien la pelota (6,31~cm en 3 pruebas), pero con una tabla preentrenada en simulación bajó a 1,52~cm (3 pruebas).
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+In this project we controlled the height of a ball inside a tube using a fan, an HC-SR04 ultrasonic sensor and an ESP32. The goal was to keep the ball still at 15~cm and to compare four control methods from the course: (1) fuzzy logic with three defuzzification methods (centroid, mean of maximum and center of sums), (2) a neural network that learns to copy the fuzzy controller, (3) reinforcement learning with Q-learning, and (4) a hybrid controller, where a transformer (the one from class, which looks at the last 3 time steps) gives the main correction and Q-learning learns a small extra adjustment. We tested all of them on the real levitator with the same protocol. The hybrid controller had the lowest average error (1.38~cm over 3 runs), followed by the neural network (1.60~cm over 7 runs) and fuzzy logic with center of sums (1.97~cm over 3 runs). Q-learning trained from zero did not manage to control the ball well (6.31~cm over 3 runs), but with a table pretrained in simulation it went down to 1.52~cm (3 runs).
+
+% ===============================================================
+\clearpage
+\section{Introducción}
+
+Un levitador neumático es un tubo vertical con un ventilador abajo y una pelota liviana adentro. Si el ventilador sopla poco, la pelota se queda en el fondo; si sopla mucho, se pega arriba. El reto es encontrar en cada momento la potencia justa para que la pelota se quede a la altura que queremos (el \emph{setpoint}).
+
+Parece fácil, pero en nuestro montaje el rango útil es muy pequeño: la pelota pasa del fondo al tope entre el 63~\% y el 66~\% de potencia (Figura~\ref{fig:barrido}). Además el sensor tiene ruido y la potencia que sostiene la pelota cambia de una prueba a otra (por el calentamiento del ventilador o el voltaje). Por eso es un buen problema para probar técnicas de inteligencia artificial.
+
+El objetivo del trabajo fue implementar y comparar cuatro controladores:
+\begin{enumerate}
+  \item \textbf{Lógica difusa}: nosotros escribimos las reglas.
+  \item \textbf{Red neuronal}: aprende copiando ejemplos del controlador difuso.
+  \item \textbf{Aprendizaje por refuerzo (Q-learning)}: aprende solo, por prueba y error.
+  \item \textbf{Mixto (transformer + refuerzo)}: un transformer que copia al difuso da la base y el refuerzo la mejora.
+\end{enumerate}
+
+% ===============================================================
+\clearpage
+\section{Montaje y caracterización de la planta}
+
+\begin{table}[H]
+\centering
+\caption{Componentes del levitador.}
+\begin{tabular}{ll}
+\toprule
+Componente & Detalle \\
+\midrule
+Microcontrolador & ESP32 (PlatformIO, framework Arduino) \\
+Actuador & Ventilador de 12~V manejado por PWM en GPIO25 \\
+Driver & Transistor 2N2222 con diodo 1N4007 de protección \\
+Sensor & HC-SR04 arriba del tubo (TRIGGER GPIO4, ECHO GPIO2) \\
+Recorrido útil & 31~cm (altura 0 = fondo) \\
+Ciclo de control & 60~ms (lo mínimo que aguanta el HC-SR04) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Antes de controlar, hicimos un barrido en lazo abierto: subimos la potencia de 0 a 100~\% de a 1~\% y medimos la altura en cada paso (Figura~\ref{fig:barrido}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{barrido_potencia_distancia.png}
+  \caption{Altura de la pelota contra potencia del ventilador (lazo abierto).}
+  \label{fig:barrido}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} El eje horizontal es la potencia del ventilador (0 a 100~\%) y el vertical es la altura de la pelota en centímetros (0 es el fondo). Cada punto es una medición. Hasta el 60~\% la línea está pegada a 0: la pelota no se mueve del fondo. Alrededor del 61~\% aparece un pico suelto de 6~cm (la pelota saltó y volvió a caer) y entre el 63~\% y el 66~\% la línea sube casi vertical hasta unos 29~cm: la fuerza del aire supera el peso y la pelota se va de golpe hasta el tope. Desde ahí la línea queda plana. Esto nos dice que no hay una potencia fija que deje la pelota a media altura, así que hace falta un control en lazo cerrado. La altura máxima marca entre 28,6 y 29~cm y no 31~cm, porque el HC-SR04 no mide bien a menos de unos 2~cm; la pequeña bajada al final es error del sensor y no movimiento real.
+
+% ===============================================================
+\clearpage
+\section{Metodología}
+
+\subsection{Armazón común}
+
+Para que la comparación fuera justa, todos los controladores usan la misma medición y la misma acción integral. Lo único que cambia es la función que calcula la \textbf{corrección} de PWM (Figura~\ref{fig:flujo-comun}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inicio (cada 60 ms)};
+  \node (b) [datos, below=of a] {Leer distancia con el HC-SR04};
+  \node (c) [proceso, below=of b] {Altura = fondo $-$ distancia\\ y mediana de las 3 últimas};
+  \node (d) [proceso, below=of c] {Error $e$ = altura $-$ setpoint\\ $de/dt$ filtrada ($\alpha = 0{,}5$)};
+  \node (e) [proceso, below=of d] {Equilibrio $\mathrel{-}= K_i \cdot e \cdot dt$\\ ($K_i = 0{,}4$, entre 130 y 185)};
+  \node (f) [decision, below=of e] {¿Qué método?};
+  \node (g) [proceso, below=1.0cm of f] {PWM = equilibrio + corrección\\ (recortado a 0--255)};
+  \node (h) [inicio, below=of g] {Aplicar PWM al ventilador};
+  \node (m0) [proceso, text width=2.3cm, left=1.6cm of f] {Difuso\\ m0, m1, m2};
+  \node (m3) [proceso, text width=2.3cm, right=1.6cm of f] {Red m3 / Q m5\\ Mixto m6};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d);
+  \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- (m0); \draw [flecha] (f) -- (m3);
+  \draw [flecha] (m0) |- (g); \draw [flecha] (m3) |- (g);
+  \draw [flecha] (g) -- (h);
+  \draw [flecha] (h.east) -- ++(4.6,0) |- (a.east);
+\end{tikzpicture}
+\caption{Diagrama de flujo del lazo de control común (\texttt{pasoControl()} en \texttt{src/main.cpp}).}
+\label{fig:flujo-comun}
+\end{figure}
+
+\textbf{Explicación.} Cada 60~ms el ESP32 lee la distancia, la convierte en altura (el cero es el fondo, que se mide al arrancar) y saca la mediana de las tres últimas lecturas para quitar ecos falsos. Con la altura calcula el error y la velocidad de la pelota ($de/dt$), suavizada con un filtro. Luego viene la parte integral: el ``equilibrio'' es el PWM que sostiene la pelota, y se va ajustando poco a poco según el error. Esto lo agregamos porque el equilibrio real cambia entre pruebas (entre 135 y 155); sin esta parte la pelota se quedaba a 11 o 17~cm en vez de 15. Al final, cada método solo decide cuánto sumar o restar al equilibrio.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Parte central de \texttt{pasoControl()}.}]
+float error = altura - setpointCM;
+derivadaFiltrada = ALFA_DERIVADA * derivada + (1 - ALFA_DERIVADA) * derivadaFiltrada;
+equilibrioAjustado = constrain(equilibrioAjustado - KI_EQUILIBRIO * error * dt,
+                               EQUILIBRIO_MIN, EQUILIBRIO_MAX);
+float correccion = metodo == RED_NEURONAL ? redNeuronal(error, derivadaFiltrada)
+                 : metodo == Q_LEARNING   ? qLearning(error, derivadaFiltrada)
+                 : inferir(error, derivadaFiltrada, metodo);   // difuso
+int pwm = constrain((int)(equilibrioAjustado + correccion), 0, 255);
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Protocolo de prueba y métricas}
+
+\begin{itemize}
+  \item Setpoint de 15~cm, prueba de 120~s que siempre empieza con la pelota en el fondo (error inicial $\approx -15$~cm).
+  \item Después de reiniciar el ESP32 hacemos un calentamiento de 30~s, porque la primera prueba se quedaba pegada en el fondo.
+  \item Una prueba solo cuenta si empieza con $e_0 \approx -15$~cm (aceptamos hasta unos 0,5~cm de diferencia).
+  \item Las pruebas son de varios días (octubre, noviembre y el 8 de diciembre de 2026). El 8 de diciembre reacomodamos el sensor y revisamos la conexión del ventilador, así que el montaje no es idéntico entre fechas. Ese día hicimos las pruebas del Q-learning y del mixto, y repetimos el difuso y la red para poder comparar.
+  \item El 8 de diciembre el ventilador se detuvo solo durante una prueba del centroide. Descartamos esa prueba y, después de revisar la conexión, seguimos con las demás.
+  \item Los datos se guardan con \texttt{scripts/leer\_error.py} y las métricas se calculan con \texttt{scripts/comparar.py}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Métricas usadas para comparar.}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Métrica & Qué significa \\
+\midrule
+Error promedio & Promedio de $|e|$ en toda la prueba. Dice qué tan cerca estuvo la pelota en general. \\
+Error máximo & El mayor $|e|$ después de estabilizarse (el error inicial siempre es 15~cm, por eso no se cuenta). \\
+Oscilación & Promedio de la distancia pico a pico entre subidas y bajadas después de estabilizarse, ignorando cambios menores a 0,5~cm (ruido del sensor). \\
+Convergencia & Primer instante desde el cual el error se queda dentro de $\pm 4$~cm por 5~s seguidos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\subsection{Entrenamiento del Q-learning y del mixto}
+
+Estos dos métodos aprenden en el propio levitador. Con el comando \texttt{e<n>} el ESP32 hace $n$ episodios de 20~s: en cada uno suelta la pelota al fondo, controla explorando y al final baja $\varepsilon$ y guarda la tabla en su memoria (NVS). Cada episodio imprime su error medio, con lo que se arma la curva de aprendizaje. Entrenamos 60 episodios por método y después hicimos las mismas pruebas de 120~s que con los demás métodos, ya sin acciones al azar. En esas pruebas la tabla se sigue actualizando mientras controla, pero cada prueba arranca con la tabla que quedó guardada al final del entrenamiento.
+
+% ===============================================================
+\clearpage
+\section{Algoritmo 1: Lógica difusa}
+
+\subsection{Cómo funciona}
+
+Es un controlador tipo Mamdani con dos entradas: el error $e$ (¿la pelota está abajo, en el punto o arriba?) y la velocidad $de/dt$ (¿está bajando, quieta o subiendo?). Cada entrada tiene tres conjuntos trapezoidales y la salida tiene cinco (de ``muy bajo'' a ``muy alto''), que representan una corrección de PWM entre $-45$ y $+45$.
+
+\begin{table}[H]
+\centering
+\caption{Base de 9 reglas (salida = corrección de PWM).}
+\begin{tabular}{l|ccc}
+\toprule
+ & Bajando & Quieta & Subiendo \\
+\midrule
+Debajo & Muy alto & Muy alto & Medio \\
+En punto & Alto & Medio & Bajo \\
+Encima & Medio & Bajo & Muy bajo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La velocidad es la que frena: si la pelota está abajo pero ya viene subiendo, no le damos más aire, para que no se pase.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Entradas $e$ y $de/dt$};
+  \node (b) [proceso, below=of a] {Fusificar: grado de pertenencia a cada conjunto (trapecios)};
+  \node (c) [proceso, below=of b] {Fuerza de cada regla = mín($\mu_e$, $\mu_{de}$) para las 9 reglas};
+  \node (d) [proceso, below=of c] {Recorrer la salida de $-45$ a $45$ en pasos de 0,5 y recortar cada consecuente con su fuerza};
+  \node (e) [decision, below=of d] {¿Método?};
+  \node (f2) [proceso, text width=3.2cm, below=0.9cm of e] {\textbf{m1 Media de máximos}\\ promedio de los $x$ con mayor altura};
+  \node (f1) [proceso, text width=3.2cm, left=0.5cm of f2] {\textbf{m0 Centroide}\\ centro de masa del máximo de los conjuntos};
+  \node (f3) [proceso, text width=3.2cm, right=0.5cm of f2] {\textbf{m2 Centro de sumas}\\ como el centroide pero sumando los conjuntos};
+  \node (g) [inicio, below=0.8cm of f2] {Corrección de PWM};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -| (f1); \draw [flecha] (e) -- (f2); \draw [flecha] (e) -| (f3);
+  \draw [flecha] (f1) |- (g); \draw [flecha] (f2) -- (g); \draw [flecha] (f3) |- (g);
+\end{tikzpicture}
+\caption{Diagrama de flujo de la inferencia difusa (\texttt{inferir()} en \texttt{src/main.cpp}).}
+\label{fig:flujo-difuso}
+\end{figure}
+
+\textbf{Explicación.} Primero se calcula qué tanto pertenece el error y la velocidad a cada conjunto (por ejemplo, un error de $-3$~cm es un poco ``debajo'' y un poco ``en punto''). Con el mínimo de los dos grados sale la fuerza de cada regla. Después se recorre la salida de $-45$ a $45$ y cada conjunto de salida se recorta a la fuerza de su regla. La única diferencia entre los tres métodos es cómo se convierte esa figura en un solo número:
+\begin{itemize}
+  \item \textbf{Centroide (centro de masa)}: toma el máximo de los conjuntos recortados y calcula su centro de gravedad.
+  \item \textbf{Media de máximos}: promedia los valores de $x$ donde la figura es más alta.
+  \item \textbf{Centro de sumas}: igual que el centroide, pero suma los conjuntos en vez de tomar el máximo, así que las zonas donde se cruzan reglas pesan más.
+\end{itemize}
+
+La librería eFLL que usaba el ejemplo del profesor solo trae el centroide, por eso escribimos la inferencia a mano.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Las tres defuzzificaciones dentro de \texttt{inferir()}.}]
+if (m == CENTROIDE)        { num += x * agregado; den += agregado; }
+else if (m == CENTRO_SUMAS) { num += x * suma;     den += suma; }
+else { /* MEDIA_MAXIMOS: guarda los x con el mayor grado y los promedia */ }
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Resultados en el levitador real}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{error_tiempo.png}
+  \caption{Error contra tiempo de las tres defuzzificaciones (levitador real).}
+  \label{fig:difuso}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} El eje horizontal es el tiempo de la prueba (120~s) y el vertical es el error (altura $-$ setpoint) en centímetros. La línea punteada en 0 es el setpoint: mientras más pegada esté una curva a esa línea, mejor está controlando. Error negativo significa que la pelota está por debajo de 15~cm y positivo que está por encima. Cada color es una defuzzificación: azul el centroide, rojo la media de máximos y verde el centro de sumas.
+
+Las tres pruebas empiezan en $-15$~cm. En los primeros 3--4~s el ventilador sube la pelota y se pasa del setpoint: unos $+15{,}7$~cm con centroide y media de máximos, pero solo $+6{,}7$~cm con centro de sumas. Entre los 10 y 20~s el centroide y la media de máximos vuelven a caer por debajo ($-8$ y $-6{,}6$~cm), mientras que el centro de sumas se acomoda sin una caída grande. Después de unos 20~s los tres se quedan oscilando a unos $\pm 2$--3~cm del setpoint.
+
+Para verlas mejor, las comparamos de a dos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_tiempo_mom_vs_centroide.png}
+  \caption{Media de máximos (rojo) contra centroide (azul).}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} Los dos métodos tienen casi el mismo arranque: llegan al setpoint a los 4~s, se pasan hasta casi $+15{,}7$~cm entre los 5 y 10~s y caen por debajo cerca de los 14~s. El centroide cae más hondo ($-8$~cm) y se estabiliza antes (14,4~s); la media de máximos hace una segunda bajada a $-5{,}7$~cm a los 19~s y se estabiliza más tarde (19,1~s). Después la diferencia es clara: la curva azul tiene muchos picos cortos de ruido (hasta $-4{,}7$~cm a los 118~s), mientras que la roja se vuelve cada vez más suave y desde los 70~s casi no se mueve ($\pm 0{,}5$~cm). Por eso la media de máximos tiene menor error promedio (1,83 contra 2,13~cm) y menor oscilación.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_tiempo_mom_vs_centro_sumas.png}
+  \caption{Media de máximos (rojo) contra centro de sumas (verde).}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} La gran diferencia está en el arranque: la curva verde (centro de sumas) solo sube hasta $+6{,}7$~cm, no tiene las bajadas grandes de la roja ($-6{,}6$ y $-5{,}7$~cm) y se estabiliza primero (11,2~s contra 19,1~s). Después los dos se quedan dentro de unos $\pm 3$~cm, pero de forma distinta: la verde tiene picos cortos frecuentes y al final se va a $-2{,}4$~cm, mientras que la roja es más lenta pero más suave. En esta prueba el centro de sumas logra el menor error promedio (1,66~cm) y la media de máximos la menor oscilación.
+
+\textbf{Al repetir las pruebas.} Esa ventaja del centro de sumas en el arranque no se mantuvo: en sus otras dos pruebas válidas se pasó $+14{,}5$ y $+16$~cm, igual que los demás. Con todas las pruebas válidas, los tres métodos quedan casi iguales: 1,97~cm el centro de sumas (3 pruebas), 1,98~cm el centroide (2 pruebas) y 2,11~cm la media de máximos (4 pruebas).
+
+% ===============================================================
+\clearpage
+\section{Algoritmo 2: Red neuronal}
+
+\subsection{Cómo funciona}
+
+En vez de escribir reglas, entrenamos una red neuronal para que \textbf{copie} lo que hace el controlador difuso. Es aprendizaje supervisado: el ``profesor'' de la red es el difuso. La red recibe las mismas entradas ($e$ y $de/dt$) y devuelve la corrección de PWM. Se entrena en el computador con Python y los pesos se exportan a un archivo \texttt{.h} que el ESP32 usa directamente.
+
+\begin{table}[H]
+\centering
+\caption{Arquitectura de la red.}
+\begin{tabular}{ll}
+\toprule
+Parte & Valor \\
+\midrule
+Entradas & $e/20$ y $(de/dt)/50$, recortadas a $[-1, 1]$, más un bias \\
+Capa oculta & 10 neuronas con tangente hiperbólica \\
+Salida & 1 neurona $\tanh \times 45$ (corrección entre $-45$ y $45$) \\
+Entrenamiento & Retropropagación, tasa 0,03, 600\,000 iteraciones, semilla 2 \\
+Datos & Una prueba real del difuso (centroide y centro de sumas) \\
+Validación & Otra prueba real que la red no vio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inicio (en el PC)};
+  \node (b) [datos, below=of a] {Leer CSV de una prueba real del difuso};
+  \node (c) [proceso, below=of b] {Rehacer la integral para saber el equilibrio y sacar la corrección = PWM $-$ equilibrio};
+  \node (d) [proceso, below=of c] {Escalar entradas a $[-1,1]$ y dar el mismo peso a cada zona de $(e, de/dt)$};
+  \node (e) [proceso, below=of d] {Tomar una muestra al azar, hacer el forward y corregir los pesos con retropropagación};
+  \node (f) [decision, below=of e] {¿600\,000 iteraciones?};
+  \node (g) [proceso, below=0.8cm of f] {Medir el error con la prueba de validación};
+  \node (h) [datos, below=of g] {Exportar \texttt{red\_neuronal.h} y comprobar que C++ da lo mismo que Python};
+  \node (i) [inicio, below=of h] {En el ESP32: \texttt{redNeuronal(e, de)}};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- node[right]{sí} (g);
+  \draw [flecha] (f.east) -- node[above]{no} ++(1.2,0) |- (e.east);
+  \draw [flecha] (g) -- (h); \draw [flecha] (h) -- (i);
+\end{tikzpicture}
+\caption{Diagrama de flujo del entrenamiento de la red (\texttt{scripts/entrenar\_ann.py}).}
+\label{fig:flujo-red}
+\end{figure}
+
+\textbf{Explicación.} El CSV de las pruebas guarda el PWM, pero no la corrección. Como $\text{PWM} = \text{equilibrio} + \text{corrección}$, rehacemos la integral del firmware para conocer el equilibrio en cada instante y así sacar la corrección que debe aprender la red. Hubo dos problemas que tuvimos que resolver:
+\begin{enumerate}
+  \item Casi todas las muestras están cerca del setpoint, y muy pocas son de cuando la pelota sube rápido. Sin balancear, la red nunca aprendía a frenar la subida. Por eso dividimos los datos en celdas de 2~cm por 5~cm/s y le damos el mismo peso a cada celda.
+  \item El centro de sumas solo tenía datos hasta $e = +7$~cm, y por fuera de eso la red daba correcciones con el signo al revés. Lo arreglamos entrenando con el centroide y el centro de sumas juntos.
+\end{enumerate}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Forward de la red en el ESP32 (\texttt{include/red\_neuronal.h}).}]
+float salida = ANN_PESOS_SALIDA[ANN_OCULTAS];          // bias de salida
+for (int i = 0; i < ANN_OCULTAS; i++) {
+  float suma = 0;
+  for (int j = 0; j < 3; j++) suma += entrada[j] * ANN_PESOS_OCULTA[j][i];
+  salida += tanhf(suma) * ANN_PESOS_SALIDA[i];
+}
+return tanhf(salida) * ANN_ESC_SALIDA;                  // corrección en +-45
+\end{lstlisting}
+\end{minipage}\par
+
+Como línea base también entrenamos una regresión lineal con los mismos datos: $\text{corrección} = 2{,}12 - 36{,}04\,(e/20) - 42{,}72\,(de/dt)/50$. Sirve para ver cuánto ayuda que la red no sea lineal.
+
+\subsection{Resultados en el levitador real}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_ann.png}
+  \caption{Error contra tiempo de la red neuronal, primera prueba válida.}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} Igual que antes, el eje horizontal es el tiempo, el vertical el error y la línea punteada el setpoint. La pelota sale del fondo a los 3~s y se pasa mucho: llega hasta $+15$~cm (casi el tope) entre los 5 y 10~s. O sea, la red no copió el arranque suave del centro de sumas. Luego baja, hace una pequeña caída a $-3{,}7$~cm cerca de los 13~s y a partir de ahí se queda entre $-2$ y $+2$~cm con picos cortos hacia abajo, que son lecturas ruidosas del sensor. En esta prueba tardó 10,6~s en estabilizarse y tuvo 1,63~cm de error promedio.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{error_ann_2min.png}
+  \caption{Error contra tiempo de la red neuronal, otra prueba válida.}
+\end{figure}
+
+\textbf{Qué se ve en la gráfica.} En esta prueba la misma red casi no se pasó: el pico de subida fue de solo $+3{,}5$~cm y se estabilizó en 4,3~s, con 1,26~cm de error promedio, la mejor de las siete. Después se queda casi siempre entre $-2$ y $+2{,}5$~cm. Comparar las dos gráficas muestra que el arranque cambia bastante entre pruebas, aunque sea el mismo controlador: depende de cómo esté el ventilador y de dónde quedó el cero del sensor.
+
+En las siete pruebas válidas la red tuvo 1,60~cm de error promedio (entre 1,26 y 1,84~cm) y por lo general se estabilizó más rápido que el difuso (entre 4 y 12~s, contra 11 a 24~s). Las tres pruebas del 8 de diciembre dieron 1,57~cm, muy parecido a los 1,63~cm de las cuatro de noviembre. La regresión lineal queda cerca (1,79~cm en promedio de 3 pruebas), lo que muestra que este problema se parece bastante a un control PD lineal.
+
+% ===============================================================
+\clearpage
+\section{Algoritmo 3: Aprendizaje por refuerzo (Q-learning)}
+
+\subsection{Cómo funciona}
+
+Aquí el controlador \textbf{no recibe reglas ni ejemplos}. Prueba acciones, recibe un premio o un castigo y va llenando una tabla $Q$ que dice qué tan buena es cada acción en cada estado.
+
+\begin{itemize}
+  \item \textbf{Estado}: 45 casillas = 9 franjas de error (más finas cerca de 0) $\times$ 5 franjas de velocidad. La velocidad hace falta porque solo con la altura no se sabe si la pelota sube o baja.
+  \item \textbf{Acciones}: 7 correcciones de PWM: $-35, -20, -8, 0, 8, 20, 35$.
+  \item \textbf{Recompensa}: $r = -|e| - 0{,}02\,|de/dt|$ (castiga estar lejos y moverse brusco).
+  \item \textbf{Actualización}: $Q(s,a) \leftarrow Q(s,a) + \alpha\,[\,r + \gamma \max_{a'} Q(s',a') - Q(s,a)\,]$.
+  \item \textbf{Exploración}: $\varepsilon$-greedy, $\varepsilon$ empieza en 0,3 y baja $\times 0{,}97$ en cada episodio hasta 0,02.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Entradas $e$ y $de/dt$};
+  \node (b) [decision, below=of a] {¿Altura $< 1$ o $> 29{,}5$ cm?};
+  \node (b2) [proceso, text width=3.2cm, right=1.2cm of b] {Empuje máximo o mínimo fijo y \textbf{no aprender}};
+  \node (c) [proceso, below=0.8cm of b] {Estado $s$ = franja del error $\times$ franja de la velocidad};
+  \node (d) [proceso, below=of c] {Recompensa $r = -|e| - 0{,}02|de/dt|$ y actualizar $Q(s_{ant}, a_{ant})$};
+  \node (e) [decision, below=of d] {¿Número al azar $< \varepsilon$?};
+  \node (f1) [proceso, text width=2.8cm, below left=0.8cm and -0.6cm of e] {Explorar: acción al azar};
+  \node (f2) [proceso, text width=2.8cm, below right=0.8cm and -0.6cm of e] {Explotar: acción con mayor $Q(s,a)$};
+  \node (g) [proceso, below=2.2cm of e] {Guardar $s$ y $a$ para el siguiente paso};
+  \node (h) [inicio, below=of g] {Corrección = acción elegida};
+  \draw [flecha] (a) -- (b);
+  \draw [flecha] (b) -- node[above]{sí} (b2);
+  \draw [flecha] (b) -- node[right]{no} (c);
+  \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e);
+  \draw [flecha] (e) -| node[above left]{sí} (f1); \draw [flecha] (e) -| node[above right]{no} (f2);
+  \draw [flecha] (f1) |- (g); \draw [flecha] (f2) |- (g);
+  \draw [flecha] (g) -- (h);
+\end{tikzpicture}
+\caption{Diagrama de flujo de un paso de Q-learning (\texttt{qLearning()} en \texttt{src/main.cpp}).}
+\label{fig:flujo-q}
+\end{figure}
+
+\textbf{Explicación.} En cada paso se mira en qué casilla de la tabla está la pelota. Con la recompensa del paso actual se corrige el valor de la acción que se tomó en el paso anterior (así se aprende qué acción llevó a dónde). Luego se elige la siguiente acción: casi siempre la mejor según la tabla, pero a veces una al azar para seguir explorando. Algo que fue clave: cuando la pelota está pegada al fondo o al tope no se aprende nada y se aplica el empuje máximo o mínimo. Sin eso, la pelota quieta en el fondo llenaba la tabla de castigos inútiles y nunca aprendía. La tabla y el $\varepsilon$ se guardan en la memoria del ESP32 (NVS), así que sobreviven a un reinicio. El firmware entrena con el comando \texttt{e<n>} ($n$ episodios de 20~s).
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Actualización de la tabla $Q$.}]
+float r = -fabsf(error) - 0.02f * fabsf(derivada);
+float &q = Q[qEstadoPrevio][qAccionPrevia];
+q += Q_ALFA * (r + Q_GAMMA * Q[s][mejorAccion(s)] - q);
+int a = qExplorar && random(1000) < qEpsilon * 1000 ? random(Q_N_ACCIONES) : mejorAccion(s);
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Resultados en el levitador real}
+
+\corrida{error_ql_curva.png}{Curva de aprendizaje del Q-learning: error medio por episodio.}
+
+\textbf{Qué se ve en la gráfica.} El eje horizontal es el número de episodio (cada uno son 20~s desde el fondo) y el vertical es el error medio de ese episodio. Si el controlador está aprendiendo, la curva debe bajar con los episodios; los saltos hacia arriba son episodios donde explora acciones al azar. Aquí \textbf{no bajó}: el promedio de los primeros 10 episodios fue 9,96~cm y el de los últimos 10 fue 9,76~cm. Hubo episodios sueltos mejores (6,71~cm en el 14), pero no se mantuvieron.
+
+Este es el segundo entrenamiento. Repetimos el primero porque ese mismo día el ventilador falló y no podíamos asegurar que no lo hubiera afectado. El primero dio algo parecido: de 9,96 a 9,73~cm, y 7,40~cm de error promedio en sus tres pruebas.
+
+\corrida{error_ql_corrida2.png}{Error contra tiempo del Q-learning ya entrenado (levitador real), la prueba intermedia de las tres.}
+
+\textbf{Qué se ve en la gráfica.} Es la misma prueba de 120~s que en los otros métodos, ya sin acciones al azar: tiempo en el eje horizontal, error en el vertical y la línea punteada como setpoint. La pelota se pasa hasta $+16$~cm, y entre los 50 y 90~s sube y baja varias veces por casi todo el tubo. Hay ratos en que se queda cerca del setpoint (por ejemplo, entre los 100 y 112~s), pero después se vuelve a ir hasta $+15{,}7$~cm. El error promedio fue de 6,66~cm. Las otras dos pruebas dieron 5,02 y 7,24~cm, y en la última nunca se quedó 5~s seguidos dentro de $\pm 4$~cm.
+
+\textbf{Por qué creemos que no aprendió.} Cada acción dura solo 60~ms y la pelota tarda más que eso en reaccionar, así que es difícil saber qué acción causó qué. En la tabla del primer entrenamiento se nota: en muchas casillas las 7 acciones quedaron con valores casi iguales, y en algunas la mejor acción no tiene sentido (dar más potencia con la pelota arriba y subiendo). No hicimos una prueba aparte para confirmar esta causa.
+
+\subsection{Segundo intento: tabla preentrenada en simulación}
+
+Como 60 episodios en el levitador no alcanzaron, entrenamos la tabla antes en el PC, con un modelo simulado del levitador (\path{scripts/preentrenar_q.py}). Los estados, las acciones y la recompensa son los mismos. Cambiamos tres cosas:
+
+\begin{itemize}
+  \item \textbf{Más episodios}: 1000 en vez de 60, con $\alpha$ bajando de 0,1 a 0,02.
+  \item \textbf{Trazas de elegibilidad} ($\lambda = 0{,}8$): cada recompensa se reparte entre las últimas acciones y no solo a la anterior, porque la pelota tarda en reaccionar.
+  \item \textbf{Un levitador simulado distinto en cada episodio} (retardos, ganancia y equilibrio al azar), para que la tabla no dependa de un solo modelo.
+\end{itemize}
+
+Entrenamos 24 tablas con distintas semillas y elegimos la mejor en simulación. En el ESP32 (modo \path{m7}) esa tabla queda fija: solo se usa para elegir la mejor acción y \textbf{no aprende en el levitador}.
+
+\corrida{error_qpre_corrida4.png}{Error contra tiempo del Q-learning con la tabla preentrenada (levitador real), la prueba intermedia de las tres válidas.}
+
+\textbf{Qué se ve en la gráfica.} La pelota se pasa hasta $+10$~cm, se estabiliza a los 7,6~s y ya no vuelve a recorrer el tubo como antes. El error promedio fue de 1,38~cm; las otras dos pruebas válidas dieron 1,88 y 1,29~cm. En promedio son 1,52~cm, contra 6,31~cm entrenando desde cero. La oscilación (2,24~cm) sigue siendo mayor que la de la red o el mixto, seguramente porque solo hay 7 acciones y la salida cambia a saltos. Como cambiamos varias cosas a la vez, no sabemos cuánto aportó cada una.
+
+% ===============================================================
+\clearpage
+\section{Algoritmo 4: Mixto (transformer + aprendizaje por refuerzo)}
+
+\subsection{Parte 1: el transformer}
+
+El transformer es el que vimos en clase. A diferencia de la red neuronal, que solo ve el instante actual, el transformer recibe los \textbf{últimos 3 pasos} (180~ms) y con un mecanismo de \emph{atención} decide a cuál paso le presta más atención. Cada paso tiene tres datos: $[e,\ de/dt,\ \text{corrección anterior}]$. Igual que la red, aprende a copiar al controlador difuso (es supervisado).
+\begin{gather*}
+Q = XW_q,\qquad K = XW_k,\qquad V = XW_v,\\
+A = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{3}}\right),\qquad Z = AV,\qquad \text{corrección} = Z_{\text{último}}\,W_o + b
+\end{gather*}
+
+El código de la clase no funcionaba tal cual, así que mantuvimos su arquitectura (una cabeza de atención de $3\times3$ y salida lineal) y corregimos lo que le faltaba:
+
+\begin{table}[H]
+\centering
+\caption{Ajustes al transformer de la clase.}
+\small
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+Problema en el ejemplo de clase & Lo que hicimos \\
+\midrule
+Entrenaba con una sola secuencia inventada & Ventanas de 3 pasos sacadas de pruebas reales del difuso (3\,994 ventanas) \\
+Sin normalizar (PWM $\approx 150$ contra error $\approx 1$) & Normalizar cada columna con media y desviación; las constantes van en el \texttt{.h} \\
+Predecía el PWM completo & Predice la corrección, para conservar la acción integral \\
+La atención no sabía qué paso era el más reciente & Una posición aprendida de $3\times3$ que se suma a la entrada \\
+Tasa de 0,00001 y 150 épocas: casi no aprendía & Adam con lotes de 64 y 20\,000 iteraciones \\
+No tenía validación & Se valida con otra prueba real que no vio \\
+No traía el cálculo en C++ & Escribimos \texttt{transformerCorreccion()} en \texttt{include/transformer.h} y comprobamos que da lo mismo que Python \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Inicio (en el PC)};
+  \node (b) [datos, below=of a] {Leer pruebas reales del difuso y reconstruir la corrección};
+  \node (c) [proceso, below=of b] {Armar ventanas de 3 pasos $[e, de/dt, \text{corr. anterior}]$ y normalizar};
+  \node (d) [proceso, below=of c] {Revisar la retropropagación con un gradiente numérico};
+  \node (e) [proceso, below=of d] {Lote balanceado de 64: atención, predicción y retropropagación a mano por el softmax; Adam};
+  \node (f) [decision, below=of e] {¿20\,000 iteraciones?};
+  \node (g) [proceso, below=0.8cm of f] {Medir el error con la prueba de validación};
+  \node (h) [datos, below=of g] {Exportar \texttt{transformer.h}, compilarlo con g++ y comparar con Python};
+  \draw [flecha] (a) -- (b); \draw [flecha] (b) -- (c); \draw [flecha] (c) -- (d); \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+  \draw [flecha] (f) -- node[right]{sí} (g);
+  \draw [flecha] (f.east) -- node[above]{no} ++(1.2,0) |- (e.east);
+  \draw [flecha] (g) -- (h);
+\end{tikzpicture}
+\caption{Diagrama de flujo del entrenamiento del transformer (\texttt{scripts/entrenar\_transformer.py}).}
+\label{fig:flujo-transformer}
+\end{figure}
+
+\textbf{Explicación.} Usamos los mismos datos y el mismo muestreo balanceado que la red, para que sean comparables. Antes de entrenar, el script comprueba que las derivadas escritas a mano coinciden con un gradiente numérico; así sabemos que la retropropagación está bien. Al final compila el archivo \texttt{.h} con g++ y verifica que el C++ da la misma corrección que Python. En la prueba de validación el transformer copió al difuso con un error (RMSE) de 3,72 unidades de PWM, contra 4,15 de la red; o sea, ver la historia sí le ayudó un poco. Al revisar la atención vimos que le pone el 95~\% al paso actual, el 4~\% al anterior y el 1~\% al más viejo.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Forward del transformer (\texttt{entrenar\_transformer.py}).}]
+Xp = X + p["P"]                                   # posición aprendida
+Q, K, V = Xp @ p["Wq"], Xp @ p["Wk"], Xp @ p["Wv"]
+S = Q @ K.transpose(0, 2, 1) / np.sqrt(3)
+A = softmax(S)                                    # atención 3x3
+Z = A @ V
+pred = Z[:, -1] @ p["Wo"] + p["b"]                # solo el último paso predice
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Parte 2: el refuerzo encima}
+
+El Q-learning solo pierde mucho tiempo porque empieza sin saber nada. La idea del mixto es juntar los dos: el transformer (que ya sabe controlar porque copió al difuso) da la corrección principal, y una tabla $Q$ aprende un \textbf{ajuste pequeño} que se suma encima:
+\[
+\text{corrección} = \text{transformer}(\text{últimos 3 pasos}) + \text{ajuste}_Q(s), \qquad \text{ajuste} \in \{-6, -3, -1{,}5, 0, 1{,}5, 3, 6\}
+\]
+El transformer no se vuelve a entrenar; lo único que aprende es la tabla. Usa los mismos 45 estados, la misma recompensa y los mismos $\alpha$, $\gamma$ y $\varepsilon$ que el Q-learning, para que la comparación sea justa. Cerca del fondo o del tope solo actúa el transformer y no se aprende.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (a) [inicio] {Entradas $e$ y $de/dt$};
+  \node (a2) [proceso, below=of a] {Agregar $[e, de/dt, \text{base anterior}]$ al buffer de 3 pasos};
+  \node (b) [proceso, below=of a2] {Base = transformer(buffer)};
+  \node (c) [decision, below=of b] {¿Altura $< 1$ o $> 29{,}5$ cm?};
+  \node (c2) [proceso, text width=3cm, right=1.2cm of c] {Corrección = base, sin aprender};
+  \node (d) [proceso, below=0.8cm of c] {Estado $s$, recompensa y actualizar $Q$ (igual que en el Q-learning)};
+  \node (e) [proceso, below=of d] {Elegir ajuste pequeño con $\varepsilon$-greedy};
+  \node (f) [inicio, below=of e] {Corrección = base + ajuste};
+  \draw [flecha] (a) -- (a2); \draw [flecha] (a2) -- (b); \draw [flecha] (b) -- (c);
+  \draw [flecha] (c) -- node[above]{sí} (c2);
+  \draw [flecha] (c) -- node[right]{no} (d);
+  \draw [flecha] (d) -- (e); \draw [flecha] (e) -- (f);
+\end{tikzpicture}
+\caption{Diagrama de flujo del controlador mixto (\texttt{mixto()} en \texttt{src/main.cpp}).}
+\label{fig:flujo-mixto}
+\end{figure}
+
+\textbf{Explicación.} El modo \texttt{m6} del firmware usa el transformer de \texttt{include/transformer.h}. En cada paso guarda la fila nueva en un buffer de 3 pasos, calcula la corrección del transformer y deja que una tabla $Q$ propia (distinta de la del \texttt{m5}) decida si la sube o la baja un poco. Un detalle importante: como ``corrección anterior'' el transformer recibe \textbf{su propia salida}, no la corrección total. Si recibiera el total, el ruido de la exploración del Q-learning le llegaría como entrada y vería datos que nunca vio al entrenar. Los ajustes van de $-6$ a $+6$ para que sean pequeños comparados con la corrección del transformer ($\pm 45$).
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++, caption={Controlador mixto en el ESP32 (\texttt{mixto()}).}]
+float base = transformerCorreccion(trHist);   // ultimos 3 pasos
+trBasePrev = base;                            // se realimenta su propia salida
+if (altura < Q_ALTURA_FONDO || altura > Q_ALTURA_TOPE) {
+  qEstadoPrevio = -1;                         // en los extremos solo el transformer
+  return base;
+}
+return base + QM_ACCIONES[pasoTabla(QM, qmEpsilon, error, derivada)];  // ajuste aprendido
+\end{lstlisting}
+\end{minipage}\par
+
+\subsection{Resultados en el levitador real}
+
+\corrida{error_mixto_curva.png}{Curva de aprendizaje del mixto: error medio por episodio.}
+
+\textbf{Qué se ve en la gráfica.} Igual que la curva del Q-learning: episodio en el eje horizontal y error medio en el vertical. Como el transformer ya sabe controlar, esta curva empieza mucho más abajo que la del Q-learning: 6,00~cm en los primeros 10 episodios contra 9,96~cm. Esperábamos que la tabla la bajara un poco más, pero \textbf{no pasó}: los últimos 10 episodios promediaron 6,07~cm. Estos valores son más altos que los de las pruebas porque cada episodio dura solo 20~s, y la subida desde el fondo pesa mucho.
+
+\corrida{error_mixto_corrida3.png}{Error contra tiempo del mixto ya entrenado (levitador real), la prueba intermedia de las tres válidas.}
+
+\textbf{Qué se ve en la gráfica.} Prueba de 120~s del mixto, igual que las demás. Al arrancar se pasa hasta $+15{,}8$~cm, como casi todos los métodos, y se estabiliza a los 9,4~s. Cerca de los 45~s se desvía hasta $+3{,}7$~cm y se recupera; desde los 60~s casi no se separa del setpoint. El error promedio fue de 1,38~cm. Las otras dos pruebas válidas dieron 1,54 y 1,22~cm.
+
+Frente al Q-learning solo (6,31~cm) la diferencia es enorme. Frente a la red (1,60~cm en total y 1,57~cm ese mismo día) es pequeña, y los rangos se cruzan: de 1,22 a 1,54~cm el mixto y de 1,26 a 1,84~cm la red. Como la curva de entrenamiento no bajó, lo más probable es que el buen resultado venga del transformer y no del refuerzo. Para confirmarlo habría que probar el transformer solo en el levitador, y eso no lo hicimos.
+
+% ===============================================================
+\clearpage
+\section{Resultados}
+
+\subsection{Levitador real}
+
+\begin{table}[H]
+\centering
+\caption{Resultados en el levitador real (setpoint 15~cm, 120~s). Cada fila es el promedio de sus pruebas válidas. La regresión lineal solo se probó en noviembre.}
+\label{tab:real}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Algoritmo & Variante & \makecell{Error\\ prom. (cm)} & \makecell{Error\\ máx. (cm)} & \makecell{Oscilación\\ (cm)} & \makecell{Convergencia\\ (s)} \\
+\midrule
+\multirow{3}{*}{Lógica difusa} & Centroide (2 pruebas) & 1,98 & 4,37 & 1,77 & 13,08 \\
+ & Media de máximos (4 pruebas) & 2,11 & 4,58 & 2,31 & 17,03 \\
+ & Centro de sumas (3 pruebas) & 1,97 & 4,76 & 2,26 & 12,28 \\
+\midrule
+Red neuronal & 10 ocultas (7 pruebas) & 1,60 & 4,14 & 1,73 & 9,80 \\
+Regresión lineal (base) & 3 pruebas & 1,79 & 4,75 & 1,78 & 10,50 \\
+\midrule
+Q-learning & Desde cero (3 pruebas) & 6,31 & 15,68* & 3,70* & 27,0 / 98,6 / no* \\
+ & Preentrenado (3 pruebas) & 1,52 & 4,58 & 2,24 & \textbf{7,96} \\
+Mixto & Transformer + Q (3 pruebas) & \textbf{1,38} & \textbf{3,79} & \textbf{1,42} & 9,68 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize * Una de las tres pruebas del Q-learning desde cero nunca se estabilizó. El error máximo y la oscilación son el promedio de las otras dos, que cumplieron el criterio de 5~s pero después se volvieron a desviar.}
+\end{table}
+
+\subsection{Cuadro comparativo de cambios por algoritmo}
+
+\begin{table}[H]
+\centering
+\caption{Cambios que hicimos en cada algoritmo, por qué y qué pasó.}
+\small
+\begin{tabularx}{\linewidth}{p{2.1cm}XXX}
+\toprule
+Algoritmo & Cambio & Por qué & Resultado \\
+\midrule
+\multirow{4}{*}{Difuso} & 1 entrada (distancia), 3 reglas, PWM 0--255 (ejemplo del profe) $\to$ 2 entradas ($e$, $de/dt$), 9 reglas, corrección $\pm 45$ & La pelota rebotaba del fondo al tope cada 5~s & Pasó de una desviación de 10,7~cm a $\pm 1{,}1$~cm \\
+ & Agregar acción integral al equilibrio & El equilibrio cambia entre pruebas (135--155) & Se quitó el error fijo (quedaba en 11 o 17~cm) \\
+ & Regla ``debajo + quieta'' de alto a muy alto & Con $+14$ la pelota no despegaba & Despega siempre \\
+ & Ciclo de 700~ms a 60~ms con mediana de 3 & La pelota cruzaba medio tubo entre lecturas & Control mucho más fino \\
+\midrule
+\multirow{3}{*}{Red neuronal} & Imitar solo al centro de sumas $\to$ centroide + centro de sumas & Fuera de $e = +7$~cm daba el signo al revés & Correcciones con el signo correcto \\
+ & Muestreo balanceado por celdas & Sin eso no aprendía a frenar la subida & Aprendió a frenar \\
+ & Predecir la corrección y no el PWM & El equilibrio cambia entre pruebas & Funciona con cualquier equilibrio \\
+\midrule
+Q-learning & No aprender en el fondo ni en el tope & La tabla se llenaba de castigos inútiles & Evitó ese problema, pero en el levitador no alcanzó para aprender a controlar \\
+ & Tabla preentrenada en simulación (1000 episodios, trazas, levitadores al azar) y fija en el ESP32 & 60 episodios desde cero no alcanzaron & Bajó de 6,31 a 1,52~cm \\
+\midrule
+\multirow{4}{*}{Mixto} & Transformer de clase $\to$ ventanas reales, normalización, posición aprendida, Adam & Con el ejemplo tal cual no aprendía & Copia al difuso mejor que la red (RMSE 3,72 contra 4,15) \\
+ & Predecir la corrección y no el PWM & Conservar la acción integral & Funciona con cualquier equilibrio \\
+ & Realimentar solo la salida del transformer, no la corrección total & Que el ruido de la exploración no le llegue como entrada & El transformer siempre ve datos parecidos a los de su entrenamiento \\
+ & Ajustes de $\pm 6$ (el Q-learning usa $\pm 35$) & Que el refuerzo solo pula y no tape al transformer & Controló bien (1,38~cm), pero el error no bajó durante el entrenamiento \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cuadro de los mejores parámetros}
+
+\begin{table}[H]
+\centering
+\caption{Mejores parámetros encontrados para cada algoritmo.}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Algoritmo & Mejores parámetros \\
+\midrule
+Común a todos & Ciclo 60~ms, mediana de 3, filtro de $de/dt$ $\alpha = 0{,}5$, $K_i = 0{,}4$, equilibrio inicial 152 (límites 130--185) \\
+Lógica difusa & Mamdani, 2 entradas $\times$ 3 conjuntos, 9 reglas, salida $\pm 45$ en pasos de 0,5. Las tres defuzzificaciones quedaron muy parejas (1,97 a 2,11~cm) \\
+Red neuronal & 2 entradas + bias, 10 ocultas $\tanh$, salida $\tanh \times 45$, tasa 0,03, 600\,000 iteraciones, datos de centroide + centro de sumas con muestreo balanceado \\
+Q-learning & 45 estados, 7 acciones ($\pm 35$), $\alpha = 0{,}3$, $\gamma = 0{,}95$, $\varepsilon$ 0,3 $\to$ 0,02 ($\times 0{,}97$ por episodio), episodios de 20~s, no aprender con altura $< 1$ o $> 29{,}5$~cm. Mejor versión: tabla preentrenada con 1000 episodios simulados, $\alpha$ 0,1 $\to$ 0,02, $\gamma = 0{,}95$, $\lambda = 0{,}8$, fija en el ESP32 \\
+Transformer (base del mixto) & Ventana de 3 pasos $[e, de/dt, \text{corr. anterior}]$, $d = 3$, una cabeza, posición aprendida, salida lineal, Adam (tasa 0,003, lotes de 64, 20\,000 iteraciones), mismos datos y balance que la red \\
+Mixto & Transformer + tabla $Q$ de 45 estados con ajustes $\{0, \pm 1{,}5, \pm 3, \pm 6\}$, realimentando solo la salida del transformer, $\alpha = 0{,}3$, $\gamma = 0{,}95$, mismo $\varepsilon$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cuadro comparativo general}
+
+\begin{table}[H]
+\centering
+\caption{Comparación general de los cuatro algoritmos.}
+\small
+\begin{tabularx}{\linewidth}{lXXXX}
+\toprule
+ & Lógica difusa & Red neuronal & Q-learning & Mixto \\
+\midrule
+Tipo de aprendizaje & No aprende (reglas escritas) & Supervisado & Por refuerzo & Supervisado + refuerzo \\
+Qué necesita & Conocer el sistema para escribir las reglas & Un controlador que ya funcione para copiarlo & Solo la recompensa & Un controlador para copiar + la recompensa \\
+Dónde aprende & — & En el PC & En el levitador (la versión preentrenada, en el PC) & En el PC y luego en el levitador \\
+¿Puede superar a su fuente? & — & En principio no, aunque aquí quedó un poco mejor & Sí & Sí \\
+Qué tan fácil de entender & Alta (se leen las reglas) & Baja (son pesos) & Media (se lee la tabla) & Baja \\
+Ve la historia & No & No & No & Sí (3 pasos) \\
+Memoria en el ESP32 & 9 reglas, 11 conjuntos & 41 pesos & 315 valores & 52 valores + 315 de la tabla \\
+Probado en el levitador & Sí & Sí & Sí & Sí \\
+Error promedio & 1,97~cm (centro de sumas) & 1,60~cm & 6,31~cm desde cero; 1,52~cm preentrenado & 1,38~cm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===============================================================
+\clearpage
+\section{Conclusiones}
+
+\begin{enumerate}
+  \item El levitador no se puede controlar con una potencia fija: la pelota pasa del fondo al tope con solo un 3~\% más de potencia. Por eso todos los métodos necesitaron la acción integral, que ajusta sola el punto de equilibrio. Sin ella ningún método llegaba a 15~cm.
+  \item En la lógica difusa, el método de defuzzificación cambió poco el error promedio (entre 1,97 y 2,11~cm). En la primera comparación el centro de sumas parecía arrancar mejor, pero al repetir las pruebas esa ventaja no se mantuvo. La media de máximos fue la que más tardó en estabilizarse (17,0~s en promedio).
+  \item La red neuronal tuvo 1,60~cm de error promedio, un poco mejor que el difuso que copia (1,97~cm con centro de sumas). Lo que más trabajo nos costó no fue la red, sino preparar los datos: reconstruir la corrección y balancear las muestras. La regresión lineal quedó cerca, así que el problema es casi lineal.
+  \item El Q-learning empieza sin saber nada, así que necesita muchos episodios para llenar la tabla, y 45 casillas son un control grueso comparado con el difuso y la red, que cambian la salida de forma continua. En el levitador, 60 episodios no alcanzaron: el error por episodio casi no bajó (de 9,96 a 9,76~cm) y en las pruebas quedó en 6,31~cm, el peor de todos. Con la tabla preentrenada en simulación bajó a 1,52~cm, al nivel de la red y del mixto. O sea, la tabla de 45 casillas sí alcanza para controlar; lo que falló fue aprender desde cero con tan poca experiencia.
+  \item El transformer copió al difuso mejor que la red (RMSE 3,72 contra 4,15) porque ve los últimos 3 pasos, aunque casi toda su atención (95~\%) va al paso actual. Para que funcionara tuvimos que arreglar varias cosas del ejemplo de clase: datos reales, normalización, posición aprendida y predecir la corrección.
+  \item El mixto (transformer + refuerzo) no tiene que aprender desde cero: el transformer ya sabe controlar y el refuerzo solo aprende un ajuste pequeño. Para que la exploración no confunda al transformer, este recibe su propia salida y no la corrección total. Tuvo el menor error promedio (1,38~cm, contra 6,31~cm del Q-learning desde cero), aunque la ventaja sobre la red y el Q-learning preentrenado es pequeña y con 3 pruebas no podemos asegurar que sea mejor. Además, el error no bajó durante el entrenamiento, así que no tenemos evidencia de que el refuerzo haya aportado: lo más probable es que el mérito sea del transformer.
+  \item La variación entre pruebas del mismo método es casi tan grande como la diferencia entre métodos (por ejemplo, la red fue de 1,26 a 1,84~cm). Por eso hay que hacer varias pruebas por método antes de decir cuál es mejor.
+  \item Como mejora, se podría mover el sensor 2--3~cm para sacarlo de su zona ciega cerca del tope, usar trazas también para entrenar en el levitador, y probar el transformer solo para saber cuánto aporta el refuerzo en el mixto.
+\end{enumerate}
+
+% ===============================================================
+\clearpage
+\section{Bitácora de uso de IA}
+
+Registramos cada consulta que hicimos a una herramienta de IA durante el laboratorio.
+
+\textbf{Equipo:} José Andrés Daza Gallego, Valentina Sánchez Loaiza.
+
+\begin{table}[H]
+\centering
+\caption{Bitácora de uso de IA.}
+\scriptsize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{1.2cm}>{\raggedright}p{1.3cm}>{\raggedright}p{1.0cm}>{\raggedright}X>{\raggedright}X>{\raggedright}p{1.5cm}>{\raggedright\arraybackslash}X}
+\toprule
+Fecha & Algoritmo & Herra\-mienta & Prompt (resumen) & ¿Qué recibió? & ¿Funcionó en la planta? & ¿Qué modificaste y por qué? \\
+\midrule
+2026-09-11 & Montaje & Claude Code & Firmware para barrer la potencia de 0 a 100~\% y un script para guardar la tabla potencia--distancia & Firmware de barrido y \path{leer_barrido.py} & Sí & Cerramos el monitor serial de VS Code porque bloqueaba el puerto para subir el código \\
+2026-09-20 & Difuso & Claude Code & Integrar el ejemplo de lógica difusa del profesor (eFLL) al levitador & Difuso de 1 entrada, 3 reglas, PWM 0--255 & No: la pelota rebotaba del fondo al tope & Pedimos rediseñarlo (siguiente fila) \\
+2026-09-25 & Difuso & Claude Code & La pelota oscila de 0 a 30~cm, arreglar el control & Difuso PD de 2 entradas y 9 reglas + acción integral, ciclo de 60~ms & Sí: 15~cm $\pm 1{,}1$ & Subimos ``debajo + quieta'' a muy alto porque la pelota no despegaba \\
+2026-10-02 & Difuso & Claude Code & Agregar las tres defuzzificaciones y graficar error contra tiempo & Inferencia Mamdani propia y \path{leer_error.py} & Sí & Agregamos 30~s de calentamiento porque la primera prueba se quedaba pegada \\
+2026-10-15 & Compara\-ción & Claude Code & Redactar la comparación de las defuzzificaciones con métricas & \path{comparacion_controladores.tex} y \path{comparar.py} & No aplica & Definimos la banda de $\pm 4$~cm porque con $\pm 2$ ningún método se estabilizaba \\
+2026-11-06 & Red neuronal & Claude Code & Entrenar una red que copie al difuso y exportarla al ESP32 & \path{entrenar_ann.py} y \path{red_neuronal.h} & Sí: 1,63~cm & Mezclamos centroide y centro de sumas y balanceamos los datos porque la red no frenaba la subida \\
+2026-11-06 & Regresión lineal & Claude Code & Regresión lineal con los mismos datos como línea base & \path{entrenar_lr.py} y \path{regresion_lineal.h} & Sí: 2,04~cm & Nada \\
+2026-11-20 & Q-learning & Claude Code & Q-learning en el ESP32 que aprenda por episodios & Modo \path{m5}, comando \path{e<n>} y tabla en NVS & No controló bien: 6,31~cm & No aprender en los extremos, porque la tabla se llenaba de castigos \\
+2026-12-04 & Mixto & Claude Code & Controlador mixto, primero con la red como base y el Q-learning aprendiendo un ajuste & Primera versión con la red de base & No se probó & Cambiamos de plan: el mixto debía ser transformer + refuerzo (siguiente fila) \\
+2026-12-04 & Mixto & Claude Code & Entrenar el transformer de la clase con datos reales y usarlo como base del mixto & \path{entrenar_transformer.py}, \path{transformer.h} y modo \path{m6} & Sí: 1,38~cm & El transformer realimenta solo su salida, para que la exploración no lo confunda, y los ajustes son de $\pm 6$ para no tapar al transformer \\
+2026-12-04 & Informe & Claude Code & Redactar el informe en LaTeX en español e inglés & Este documento & No aplica & Lo revisamos y corregimos nosotros \\
+2026-12-08 & Todos & Claude Code & Hacer las pruebas que faltaban en el levitador y completar el informe en los dos idiomas & Entrenamientos, pruebas de 120~s, métricas y textos de resultados & Sí, después de revisar el montaje & Reacomodamos el sensor, que daba lecturas falsas, y revisamos el ventilador, que se detenía solo \\
+2026-12-08 & Q-learning & Claude Code & Volver a intentar el Q-learning & \path{preentrenar_q.py}, \path{tabla_q.h} y modo \path{m7} & Sí: 1,52~cm & Nada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

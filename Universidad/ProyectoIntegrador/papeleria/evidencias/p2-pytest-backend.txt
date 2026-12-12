@@ -1,0 +1,229 @@
+ Container vigia-backend-run-3ae80e084185 Creating 
+ Container vigia-backend-run-3ae80e084185 Created 
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.18, settings: config.settings.production (from env)
+rootdir: /app
+configfile: pytest.ini
+plugins: Faker-40.69.0, django-4.14.0, cov-7.1.0
+collected 335 items
+
+apps/administracion/tests/test_api_abierta.py ....                       [  1%]
+apps/administracion/tests/test_estadisticas.py ...........               [  4%]
+apps/administracion/tests/test_informes.py ..............                [  8%]
+apps/alertas/tests/test_api.py .......                                   [ 10%]
+apps/alertas/tests/test_models.py .....                                  [ 12%]
+apps/alertas/tests/test_motor.py ....................                    [ 18%]
+apps/alertas/tests/test_simular.py ...                                   [ 19%]
+apps/historico/tests/test_ideam.py ........                              [ 21%]
+apps/historico/tests/test_models.py ..                                   [ 22%]
+apps/historico/tests/test_resumen.py .....                               [ 23%]
+apps/historico/tests/test_ungrd.py .......                               [ 25%]
+apps/notificaciones/tests/test_api.py .....                              [ 27%]
+apps/notificaciones/tests/test_bot.py .................                  [ 32%]
+apps/notificaciones/tests/test_despachador.py .................          [ 37%]
+apps/notificaciones/tests/test_models.py ...                             [ 38%]
+apps/notificaciones/tests/test_resumen.py .....                          [ 39%]
+apps/prediccion/tests/test_api.py ......                                 [ 41%]
+apps/prediccion/tests/test_modelo.py ..                                  [ 42%]
+apps/prediccion/tests/test_models.py ....                                [ 43%]
+apps/prediccion/tests/test_validacion.py ...                             [ 44%]
+apps/reportes/tests/test_api.py ........................                 [ 51%]
+apps/reportes/tests/test_fotos.py .............                          [ 55%]
+apps/reportes/tests/test_models.py .........                             [ 57%]
+apps/satelital/tests/test_api.py ...................                     [ 63%]
+apps/satelital/tests/test_clientes.py .....                              [ 65%]
+apps/satelital/tests/test_depurar.py ...                                 [ 65%]
+apps/satelital/tests/test_models.py ...                                  [ 66%]
+apps/satelital/tests/test_tasks.py .....                                 [ 68%]
+apps/usuarios/tests/test_api.py .......................                  [ 75%]
+apps/usuarios/tests/test_cargar_municipios.py .....                      [ 76%]
+apps/usuarios/tests/test_cargar_municipios_idempotente.py .              [ 77%]
+apps/usuarios/tests/test_models.py ......                                [ 78%]
+apps/usuarios/tests/test_permisos.py .................                   [ 83%]
+apps/usuarios/tests/test_recuperacion.py .......                         [ 85%]
+apps/historico/tests/test_ungrd.py ......                                [ 87%]
+apps/prediccion/tests/test_modelo.py ......                              [ 89%]
+apps/prediccion/tests/test_validacion.py .                               [ 89%]
+apps/satelital/tests/test_clientes.py ...............                    [ 94%]
+apps/satelital/tests/test_geografia.py ..............                    [ 98%]
+apps/usuarios/tests/test_secret_key.py .....                             [100%]
+
+-------------------- generated xml file: /salida/junit.xml ---------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------------------------------------
+apps/__init__.py                                                                  0      0   100%
+apps/administracion/__init__.py                                                   0      0   100%
+apps/administracion/admin.py                                                      1      0   100%
+apps/administracion/apps.py                                                       5      0   100%
+apps/administracion/estadisticas.py                                              39      0   100%
+apps/administracion/exportador.py                                               108      0   100%
+apps/administracion/migrations/__init__.py                                        0      0   100%
+apps/administracion/models.py                                                     1      0   100%
+apps/administracion/tests/__init__.py                                             0      0   100%
+apps/administracion/tests/test_api_abierta.py                                    24      0   100%
+apps/administracion/tests/test_estadisticas.py                                   83      0   100%
+apps/administracion/tests/test_informes.py                                       71      0   100%
+apps/administracion/tests/test_models.py                                          0      0   100%
+apps/administracion/urls.py                                                       3      0   100%
+apps/administracion/views.py                                                     60      0   100%
+apps/alertas/__init__.py                                                          0      0   100%
+apps/alertas/admin.py                                                            17      1    94%   25
+apps/alertas/apps.py                                                              5      0   100%
+apps/alertas/management/__init__.py                                               0      0   100%
+apps/alertas/management/commands/__init__.py                                      0      0   100%
+apps/alertas/management/commands/simular_alertas.py                              79      0   100%
+apps/alertas/migrations/0001_initial.py                                           7      0   100%
+apps/alertas/migrations/__init__.py                                               0      0   100%
+apps/alertas/models.py                                                           29      1    97%   58
+apps/alertas/motor.py                                                            55      0   100%
+apps/alertas/serializers.py                                                      10      0   100%
+apps/alertas/tests/__init__.py                                                    0      0   100%
+apps/alertas/tests/test_api.py                                                   28      0   100%
+apps/alertas/tests/test_models.py                                                24      0   100%
+apps/alertas/tests/test_motor.py                                                112      0   100%
+apps/alertas/tests/test_simular.py                                               32      0   100%
+apps/alertas/urls.py                                                              5      0   100%
+apps/alertas/views.py                                                            16      0   100%
+apps/historico/__init__.py                                                        0      0   100%
+apps/historico/admin.py                                                          21      2    90%   15, 28
+apps/historico/apps.py                                                            5      0   100%
+apps/historico/clientes.py                                                       47      0   100%
+apps/historico/ideam.py                                                          77      0   100%
+apps/historico/management/__init__.py                                             0      0   100%
+apps/historico/management/commands/__init__.py                                    0      0   100%
+apps/historico/management/commands/cargar_deforestacion_ideam.py                 16      0   100%
+apps/historico/management/commands/cargar_incendios_ungrd.py                     13      0   100%
+apps/historico/migrations/0001_initial.py                                         7      0   100%
+apps/historico/migrations/0002_incendio_reportado_solo_ideam.py                   5      0   100%
+apps/historico/migrations/__init__.py                                             0      0   100%
+apps/historico/models.py                                                         32      1    97%   68
+apps/historico/serializers.py                                                     9      0   100%
+apps/historico/tasks.py                                                           5      0   100%
+apps/historico/tests/__init__.py                                                  0      0   100%
+apps/historico/tests/test_ideam.py                                               74      0   100%
+apps/historico/tests/test_models.py                                              13      0   100%
+apps/historico/tests/test_resumen.py                                             43      0   100%
+apps/historico/tests/test_ungrd.py                                               89      0   100%
+apps/historico/urls.py                                                            6      0   100%
+apps/historico/views.py                                                          64      0   100%
+apps/notificaciones/__init__.py                                                   0      0   100%
+apps/notificaciones/admin.py                                                      8      0   100%
+apps/notificaciones/apps.py                                                       5      0   100%
+apps/notificaciones/despachador.py                                              101      3    97%   71, 109, 132
+apps/notificaciones/migrations/0001_initial.py                                    8      0   100%
+apps/notificaciones/migrations/__init__.py                                        0      0   100%
+apps/notificaciones/models.py                                                    26      1    96%   49
+apps/notificaciones/serializers.py                                                7      0   100%
+apps/notificaciones/tasks.py                                                     37      0   100%
+apps/notificaciones/tests/__init__.py                                             0      0   100%
+apps/notificaciones/tests/test_api.py                                            31      0   100%
+apps/notificaciones/tests/test_bot.py                                            94      0   100%
+apps/notificaciones/tests/test_despachador.py                                   103      0   100%
+apps/notificaciones/tests/test_models.py                                         18      0   100%
+apps/notificaciones/tests/test_resumen.py                                        69      0   100%
+apps/notificaciones/urls.py                                                       6      0   100%
+apps/notificaciones/views.py                                                     77      0   100%
+apps/prediccion/__init__.py                                                       0      0   100%
+apps/prediccion/admin.py                                                         13      1    92%   20
+apps/prediccion/apps.py                                                           5      0   100%
+apps/prediccion/management/__init__.py                                            0      0   100%
+apps/prediccion/management/commands/__init__.py                                   0      0   100%
+apps/prediccion/management/commands/entrenar_modelo_recurrencia.py               17      0   100%
+apps/prediccion/management/commands/validar_modelo_ungrd.py                      20      0   100%
+apps/prediccion/migrations/0001_initial.py                                        8      0   100%
+apps/prediccion/migrations/0002_zona_mes_objetivo_corrida_metricas.py             5      0   100%
+apps/prediccion/migrations/__init__.py                                            0      0   100%
+apps/prediccion/modelo.py                                                       147      0   100%
+apps/prediccion/models.py                                                        28      2    93%   30, 51
+apps/prediccion/serializers.py                                                   12      0   100%
+apps/prediccion/tasks.py                                                          5      0   100%
+apps/prediccion/tests/__init__.py                                                 0      0   100%
+apps/prediccion/tests/test_api.py                                                48      0   100%
+apps/prediccion/tests/test_modelo.py                                             79      0   100%
+apps/prediccion/tests/test_models.py                                             26      0   100%
+apps/prediccion/tests/test_validacion.py                                         55      0   100%
+apps/prediccion/urls.py                                                           5      0   100%
+apps/prediccion/validacion.py                                                    52      0   100%
+apps/prediccion/views.py                                                         40      0   100%
+apps/reportes/__init__.py                                                         0      0   100%
+apps/reportes/admin.py                                                            8      0   100%
+apps/reportes/apps.py                                                             5      0   100%
+apps/reportes/fotos.py                                                           60      3    95%   42-43, 93
+apps/reportes/migrations/0001_initial.py                                          8      0   100%
+apps/reportes/migrations/0002_foto_limpia_miniatura_exif_privado.py               5      0   100%
+apps/reportes/migrations/0003_ubicacion_usuario_nula_si_cuenta_eliminada.py       5      0   100%
+apps/reportes/migrations/__init__.py                                              0      0   100%
+apps/reportes/models.py                                                          49      1    98%   65
+apps/reportes/serializers.py                                                     62      2    97%   101-102
+apps/reportes/tasks.py                                                           17      0   100%
+apps/reportes/tests/__init__.py                                                   0      0   100%
+apps/reportes/tests/test_api.py                                                 116      0   100%
+apps/reportes/tests/test_fotos.py                                                82      0   100%
+apps/reportes/tests/test_models.py                                               36      0   100%
+apps/reportes/urls.py                                                             5      0   100%
+apps/reportes/views.py                                                           62      1    98%   80
+apps/satelital/__init__.py                                                        0      0   100%
+apps/satelital/admin.py                                                           9      0   100%
+apps/satelital/apps.py                                                            5      0   100%
+apps/satelital/clientes.py                                                      113      1    99%   59
+apps/satelital/geografia.py                                                      13      0   100%
+apps/satelital/management/__init__.py                                             0      0   100%
+apps/satelital/management/commands/__init__.py                                    0      0   100%
+apps/satelital/management/commands/cargar_historico_firms.py                     23     23     0%   13-43
+apps/satelital/management/commands/depurar_focos_fuera_de_colombia.py            22      0   100%
+apps/satelital/migrations/0001_initial.py                                         6      0   100%
+apps/satelital/migrations/0002_indice_fecha_hora.py                               6      0   100%
+apps/satelital/migrations/__init__.py                                             0      0   100%
+apps/satelital/models.py                                                         21      1    95%   77
+apps/satelital/serializers.py                                                     9      0   100%
+apps/satelital/tasks.py                                                          34      0   100%
+apps/satelital/tests/__init__.py                                                  0      0   100%
+apps/satelital/tests/test_api.py                                                 60      0   100%
+apps/satelital/tests/test_clientes.py                                           142      0   100%
+apps/satelital/tests/test_depurar.py                                             24      0   100%
+apps/satelital/tests/test_geografia.py                                            8      0   100%
+apps/satelital/tests/test_models.py                                              15      0   100%
+apps/satelital/tests/test_tasks.py                                               58      0   100%
+apps/satelital/urls.py                                                            5      0   100%
+apps/satelital/views.py                                                          57      2    96%   35, 60
+apps/usuarios/__init__.py                                                         0      0   100%
+apps/usuarios/admin.py                                                           17      0   100%
+apps/usuarios/apps.py                                                             5      0   100%
+apps/usuarios/jurisdiccion.py                                                    12      0   100%
+apps/usuarios/management/__init__.py                                              0      0   100%
+apps/usuarios/management/commands/__init__.py                                     0      0   100%
+apps/usuarios/management/commands/cargar_municipios.py                           43      0   100%
+apps/usuarios/migrations/0001_initial.py                                          9      0   100%
+apps/usuarios/migrations/0002_alter_usuario_rol.py                                4      0   100%
+apps/usuarios/migrations/0003_municipio_codigo_dane_geom.py                       5      0   100%
+apps/usuarios/migrations/0004_rol_por_defecto_ciudadano.py                        5      0   100%
+apps/usuarios/migrations/0005_autorizacion_politica.py                            4      0   100%
+apps/usuarios/migrations/__init__.py                                              0      0   100%
+apps/usuarios/models.py                                                          52      1    98%   37
+apps/usuarios/permissions.py                                                     13      0   100%
+apps/usuarios/recuperacion.py                                                    38      0   100%
+apps/usuarios/serializers.py                                                     64      0   100%
+apps/usuarios/tasks.py                                                           11      0   100%
+apps/usuarios/tests/__init__.py                                                   0      0   100%
+apps/usuarios/tests/test_api.py                                                 124      0   100%
+apps/usuarios/tests/test_cargar_municipios.py                                    32      0   100%
+apps/usuarios/tests/test_cargar_municipios_idempotente.py                        12      0   100%
+apps/usuarios/tests/test_models.py                                               20      0   100%
+apps/usuarios/tests/test_permisos.py                                             91      0   100%
+apps/usuarios/tests/test_recuperacion.py                                         70      0   100%
+apps/usuarios/tests/test_secret_key.py                                           17      0   100%
+apps/usuarios/urls.py                                                             8      0   100%
+apps/usuarios/views.py                                                          150      0   100%
+-----------------------------------------------------------------------------------------------------------
+TOTAL                                                                          4451     47    99%
+Coverage JSON written to file /salida/cov.json
+======================== 335 passed in 64.81s (0:01:04) ========================
+PYTEST=0
+All checks passed!
+RUFF=0

@@ -1,0 +1,83 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=612bp,paperheight=1008bp,left=72bp,right=72bp,top=72bp,bottom=72bp]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{tgtermes}
+\newcommand{\formfont}{\fontfamily{phv}\selectfont}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{hanging}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+
+\pagestyle{plain}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+
+% Posición absoluta (en bp) desde la esquina superior izquierda de la página
+\newcommand{\campo}[3]{%
+  \node[anchor=base west, inner sep=0pt] at ([xshift=#1bp, yshift=-#2bp]current page.north west) {\formfont\bfseries #3};}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- Encabezado oficial FD-GC195 (recortado del formato del profesor) ---
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north west, inner sep=0pt] at (current page.north west)
+    {\includegraphics[page=1, viewport=0 843 612 1008, clip, width=612bp]{formato.pdf}};
+  % tapar las líneas en blanco de Facultad y Programa
+  \fill[white] ([xshift=192bp, yshift=-68.5bp]current page.north west) rectangle ([xshift=382bp, yshift=-79bp]current page.north west);
+  \fill[white] ([xshift=185bp, yshift=-84bp]current page.north west) rectangle ([xshift=380bp, yshift=-94.5bp]current page.north west);
+  \campo{193}{76.6}{\fontsize{7.5}{9}\selectfont INGENIERÍA}
+  \campo{187}{91.8}{\fontsize{7.5}{9}\selectfont INGENIERÍA INFORMÁTICA}
+  \campo{172}{115}{\fontsize{7.5}{9}\selectfont ING01208}
+  \campo{354}{115.6}{\fontsize{9}{10}\selectfont José Andrés Daza Gallego}
+  \campo{387}{130.8}{\fontsize{7.5}{9}\selectfont 04 de octubre de 2026}
+\end{tikzpicture}
+
+\vspace*{100bp}
+
+\begin{center}
+  {\large\bfseries La segunda milla: excelencia, formación y criterio\\[2pt] en tiempos de inteligencia artificial}
+\end{center}
+\vspace{6pt}
+
+\begin{spacing}{1.5}
+
+La expresión «dar la milla extra» tiene un origen más concreto de lo que solemos pensar. En el Sermón del Monte se lee: «a cualquiera que te obligue a llevar carga por una milla, ve con él dos» (\textit{Santa Biblia Reina-Valera}, 1960, Mateo 5:41). En la Palestina ocupada por Roma, un soldado podía obligar a un civil a cargar su equipo durante una milla; la primera era una imposición, la segunda solo podía ser una decisión. Siglos después, Napoleon Hill convirtió esa idea en uno de sus principios del éxito: el hábito de hacer más de aquello por lo que se nos paga (Hill, 1928). Para mí, esa es la definición más útil del concepto: la milla extra no es trabajar más horas, sino el tramo del trabajo que ya nadie puede exigirnos y que, por eso mismo, muestra quiénes somos. En este ensayo sostengo que la inteligencia artificial (IA) está volviendo casi gratuita la primera milla, y que justamente por eso la segunda se ha convertido en la única que realmente nos diferencia.
+
+En la universidad, la primera milla es la nota: entregar lo que pide el enunciado, que el programa compile y que la sustentación salga bien. Lo he comprobado con un proyecto propio. SGI LAB MANAGER, el sistema de gestión del Laboratorio Integrado del Politécnico, bien pudo quedarse en un prototipo; hoy funciona en producción con usuarios reales, corre en contenedores Docker sobre un servidor de la institución y su aplicación móvil fue aprobada en Google Play Store. Nada de eso lo exigía una rúbrica. La lección más importante, además, no la aprendí en clase sino en producción: hace poco las sesiones de los usuarios se cerraban solas cada dos horas porque la aplicación no guardaba el token de autenticación que el servidor renovaba. Un error así no aparece en un trabajo que se entrega y se olvida; aparece cuando alguien depende de lo que uno construyó. Algo parecido me ha enseñado ser monitor y administrador de los servidores del laboratorio desde 2024: cuando un servicio se cae, no existe el «suficiente para pasar», hay personas esperando que funcione. Ahí entendí que, en ingeniería, la milla extra se parece mucho a la responsabilidad: hacerse cargo de lo que uno entrega más allá del día de la entrega.
+
+En lo personal, la milla extra es menos visible y por eso más difícil. Fundar el Semillero AIA y empezar un laboratorio virtual en realidad virtual para Meta Quest 2 no me da créditos ni nota; me exigió aprender Unity, OpenXR y modelado 3D por fuera del pensum, en tiempos que competían con las demás materias. Lo que gané no fue una calificación sino algo más duradero: la costumbre de terminar lo que empiezo y la confianza de saber que puedo aprender una herramienta desconocida si le dedico el tiempo. Creo que la milla extra personal funciona como el interés compuesto: cada esfuerzo pequeño que nadie revisa se acumula hasta volverse carácter.
+
+La IA cambia el terreno en el que se recorre esa distancia, y en buena medida para bien. En un experimento controlado, los desarrolladores que usaron GitHub Copilot completaron la implementación de un servidor HTTP un 55,8\,\% más rápido que quienes no lo usaron (Peng et al., 2023). En mi trabajo diario lo noto: uso asistentes de IA para entender documentación nueva, depurar errores y explorar alternativas de diseño que por mi cuenta no habría considerado. Bien usada, la IA no camina por mí; le quita peso a la carga. El tiempo que antes se iba en tareas mecánicas, como escribir código repetitivo o rastrear un error de configuración, puedo dedicarlo a lo que sí es milla extra: probar casos límite, documentar, pensar en la seguridad o en quien tendrá que mantener el sistema después.
+
+El problema es que la misma herramienta que aligera la carga también permite no cargarla. Bastani et al. (2025) dieron acceso a GPT-4 a cerca de mil estudiantes de matemáticas de secundaria. Mientras tuvieron la herramienta, sus notas en los ejercicios de práctica mejoraron un 48\,\%; pero cuando se la retiraron, obtuvieron un 17\,\% menos que quienes nunca la habían usado: la habían usado como una muleta. En cambio, una versión diseñada como tutor, que daba pistas en lugar de respuestas, mejoró la práctica un 127\,\% y evitó en gran medida ese daño. Existe además un riesgo más sutil: creer que avanzamos cuando no es así. En un ensayo controlado con desarrolladores experimentados de proyectos de código abierto, quienes usaron herramientas de IA de comienzos de 2025 tardaron un 19\,\% más en sus tareas, aunque al terminar estimaron que la IA los había hecho un 20\,\% más rápidos (Becker et al., 2025). Los propios autores advierten que ese resultado corresponde a herramientas que ya fueron superadas, pero la brecha entre percepción y realidad sigue siendo la lección importante. Yo lo he sentido: es muy fácil aceptar un bloque de código que se ve correcto, y cuando ese código corre en un servidor del que depende un laboratorio, quien responde por él no es el modelo, soy yo.
+
+Por eso mi postura es que la IA no suma ni resta por sí misma a la milla extra; lo que la decide es el orden en que la usamos y el estándar que nos ponemos. En mi caso, eso se traduce en tres reglas sencillas: intentar primero el problema por mi cuenta, aunque tarde más; no llevar a producción nada que no pueda explicar línea por línea, y pedirle a la IA que me cuestione, no solo que me responda. En el fondo es la diferencia entre las dos versiones del estudio de Bastani et al. (2025): la misma tecnología, usada como muleta o como entrenador.
+
+La milla extra sigue siendo lo que era hace dos mil años: el tramo que recorremos por decisión y no por obligación. Lo que cambió es el precio de la primera milla. Si cualquiera puede generar en segundos un código que compila o un texto que cumple el enunciado, cumplir deja de ser un mérito. La segunda milla (entender, verificar, hacerse responsable y seguir aprendiendo) es ahora lo único que no se puede automatizar, y por eso es lo que define a un profesional. La IA puede acortar el camino; recorrerlo sigue siendo una decisión nuestra.
+
+\end{spacing}
+
+\newpage
+\begin{center}\bfseries Referencias\end{center}
+
+\begin{spacing}{1.15}
+\begin{hangparas}{1.27cm}{1}
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö. y Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. \textit{Proceedings of the National Academy of Sciences, 122}(26), e2422633122. \url{https://doi.org/10.1073/pnas.2422633122}
+
+Becker, J., Rush, N., Barnes, E. y Rein, D. (2025). \textit{Measuring the impact of early-2025 AI on experienced open-source developer productivity} (arXiv:2507.09089). arXiv. \url{https://doi.org/10.48550/arXiv.2507.09089}
+
+Hill, N. (1928). \textit{The law of success in sixteen lessons}. Ralston University Press.
+
+Peng, S., Kalliamvakou, E., Cihon, P. y Demirer, M. (2023). \textit{The impact of AI on developer productivity: Evidence from GitHub Copilot} (arXiv:2302.06590). arXiv. \url{https://doi.org/10.48550/arXiv.2302.06590}
+
+\textit{Santa Biblia Reina-Valera}. (1960). Sociedades Bíblicas Unidas.
+\end{hangparas}
+\end{spacing}
+
+\end{document}

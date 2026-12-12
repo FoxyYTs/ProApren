@@ -1,0 +1,402 @@
+\documentclass[12pt]{article}
+
+% Codificación y lenguaje
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Fuente Times New Roman
+\usepackage{times}
+
+% Márgenes APA v7: 1 pulgada por todos los lados
+\usepackage[margin=1in]{geometry}
+
+% Interlineado doble
+\usepackage{setspace}
+\doublespacing
+
+% Sangría primera línea de cada párrafo
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+
+% Encabezado con número de página (esquina superior derecha)
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Formato de secciones APA v7
+% Nivel 1: centrado, negrita
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0em}{}
+\titlespacing{\section}{0pt}{*2}{*1}
+% Nivel 2: alineado a la izquierda, negrita
+\titleformat{\subsection}{\normalfont\bfseries}{}{0em}{}
+\titlespacing{\subsection}{0pt}{*1}{*0.5}
+
+% Bibliografía APA 7
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber, sortcites=true, sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+% Hipervínculos sin color visible al imprimir
+\usepackage[hidelinks]{hyperref}
+
+% Listas
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep}
+\setlist[enumerate]{noitemsep}
+
+% Diagrama de árbol (mapa de navegación)
+\usepackage{caption}
+\usepackage{forest}
+\usepackage{float}
+\usepackage{placeins}
+
+% Cronograma
+\usepackage{longtable}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\usepackage{graphicx}
+
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------------------------------------------------------------
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \begin{center}
+        \vspace*{0.6in}
+
+        {\fontsize{20}{24}\selectfont\bfseries
+        \MakeUppercase{Vigía: Modelo de Recurrencia de Incendios Forestales}}
+
+        \singlespacing
+        \vspace*{2\baselineskip}
+        {\fontsize{14}{16}\selectfont Diseño, validación y resultados}
+        \vspace*{3\baselineskip}
+
+        {\fontsize{12}{14}\selectfont José Andrés Daza Gallego}
+
+        \vfill
+
+        {\fontsize{11}{13}\selectfont
+        Ingeniería Informática, Facultad de Ingenierías\\[0.15in]
+        Politécnico Colombiano Jaime Isaza Cadavid\\[0.15in]
+        Rionegro, Antioquia\\[0.15in]
+        Noviembre, 2026}
+
+        \vspace*{0.6in}
+        \doublespacing
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------
+\section{Introducción}
+
+El alcance de Vigía incluye un modelo de aprendizaje automático que, a partir del
+histórico de detecciones satelitales, identifique las zonas del país donde los
+incendios se repiten y muestre esa predicción en el mapa. Este documento explica cómo
+se construyó ese modelo, cómo se validó y qué resultados dio con los datos reales
+del sistema al 1 de noviembre de 2026.
+
+Conviene decir desde el principio lo que el modelo es y lo que no es. Responde a la
+pregunta \textit{¿qué tan probable es que el satélite detecte fuego en esta zona
+durante este mes, dado lo que ha pasado allí en años anteriores?} No predice la
+ignición de un incendio a partir del clima ni de la vegetación; esas variables quedaron
+en la visión futura del proyecto. Su valor está en ordenar el territorio por riesgo
+histórico para que las entidades sepan dónde y cuándo concentrar la vigilancia.
+
+% ---------------------------------------------------------------
+\section{Datos}
+
+\subsection{Fuente y Etiqueta}
+
+La fuente es el archivo de detecciones de NASA FIRMS del sensor VIIRS a bordo del
+satélite NOAA-20 \parencite{firms2026mapkey}, que el sistema ya guarda para el mapa en
+tiempo real. Se usa un solo sensor para que la serie sea comparable en el tiempo, y se
+descartan las detecciones de confianza baja. INPE no se usa en el modelo porque
+reporta en buena medida las mismas detecciones de VIIRS y las contaría dos veces.
+
+El territorio se divide en una malla de celdas de 0,1 grados, unos 11 kilómetros de
+lado, y se conservan las 9.373 celdas cuyo centro cae dentro de Colombia. Para cada
+celda y cada mes, la etiqueta vale 1 si hubo al menos una detección y 0 si no. Es
+importante leer bien esa etiqueta: una detección es un punto caliente visto desde el
+espacio, que puede ser un incendio forestal, pero también una quema agrícola. El
+modelo aprende dónde y cuándo suele haber fuego, no dónde hay incendios confirmados.
+
+El periodo útil va de enero de 2019 a octubre de 2026. El año 2019 solo sirve para
+calcular los rezagos de los años siguientes, así que el conjunto de modelado tiene
+768.586 filas (9.373 celdas por 82 meses), con un 16,7~\% de celdas-mes con fuego.
+
+\subsection{Estacionalidad}
+
+La Figura~\ref{fig:estacion} muestra la proporción de celdas con fuego según el mes
+del año. El patrón es marcado: el primer trimestre concentra la temporada seca, con
+cerca de un tercio de las celdas con detecciones en febrero y marzo, y hay un segundo
+repunte en agosto y septiembre. Este patrón es la razón de fondo por la que el modelo
+funciona, como se verá en los resultados.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=0.9\linewidth, height=6cm, bar width=12pt,
+    ymin=0, ymax=36, ylabel={\% de celdas con fuego},
+    symbolic x coords={Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic},
+    xtick=data, nodes near coords, nodes near coords align={vertical}, axis lines*=left,
+]
+\addplot[fill=gray!60] coordinates {
+    (Ene,25) (Feb,31) (Mar,32) (Abr,18) (May,8) (Jun,6)
+    (Jul,10) (Ago,16) (Sep,16) (Oct,11) (Nov,11) (Dic,15)};
+\end{axis}
+\end{tikzpicture}
+\caption{Proporción de celdas con al menos una detección según el mes del año
+(2020--2026)}\label{fig:estacion}
+\end{figure}
+
+% ---------------------------------------------------------------
+\section{Modelo}
+
+\subsection{Variables}
+
+Cada predicción usa trece variables, todas calculadas con información anterior al
+mes que se predice (Tabla~\ref{tab:variables}). Se agrupan en cuatro ideas: si la
+celda tuvo fuego en los meses recientes (persistencia), si suele tener fuego en ese
+mismo mes en años anteriores (recurrencia estacional), si sus vecinas tuvieron fuego
+(contagio espacial) y dónde y cuándo está (posición y mes del año).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Variables del modelo}\label{tab:variables}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}}
+\hline
+\textbf{Variable} & \textbf{Qué mide} \\
+\hline
+\texttt{rec1}, \texttt{rec2} & Fuego en el último y penúltimo mes conocidos \\
+\texttt{lag12} & Fuego en el mismo mes del año anterior \\
+\texttt{ult3}, \texttt{ult12} & Meses con fuego en los últimos 3 y 12 meses conocidos \\
+\texttt{fm\_prev} & Proporción de años anteriores con fuego en ese mismo mes \\
+\texttt{fm\_cnt} & Cuántos años anteriores hay para ese cálculo \\
+\texttt{frp\_prev} & Potencia radiativa media del fuego en los últimos 12 meses \\
+\texttt{vec\_rec1} & Cuántas de las 8 celdas vecinas tuvieron fuego en el último mes conocido \\
+\texttt{mes\_sin}, \texttt{mes\_cos} & Mes del año en forma cíclica (diciembre queda junto a enero) \\
+\texttt{lat}, \texttt{lon} & Posición del centro de la celda \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Horizonte de Tres Meses}
+
+Vigía predice los tres meses siguientes, para que las entidades puedan prepararse antes
+de la temporada seca. Para no inventar los meses intermedios, se entrena un modelo
+distinto para cada horizonte. El modelo de un mes ve los datos hasta el mes anterior
+al objetivo; el de tres meses, solo hasta tres meses antes. En la práctica, la palabra
+``último mes conocido'' de la Tabla~\ref{tab:variables} cambia según el horizonte. Una
+prueba automática verifica, para cada horizonte, que alterar cualquier dato posterior
+a ese límite no cambia las variables, es decir, que el modelo no ve el futuro.
+
+\subsection{Modelos Comparados}
+
+El modelo principal es un \textit{gradient boosting} de árboles
+(\texttt{HistGradientBoostingClassifier} de scikit-learn \parencite{pedregosa2011}).
+Para saber si de verdad aporta, se compara con tres referencias más simples: la
+persistencia (si hubo fuego el último mes conocido, se predice fuego), la recurrencia
+estacional (la proporción de años con fuego en ese mes, sin aprendizaje automático) y
+una regresión logística.
+
+\subsection{Validación}
+
+La validación respeta el orden del tiempo: el modelo nunca aprende de meses
+posteriores a los que se usan para evaluarlo. Los últimos doce meses observados
+(noviembre de 2025 a octubre de 2026) son el conjunto de prueba, los doce anteriores
+son el de validación y el resto, desde 2020, es el de entrenamiento. Como solo el
+16,7~\% de las celdas-mes tienen fuego, la exactitud simple engañaría: un modelo que
+siempre dijera ``no hay fuego'' acertaría el 83~\% de las veces. Por eso se reportan
+el área bajo la curva ROC (AUC), el área bajo la curva de precisión y exhaustividad
+(PR-AUC) y la precisión en el 5~\% de celdas con mayor puntaje, que es la pregunta
+operativa: de las zonas que el modelo marca como más riesgosas, ¿cuántas realmente
+tuvieron fuego?
+
+% ---------------------------------------------------------------
+\section{Resultados}
+
+\subsection{Desempeño}
+
+La Tabla~\ref{tab:prueba} resume el conjunto de prueba. El \textit{gradient boosting}
+es el mejor en los tres horizontes, con un AUC cercano a 0,89 y una precisión del
+78--79~\% en el 5~\% de celdas más riesgosas: casi cuatro de cada cinco zonas que el
+modelo señala como las más probables tuvieron fuego ese mes.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Desempeño en el conjunto de prueba (noviembre de 2025 a octubre de 2026)}\label{tab:prueba}
+\begin{tabular}{llccc}
+\hline
+\textbf{Horizonte} & \textbf{Modelo} & \textbf{AUC} & \textbf{PR-AUC} & \textbf{Precisión 5~\%} \\
+\hline
+1 mes & Persistencia & 0,704 & 0,329 & 0,523 \\
+ & Recurrencia estacional & 0,864 & 0,571 & 0,767 \\
+ & Regresión logística & 0,892 & 0,618 & 0,764 \\
+ & \textbf{Gradient boosting} & \textbf{0,896} & \textbf{0,628} & \textbf{0,783} \\
+\hline
+2 meses & Persistencia & 0,654 & 0,266 & 0,470 \\
+ & Recurrencia estacional & 0,864 & 0,571 & 0,767 \\
+ & Regresión logística & 0,882 & 0,603 & 0,750 \\
+ & \textbf{Gradient boosting} & \textbf{0,891} & \textbf{0,625} & \textbf{0,793} \\
+\hline
+3 meses & Persistencia & 0,633 & 0,244 & 0,430 \\
+ & Recurrencia estacional & 0,864 & 0,571 & 0,767 \\
+ & Regresión logística & 0,880 & 0,598 & 0,746 \\
+ & \textbf{Gradient boosting} & \textbf{0,892} & \textbf{0,624} & \textbf{0,790} \\
+\hline
+\end{tabular}
+\end{table}
+
+Tres lecturas importan más que los números sueltos. La primera es que casi todo el
+poder predictivo viene de la recurrencia estacional: sin ningún aprendizaje automático,
+solo contando en qué meses suele arder cada celda, ya se llega a un AUC de 0,864. El
+\textit{gradient boosting} lo mejora de forma real pero modesta, sobre todo en PR-AUC
+(de 0,571 a 0,628). La segunda es que el modelo casi no pierde capacidad al predecir
+con tres meses de anticipación, mientras que la persistencia sí se degrada; esto tiene
+sentido, porque lo que mejor anticipa el fuego es el calendario y no lo que pasó el
+mes anterior. La tercera es que el desempeño en prueba es algo menor que en validación
+(AUC de 0,918 en noviembre de 2024 a octubre de 2025 para el horizonte de un mes). Con
+los datos disponibles no es posible atribuir esa diferencia a una causa concreta; puede
+deberse a que la temporada de 2026 se comportó distinto a las anteriores, y es una
+razón para reentrenar el modelo cada mes.
+
+\subsection{Importancia de las Variables}
+
+Para saber en qué se apoya el modelo se usó la importancia por permutación: se desordena
+una variable a la vez en el conjunto de prueba y se mide cuánto cae el PR-AUC. La
+Tabla~\ref{tab:importancia} lo confirma. La variable más importante es la frecuencia
+histórica de fuego en ese mismo mes, seguida de la actividad en los últimos doce meses
+y del mes del año. Las variables de persistencia de corto plazo, como el fuego del mes
+anterior, apenas aportan una vez que se conoce el historial.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Caída del PR-AUC al permutar cada variable (horizontes de 1 y 3 meses)}\label{tab:importancia}
+\begin{tabular}{lcc}
+\hline
+\textbf{Variable} & \textbf{1 mes} & \textbf{3 meses} \\
+\hline
+\texttt{fm\_prev} (fuego en ese mes en años anteriores) & 0,127 & 0,157 \\
+\texttt{ult12} (meses con fuego en el último año) & 0,086 & 0,104 \\
+\texttt{mes\_cos} (mes del año) & 0,042 & 0,047 \\
+\texttt{lat} (latitud) & 0,026 & 0,032 \\
+\texttt{vec\_rec1} (fuego en las celdas vecinas) & 0,025 & 0,009 \\
+\texttt{frp\_prev} (potencia del fuego) & 0,013 & 0,014 \\
+\texttt{rec1} (fuego en el último mes conocido) & 0,007 & 0,000 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Predicción en el Sistema}
+
+Cada corrida guarda la probabilidad de las 9.373 celdas para los tres meses siguientes
+y asigna cada celda a su municipio, usando los polígonos de geoBoundaries
+\parencite{geoboundaries2023} cruzados con los códigos de la DIVIPOLA del DANE
+\parencite{divipola2026}. La corrida del 1 de noviembre de 2026 predijo noviembre y
+diciembre de 2026 y enero de 2027. El número de celdas con probabilidad de al menos
+50~\% sube de 219 en noviembre a 526 en diciembre y a 1.131 en enero, a medida que se
+acerca la temporada seca. La Figura~\ref{fig:mapa} muestra la capa de predicción para
+enero en la aplicación web: el riesgo se concentra en la Orinoquía (Meta, Vichada y
+Casanare) y en la región Caribe.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{evidencias/i2-mapa-prediccion-enero.png}
+\caption{Capa de zonas de recurrencia para enero de 2027 en el Mapa Interactivo}\label{fig:mapa}
+\end{figure}
+
+El modelo se reentrena solo el segundo día de cada mes con todos los meses observados.
+La corrida completa tarda unos seis minutos y usa como máximo 1,2~GB de memoria.
+
+% ---------------------------------------------------------------
+\section{Validación con Incendios Reportados}
+
+La validación anterior compara el modelo con lo mismo que aprende: las detecciones
+satelitales. Para saber si sus zonas de riesgo corresponden a incendios reales, se comparó
+con los incendios forestales reportados a la UNGRD entre 2019 y 2024 \parencite{ungrd2023},
+unos 18 mil registros con fecha y municipio.
+
+\subsection{Método}
+
+Se repitió el entrenamiento con los meses de 2020 a 2022 y se predijeron los 24 meses de 2023
+y 2024 con la misma estrategia de un modelo por horizonte, sin usar ningún dato posterior al
+límite de cada predicción. Como la UNGRD reporta por municipio, la predicción se llevó de las
+celdas a los municipios: cada municipio toma las celdas que lo tocan, y su puntaje es la
+probabilidad de que haya al menos una detección en alguna de ellas, $1 - \prod (1 - p)$. Se
+usó la intersección y no el centro de la celda porque varios municipios andinos son más
+pequeños que una celda y habrían quedado sin datos. La etiqueta es 1 si el municipio tuvo al
+menos un incendio forestal reportado ese mes. En total se evaluaron 1.120 municipios durante
+24 meses: 26.880 municipio-mes, con un 13,8~\% de casos con reporte.
+
+\subsection{Resultados}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Desempeño contra los incendios reportados a la UNGRD (2023--2024)}\label{tab:ungrd}
+\begin{tabular}{llccc}
+\hline
+\textbf{Horizonte} & \textbf{Modelo} & \textbf{AUC} & \textbf{PR-AUC} & \textbf{Precisión 5~\%} \\
+\hline
+1 mes & Recurrencia estacional & 0,680 & 0,234 & 0,297 \\
+ & \textbf{Gradient boosting} & \textbf{0,687} & \textbf{0,252} & \textbf{0,325} \\
+2 meses & Recurrencia estacional & 0,680 & 0,234 & 0,297 \\
+ & \textbf{Gradient boosting} & \textbf{0,686} & \textbf{0,249} & \textbf{0,319} \\
+3 meses & Recurrencia estacional & 0,680 & 0,234 & 0,297 \\
+ & \textbf{Gradient boosting} & \textbf{0,686} & \textbf{0,250} & \textbf{0,325} \\
+\hline
+\end{tabular}
+\end{table}
+
+Contra los incendios reportados el poder predictivo es moderado: el AUC baja de cerca de
+0,89, cuando se compara con las detecciones satelitales, a 0,69. Aun así, el modelo sirve
+para priorizar. En el 5~\% de municipio-mes que marca como más riesgosos, el 32~\% tuvo un
+incendio reportado, 2,4 veces más que el promedio.
+
+La concordancia entre las dos fuentes explica la diferencia. De los municipio-mes con un
+incendio reportado a la UNGRD, el 82~\% tuvo también una detección satelital ese mismo mes:
+el satélite ve casi todo lo que se reporta. En cambio, de los municipio-mes con detección,
+solo el 20~\% tuvo un reporte. La mayoría de lo que ve el satélite no llega a la UNGRD, ya sea
+porque son quemas agrícolas o porque son incendios que nadie reportó. El modelo aprende
+a anticipar las detecciones y por eso acierta mucho más con ellas que con los reportes.
+
+Para descartar que el resultado se deba a municipios que nunca reportan, se repitió el
+cálculo solo con los 805 municipios que reportaron al menos un incendio entre 2019 y 2022. El
+AUC fue de 0,671, prácticamente igual, así que la diferencia no viene de ese sesgo.
+
+% ---------------------------------------------------------------
+\section{Limitaciones}
+
+La principal limitación es la etiqueta: una detección satelital no es un incendio
+forestal confirmado, y en las zonas agrícolas el modelo aprende sobre todo el
+calendario de quemas. La validación contra los incendios reportados a la UNGRD
+confirma que el modelo prioriza bien, pero con un poder predictivo moderado frente a los
+incendios en terreno. La segunda es que el modelo no conoce el
+clima del año en curso: en un año más seco o más lluvioso que el promedio seguirá
+prediciendo según el historial. La tercera es la resolución: una celda de 11
+kilómetros sirve para priorizar regiones, no para ubicar un incendio en el terreno.
+Por último, los polígonos de los municipios son simplificados, y alrededor del 1~\% de
+las celdas, todas en la costa, quedan sin municipio asignado.
+
+% ---------------------------------------------------------------
+\clearpage
+\printbibliography[title={Referencias}]
+
+\end{document}

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>agente_casa</name>
+  <version>0.1.0</version>
+  <description>Agente LLM (Groq) que detecta a qué lugar de la casa va el usuario y lo publica al ESP32-CAM</description>
+  <maintainer email="foxy200442@gmail.com">José Andrés</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

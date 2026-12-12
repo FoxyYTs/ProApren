@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miniaturas JADG</title>
+<style>
+  :root {
+    --bg: #f5f6fa; --panel: #ffffff; --text: #1d2130; --muted: #6b7185; --border: #e1e4ee;
+    --accent: #ff9900; --accent-text: #1d2130; --info: #2f6fde; --ok: #1f9d55; --warn: #c27c0e; --err: #d64545;
+    --shadow: 0 1px 3px rgba(20, 25, 40, .08), 0 4px 16px rgba(20, 25, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151d; --panel: #1b1f2a; --text: #e8eaf2; --muted: #9aa1b5; --border: #2c3243;
+      --info: #6d9bff; --ok: #43c47c; --warn: #f0b24a; --err: #ff6b6b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  a { color: var(--info); }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { background: #232f3e; color: #fff; padding: 14px 16px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { display: flex; align-items: center; gap: 12px; padding: 0; }
+  header h1 { font-size: 1.15rem; margin: 0; flex: 1; }
+  header h1 small { display: block; font-weight: 400; color: #c7cbd6; font-size: .8rem; }
+  .api-status { font-size: .8rem; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #888; }
+  .dot.ok { background: #43c47c; } .dot.err { background: #ff6b6b; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 7px 12px; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button.icon { background: transparent; color: #fff; border-color: #4a5568; }
+  main.wrap { padding-top: 20px; padding-bottom: 40px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+
+  #drop { padding: 28px 16px; text-align: center; border: 2px dashed var(--border); cursor: pointer; transition: .15s; }
+  #drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #drop strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  #drop p { margin: 0; color: var(--muted); font-size: .9rem; }
+  #uploads { margin-top: 10px; display: grid; gap: 8px; }
+  .up { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; }
+  .up img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  .up .name { font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--info); transition: width .2s; }
+  .up .st { font-size: .8rem; color: var(--muted); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+  .stat { padding: 12px 14px; }
+  .stat b { display: block; font-size: 1.5rem; }
+  .stat span { color: var(--muted); font-size: .82rem; }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .toolbar h2 { font-size: 1.05rem; margin: 0; flex: 1; }
+  .toolbar select, .toolbar input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .item { overflow: hidden; cursor: pointer; transition: transform .12s; }
+  .item:hover { transform: translateY(-2px); }
+  .thumb { height: 160px; overflow: hidden; display: grid; place-items: center; background: repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+  .thumb img { max-width: 100%; max-height: 160px; object-fit: contain; }
+  .item .meta { padding: 8px 10px; font-size: .8rem; }
+  .item .meta .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; color: #fff; letter-spacing: .02em; }
+  .b-COMPLETADO { background: var(--ok); } .b-ERROR { background: var(--err); }
+  .b-PROCESANDO, .b-EN_COLA { background: var(--info); } .b-SUBIDA, .b-PENDIENTE { background: var(--warn); }
+  .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--info); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+
+  details.log { margin-top: 24px; }
+  details.log summary { padding: 12px 14px; cursor: pointer; font-weight: 600; }
+  #logList { max-height: 320px; overflow: auto; border-top: 1px solid var(--border); font-size: .8rem; }
+  .logrow { padding: 8px 14px; border-bottom: 1px solid var(--border); }
+  .logrow pre { margin: 4px 0 0; white-space: pre-wrap; word-break: break-all; color: var(--muted); font-size: .75rem; }
+
+  #toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 50; width: min(360px, calc(100vw - 32px)); }
+  .toast { padding: 10px 12px; border-left: 4px solid var(--info); animation: in .2s; font-size: .85rem; }
+  .toast.ok { border-left-color: var(--ok); } .toast.err { border-left-color: var(--err); } .toast.warn { border-left-color: var(--warn); }
+  .toast b { display: block; margin-bottom: 2px; }
+  .toast .body { color: var(--muted); font-size: .78rem; word-break: break-word; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+  dialog { border: none; border-radius: 14px; padding: 0; width: min(900px, calc(100vw - 32px)); background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+  dialog::backdrop { background: rgba(10, 12, 20, .6); }
+  .dlg-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .dlg-head h3 { margin: 0; font-size: 1rem; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .dlg-body { padding: 16px; display: grid; gap: 16px; }
+  .compare { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  .compare figure { margin: 0; }
+  .compare .thumb { height: 260px; border-radius: 8px; }
+  .compare .thumb img { max-height: 260px; }
+  .compare figcaption { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 16px; font-size: .85rem; }
+  .kv div span { display: block; color: var(--muted); font-size: .75rem; }
+  .kv div { overflow-wrap: anywhere; }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+  .timeline li { padding: 0 0 12px 14px; position: relative; font-size: .85rem; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--info); }
+  .timeline li.ok::before { background: var(--ok); } .timeline li.err::before { background: var(--err); }
+  .timeline small { color: var(--muted); }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .compare { grid-template-columns: 1fr; }
+    #gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .thumb { height: 130px; } .thumb img { max-height: 130px; }
+    header h1 small { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Generador de miniaturas<small>S3 → Lambda → ECS Fargate → S3 · Computación en la Nube</small></h1>
+    <div class="api-status"><span class="dot" id="apiDot"></span><span id="apiTxt">Conectando…</span></div>
+    <button class="icon" id="cfgBtn" title="Configurar URL de la API">⚙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="drop" tabindex="0" role="button" aria-label="Subir imágenes">
+    <strong>Arrastra tus imágenes aquí o haz clic para elegirlas</strong>
+    <p>JPG, PNG, WEBP, GIF o BMP · máximo 10 MB cada una · se genera una miniatura de 200 px</p>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple hidden>
+  </section>
+  <div id="uploads"></div>
+
+  <section class="stats">
+    <div class="card stat"><b id="sTotal">0</b><span>Imágenes</span></div>
+    <div class="card stat"><b id="sOk" style="color:var(--ok)">0</b><span>Miniaturas listas</span></div>
+    <div class="card stat"><b id="sProc" style="color:var(--info)">0</b><span>En proceso</span></div>
+    <div class="card stat"><b id="sErr" style="color:var(--err)">0</b><span>Con error</span></div>
+  </section>
+
+  <div class="toolbar">
+    <h2>Galería</h2>
+    <input type="search" id="search" placeholder="Buscar por nombre…">
+    <select id="filter">
+      <option value="">Todos los estados</option>
+      <option value="COMPLETADO">Completadas</option>
+      <option value="proceso">En proceso</option>
+      <option value="ERROR">Con error</option>
+    </select>
+    <button id="refresh">Actualizar</button>
+  </div>
+  <section id="gallery"></section>
+
+  <details class="card log" id="logBox">
+    <summary>Registro de actividad (<span id="logCount">0</span>)</summary>
+    <div style="padding:8px 14px; display:flex; gap:8px; border-top:1px solid var(--border)">
+      <button id="logExport">Descargar registro (JSON)</button>
+      <button id="logClear">Limpiar</button>
+    </div>
+    <div id="logList"></div>
+  </details>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <div class="dlg-head"><span id="dBadge"></span><h3 id="dTitle"></h3><button id="dClose">Cerrar</button></div>
+  <div class="dlg-body">
+    <div class="compare">
+      <figure><div class="thumb" id="dOrig"></div><figcaption id="dOrigCap">Original</figcaption></figure>
+      <figure><div class="thumb" id="dMini"></div><figcaption id="dMiniCap">Miniatura</figcaption></figure>
+    </div>
+    <div class="kv" id="dKv"></div>
+    <div><h4 style="margin:0 0 10px">Historial del registro</h4><ul class="timeline" id="dTimeline"></ul></div>
+  </div>
+</dialog>
+
+<script>
+// URL de la Function URL de jadg-thumbs-api (se puede cambiar con ⚙ sin volver a subir la página)
+const DEFAULT_API = 'https://6l6hbde742belshbabwdb2uoli0ehmvz.lambda-url.us-east-1.on.aws';
+const TIPOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp'];
+const MAX_MB = 10;
+const EN_PROCESO = ['PENDIENTE', 'SUBIDA', 'EN_COLA', 'PROCESANDO'];
+const ETIQUETAS = { PENDIENTE: 'Subiendo', SUBIDA: 'Recibida', EN_COLA: 'En cola', PROCESANDO: 'Procesando', COMPLETADO: 'Lista', ERROR: 'Error' };
+
+const store = {
+  get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let API = store.get('jadg-thumbs-api', DEFAULT_API).replace(/\/$/, '');
+let imagenes = [];
+let estadosPrevios = null;
+let pollTimer = null;
+let abierto = null;
+let actividad = [];
+try { actividad = JSON.parse(store.get('jadg-thumbs-log', '[]')); } catch { actividad = []; }
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const kb = (b) => b == null ? '—' : b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1048576).toFixed(2)} MB`;
+const hora = (ts) => ts ? new Date(ts).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'medium' }) : '—';
+
+// ---------- Avisos: cada uno lleva en su body el contenido del registro y queda en el log ----------
+function aviso(titulo, registro, tipo = 'info') {
+  const detalle = typeof registro === 'string' ? registro : (registro?.detalle || registro?.error || '');
+  const entrada = { ts: new Date().toISOString(), tipo, titulo, registro };
+  actividad.unshift(entrada);
+  actividad = actividad.slice(0, 300);
+  store.set('jadg-thumbs-log', JSON.stringify(actividad));
+  pintarLog();
+
+  const t = document.createElement('div');
+  t.className = `card toast ${tipo}`;
+  t.innerHTML = `<b>${esc(titulo)}</b><div class="body">${esc(detalle)}${registro?.id ? `<br><small>${esc(registro.id)}</small>` : ''}</div>`;
+  $('toasts').prepend(t);
+  setTimeout(() => t.remove(), tipo === 'err' ? 9000 : 5000);
+}
+
+function pintarLog() {
+  $('logCount').textContent = actividad.length;
+  $('logList').innerHTML = actividad.map((a) => `
+    <div class="logrow"><b>${esc(a.titulo)}</b> · <small>${hora(a.ts)}</small>
+    <pre>${esc(typeof a.registro === 'string' ? a.registro : JSON.stringify(a.registro, null, 1))}</pre></div>`).join('')
+    || '<div class="logrow">Sin actividad todavía.</div>';
+}
+
+// ---------- API ----------
+async function api(ruta, opts = {}) {
+  const r = await fetch(API + ruta, { ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(body.error || `HTTP ${r.status}`), { body });
+  return body;
+}
+
+async function salud() {
+  try {
+    await api('/salud');
+    $('apiDot').className = 'dot ok'; $('apiTxt').textContent = 'API en línea';
+    return true;
+  } catch (e) {
+    $('apiDot').className = 'dot err'; $('apiTxt').textContent = 'API sin conexión';
+    return false;
+  }
+}
+
+// ---------- Subida ----------
+function subirArchivos(files) {
+  for (const f of files) {
+    if (!TIPOS.includes(f.type)) { aviso('Archivo rechazado', `${f.name}: formato ${f.type || 'desconocido'} no permitido`, 'err'); continue; }
+    if (f.size > MAX_MB * 1048576) { aviso('Archivo rechazado', `${f.name}: pesa ${kb(f.size)}, el máximo es ${MAX_MB} MB`, 'err'); continue; }
+    subir(f);
+  }
+}
+
+async function subir(file) {
+  const row = document.createElement('div');
+  row.className = 'card up';
+  row.innerHTML = `<img alt=""><div><div class="name">${esc(file.name)} · ${kb(file.size)}</div><div class="bar"><i></i></div></div><span class="st">Preparando…</span>`;
+  row.querySelector('img').src = URL.createObjectURL(file);
+  $('uploads').prepend(row);
+  const st = row.querySelector('.st'), bar = row.querySelector('.bar i');
+
+  try {
+    const r = await api('/subidas', { method: 'POST', body: JSON.stringify({ nombre: file.name, tipo: file.type, tamano: file.size }) });
+    aviso('Subida autorizada', r.registro);
+    st.textContent = 'Subiendo…';
+
+    const form = new FormData();
+    Object.entries(r.upload.fields).forEach(([k, v]) => form.append(k, v));
+    form.append('file', file);  // debe ir de último en un POST a S3
+    await new Promise((ok, fail) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', r.upload.url);
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) bar.style.width = `${(e.loaded / e.total) * 100}%`; };
+      xhr.onload = () => (xhr.status < 300 ? ok() : fail(new Error(`S3 respondió ${xhr.status}: ${xhr.responseText.match(/<Message>(.*)<\/Message>/)?.[1] || ''}`)));
+      xhr.onerror = () => fail(new Error('Error de red al subir a S3 (¿CORS del bucket?)'));
+      xhr.send(form);
+    });
+    bar.style.width = '100%'; bar.style.background = 'var(--ok)';
+    st.textContent = 'Subida ✓';
+    aviso('Imagen subida a S3', { id: r.id, detalle: `${file.name} (${kb(file.size)}) guardada; S3 notificará a la Lambda` }, 'ok');
+    setTimeout(() => row.remove(), 4000);
+    cargar();
+  } catch (e) {
+    bar.style.background = 'var(--err)'; bar.style.width = '100%';
+    st.textContent = 'Falló';
+    aviso('Error al subir', e.body || e.message, 'err');
+  }
+}
+
+// ---------- Galería ----------
+async function cargar() {
+  clearTimeout(pollTimer);
+  try {
+    const r = await api('/imagenes');
+    imagenes = r.imagenes;
+    detectarCambios();
+    pintar();
+    if (abierto) { const i = imagenes.find((x) => x.id === abierto); if (i) abrir(i); }
+    $('apiDot').className = 'dot ok'; $('apiTxt').textContent = 'API en línea';
+  } catch (e) {
+    $('apiDot').className = 'dot err'; $('apiTxt').textContent = 'API sin conexión';
+  }
+  // Mientras haya imágenes en proceso se consulta cada 3 s; si no, cada 20 s
+  const activos = imagenes.some((i) => EN_PROCESO.includes(i.estado) && Date.now() - new Date(i.actualizado) < 10 * 60000);
+  pollTimer = setTimeout(cargar, activos ? 3000 : 20000);
+}
+
+function detectarCambios() {
+  const actuales = Object.fromEntries(imagenes.map((i) => [i.id, i.estado]));
+  if (estadosPrevios) {
+    for (const i of imagenes) {
+      const antes = estadosPrevios[i.id];
+      if (antes === i.estado) continue;
+      const ultimo = (i.eventos || []).at(-1) || {};
+      const tipo = i.estado === 'COMPLETADO' ? 'ok' : i.estado === 'ERROR' ? 'err' : 'info';
+      const nombre = i.nombre_original || i.id;
+      aviso(`${nombre}: ${ETIQUETAS[i.estado] || i.estado}`, { id: i.id, ...ultimo }, tipo);
+    }
+  }
+  estadosPrevios = actuales;
+}
+
+function pintar() {
+  const c = (f) => imagenes.filter(f).length;
+  $('sTotal').textContent = imagenes.length;
+  $('sOk').textContent = c((i) => i.estado === 'COMPLETADO');
+  $('sProc').textContent = c((i) => EN_PROCESO.includes(i.estado));
+  $('sErr').textContent = c((i) => i.estado === 'ERROR');
+
+  const q = $('search').value.trim().toLowerCase();
+  const f = $('filter').value;
+  const lista = imagenes.filter((i) =>
+    (!q || (i.nombre_original || i.id).toLowerCase().includes(q)) &&
+    (!f || (f === 'proceso' ? EN_PROCESO.includes(i.estado) : i.estado === f)));
+
+  $('gallery').innerHTML = lista.map((i) => `
+    <article class="card item" data-id="${esc(i.id)}" tabindex="0">
+      <div class="thumb">${i.url_miniatura ? `<img src="${esc(i.url_miniatura)}" alt="${esc(i.nombre_original)}" loading="lazy">`
+        : i.estado === 'ERROR' ? '<span style="font-size:2rem">⚠️</span>' : '<div class="spinner"></div>'}</div>
+      <div class="meta">
+        <div class="n" title="${esc(i.nombre_original)}">${esc(i.nombre_original || i.id)}</div>
+        <span class="badge b-${esc(i.estado)}">${esc(ETIQUETAS[i.estado] || i.estado)}</span>
+        <span style="color:var(--muted)"> ${esc(i.dimensiones_miniatura || '')}</span>
+      </div>
+    </article>`).join('')
+    || `<div class="empty card" style="grid-column:1/-1">${imagenes.length ? 'Ninguna imagen coincide con el filtro.' : 'Aún no hay imágenes. ¡Sube la primera!'}</div>`;
+}
+
+function abrir(i) {
+  abierto = i.id;
+  $('dTitle').textContent = i.nombre_original || i.id;
+  $('dBadge').innerHTML = `<span class="badge b-${esc(i.estado)}">${esc(ETIQUETAS[i.estado] || i.estado)}</span>`;
+  $('dOrig').innerHTML = `<img src="${esc(i.url_original)}" alt="Original">`;
+  $('dOrigCap').innerHTML = `Original · ${esc(i.dimensiones_original || '')} · ${kb(i.bytes_original)} · <a href="${esc(i.url_original)}" target="_blank" rel="noopener">abrir</a>`;
+  $('dMini').innerHTML = i.url_miniatura ? `<img src="${esc(i.url_miniatura)}" alt="Miniatura">`
+    : i.estado === 'ERROR' ? '⚠️' : '<div class="spinner"></div>';
+  $('dMiniCap').innerHTML = i.url_miniatura
+    ? `Miniatura · ${esc(i.dimensiones_miniatura)} · ${kb(i.bytes_miniatura)} · <a href="${esc(i.url_miniatura)}" download target="_blank" rel="noopener">descargar</a>`
+    : 'Miniatura · en proceso';
+  const reduccion = i.bytes_original && i.bytes_miniatura ? `${(100 - (i.bytes_miniatura / i.bytes_original) * 100).toFixed(1)} %` : '—';
+  const campos = [
+    ['ID (key en S3)', i.id], ['Estado', i.estado], ['Creado', hora(i.creado)], ['Actualizado', hora(i.actualizado)],
+    ['Bucket origen', i.bucket_origen], ['Bucket destino', i.bucket_destino || '—'], ['Formato original', i.formato_original || '—'],
+    ['Reducción de peso', reduccion], ['Tiempo en contenedor', i.duracion_ms != null ? `${i.duracion_ms} ms` : '—'], ['Task ECS', i.task || '—'],
+  ];
+  $('dKv').innerHTML = campos.map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('');
+  $('dTimeline').innerHTML = (i.eventos || []).map((e) => `
+    <li class="${e.estado === 'COMPLETADO' ? 'ok' : e.estado === 'ERROR' ? 'err' : ''}">
+      <b>${esc(ETIQUETAS[e.estado] || e.estado)}</b> <small>· ${esc(e.etapa)} · ${hora(e.ts)}</small><br>${esc(e.detalle)}</li>`).join('');
+  if (!$('dlg').open) $('dlg').showModal();
+}
+
+// ---------- Eventos de la UI ----------
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('file').onchange = (e) => { subirArchivos(e.target.files); e.target.value = ''; };
+['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => subirArchivos(e.dataTransfer.files));
+document.addEventListener('paste', (e) => { const f = [...e.clipboardData.files]; if (f.length) subirArchivos(f); });
+
+$('gallery').onclick = (e) => { const el = e.target.closest('.item'); if (el) abrir(imagenes.find((i) => i.id === el.dataset.id)); };
+$('gallery').onkeydown = (e) => { if (e.key === 'Enter') $('gallery').onclick(e); };
+$('dClose').onclick = () => $('dlg').close();
+$('dlg').onclose = () => { abierto = null; };
+$('dlg').onclick = (e) => { if (e.target === $('dlg')) $('dlg').close(); };
+$('search').oninput = pintar;
+$('filter').onchange = pintar;
+$('refresh').onclick = cargar;
+$('logExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(actividad, null, 2)], { type: 'application/json' }));
+  a.download = `registro-miniaturas-${new Date().toISOString().slice(0, 19)}.json`;
+  a.click();
+};
+$('logClear').onclick = () => { actividad = []; store.set('jadg-thumbs-log', '[]'); pintarLog(); };
+$('cfgBtn').onclick = async () => {
+  const u = prompt('URL de la API (Function URL de jadg-thumbs-api):', API);
+  if (!u) return;
+  API = u.trim().replace(/\/$/, '');
+  store.set('jadg-thumbs-api', API);
+  aviso('API configurada', API);
+  if (await salud()) cargar();
+};
+
+pintarLog();
+salud().then((ok) => { if (ok) cargar(); else aviso('Sin conexión con la API', `No responde ${API}/salud — revisa la URL con ⚙`, 'err'); });
+</script>
+</body>
+</html>

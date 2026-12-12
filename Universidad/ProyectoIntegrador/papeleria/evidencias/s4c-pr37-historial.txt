@@ -1,0 +1,4 @@
+PR #37 I4 · Motor de alertas y notificaciones por Telegram [OPEN] https://github.com/FoxyYTs/Vigia/pull/37
+  cee6f4b feat(alertas): motor de alertas y notificaciones por Telegram (I4)
+  09a9555 fix(alertas): no publicar el pin del ciudadano ni borrar datos reales…
+PR #38 Tests de la sesión, la guarda del panel y FocosProvider (#32) [OPEN] https://github.com/FoxyYTs/Vigia/pull/38

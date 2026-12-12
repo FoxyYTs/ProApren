@@ -1,0 +1,106 @@
+{
+ "entrenamiento": "2020-01..2022-12",
+ "evaluacion": "2023-01..2024-12",
+ "municipios": 1120,
+ "municipios_que_reportan": 805,
+ "horizontes": {
+  "1": {
+   "todos": {
+    "municipio_mes": 26880,
+    "prevalencia_ungrd": 0.1379,
+    "gradient_boosting": {
+     "auc": 0.6871,
+     "pr_auc": 0.2517,
+     "precision_top5": 0.3251
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6802,
+     "pr_auc": 0.2343,
+     "precision_top5": 0.2969
+    }
+   },
+   "solo_municipios_que_reportan": {
+    "municipio_mes": 19296,
+    "prevalencia_ungrd": 0.1708,
+    "gradient_boosting": {
+     "auc": 0.6711,
+     "pr_auc": 0.2902,
+     "precision_top5": 0.3859
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6643,
+     "pr_auc": 0.2708,
+     "precision_top5": 0.362
+    }
+   }
+  },
+  "2": {
+   "todos": {
+    "municipio_mes": 26880,
+    "prevalencia_ungrd": 0.1379,
+    "gradient_boosting": {
+     "auc": 0.686,
+     "pr_auc": 0.2487,
+     "precision_top5": 0.3185
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6802,
+     "pr_auc": 0.2343,
+     "precision_top5": 0.2969
+    }
+   },
+   "solo_municipios_que_reportan": {
+    "municipio_mes": 19296,
+    "prevalencia_ungrd": 0.1708,
+    "gradient_boosting": {
+     "auc": 0.6697,
+     "pr_auc": 0.2865,
+     "precision_top5": 0.3745
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6643,
+     "pr_auc": 0.2708,
+     "precision_top5": 0.362
+    }
+   }
+  },
+  "3": {
+   "todos": {
+    "municipio_mes": 26880,
+    "prevalencia_ungrd": 0.1379,
+    "gradient_boosting": {
+     "auc": 0.686,
+     "pr_auc": 0.25,
+     "precision_top5": 0.3251
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6802,
+     "pr_auc": 0.2343,
+     "precision_top5": 0.2969
+    }
+   },
+   "solo_municipios_que_reportan": {
+    "municipio_mes": 19296,
+    "prevalencia_ungrd": 0.1708,
+    "gradient_boosting": {
+     "auc": 0.6702,
+     "pr_auc": 0.2886,
+     "precision_top5": 0.3734
+    },
+    "recurrencia_estacional": {
+     "auc": 0.6643,
+     "pr_auc": 0.2708,
+     "precision_top5": 0.362
+    }
+   }
+  }
+ },
+ "concordancia_firms_ungrd": {
+  "firms_y_ungrd": 3042,
+  "solo_firms": 12021,
+  "solo_ungrd": 665,
+  "ninguno": 11152,
+  "ungrd_con_deteccion": 0.8206,
+  "firms_con_reporte": 0.202
+ }
+}

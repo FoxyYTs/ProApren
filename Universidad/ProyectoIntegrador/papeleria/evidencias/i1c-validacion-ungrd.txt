@@ -1,0 +1,22 @@
+Entrenamiento 2020-01..2022-12, evaluación 2023-01..2024-12: 1120 municipios (805 reportaron antes).
+Horizonte 1 · todos (26880 municipio-mes, prevalencia 0.1379):
+  gradient boosting       {'auc': 0.6871, 'pr_auc': 0.2517, 'precision_top5': 0.3251}
+  recurrencia estacional  {'auc': 0.6802, 'pr_auc': 0.2343, 'precision_top5': 0.2969}
+Horizonte 1 · solo_municipios_que_reportan (19296 municipio-mes, prevalencia 0.1708):
+  gradient boosting       {'auc': 0.6711, 'pr_auc': 0.2902, 'precision_top5': 0.3859}
+  recurrencia estacional  {'auc': 0.6643, 'pr_auc': 0.2708, 'precision_top5': 0.362}
+Horizonte 2 · todos (26880 municipio-mes, prevalencia 0.1379):
+  gradient boosting       {'auc': 0.686, 'pr_auc': 0.2487, 'precision_top5': 0.3185}
+  recurrencia estacional  {'auc': 0.6802, 'pr_auc': 0.2343, 'precision_top5': 0.2969}
+Horizonte 2 · solo_municipios_que_reportan (19296 municipio-mes, prevalencia 0.1708):
+  gradient boosting       {'auc': 0.6697, 'pr_auc': 0.2865, 'precision_top5': 0.3745}
+  recurrencia estacional  {'auc': 0.6643, 'pr_auc': 0.2708, 'precision_top5': 0.362}
+Horizonte 3 · todos (26880 municipio-mes, prevalencia 0.1379):
+  gradient boosting       {'auc': 0.686, 'pr_auc': 0.25, 'precision_top5': 0.3251}
+  recurrencia estacional  {'auc': 0.6802, 'pr_auc': 0.2343, 'precision_top5': 0.2969}
+Horizonte 3 · solo_municipios_que_reportan (19296 municipio-mes, prevalencia 0.1708):
+  gradient boosting       {'auc': 0.6702, 'pr_auc': 0.2886, 'precision_top5': 0.3734}
+  recurrencia estacional  {'auc': 0.6643, 'pr_auc': 0.2708, 'precision_top5': 0.362}
+Concordancia FIRMS ↔ UNGRD: {'firms_y_ungrd': 3042, 'solo_firms': 12021, 'solo_ungrd': 665, 'ninguno': 11152, 'ungrd_con_deteccion': 0.8206, 'firms_con_reporte': 0.202}
+Guardado en /e/i1c-validacion-ungrd.json
+Tiempo: 166 s  Memoria máx: 1103 MB

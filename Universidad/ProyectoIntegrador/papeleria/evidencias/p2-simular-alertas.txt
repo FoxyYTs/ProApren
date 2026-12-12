@@ -1,0 +1,23 @@
+1. Detección satelital (foco en Santa Fe de Antioquia)
+   → Alerta #5221 (deteccion_satelital)
+2. Coincidencia geográfica (reporte a ~1 km del foco)
+   → Alerta #5222 (coincidencia_geografica)
+3. Acumulación (3 ciudadanos distintos en San Jerónimo)
+   reporte de demo_sim_ciudadano1: sin alerta todavía
+   reporte de demo_sim_ciudadano2: sin alerta todavía
+   reporte de demo_sim_ciudadano3: Alerta #5223 (acumulacion_reportes)
+4. Validación manual (un administrador valida un reporte en Sopetrán)
+   → Alerta #5224 (validacion_manual)
+Listo. Para borrar: simular_alertas --limpiar
+     tipo_disparador     |       municipio       |      canal       | estado  
+-------------------------+-----------------------+------------------+---------
+ deteccion_satelital     | Santa Fé de Antioquia | telegram_privado | fallido
+ coincidencia_geografica | Santa Fé de Antioquia | telegram_publico | fallido
+ coincidencia_geografica | Santa Fé de Antioquia | telegram_privado | fallido
+ acumulacion_reportes    | San Jerónimo          | telegram_privado | fallido
+ acumulacion_reportes    | San Jerónimo          | telegram_interno | fallido
+ validacion_manual       | Sopetrán              | telegram_publico | fallido
+ validacion_manual       | Sopetrán              | telegram_privado | fallido
+(7 rows)
+
+Borrado: 16 objetos de alertas, 5 de reportes, 1 de focos, 4 de usuarios.

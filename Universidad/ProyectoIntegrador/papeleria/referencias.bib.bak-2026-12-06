@@ -1,0 +1,201 @@
+@online{noticentro2026,
+  author       = {{Noticentro Colombia}},
+  title        = {Agosto concentra el 81{,}7\,\% de las hectáreas afectadas
+                  por incendios en {Cundinamarca} durante 2026},
+  year         = {2026},
+  month        = aug,
+  day          = {24},
+  url          = {https://www.noticentrocolombia.com/2026/08/24/agosto-concentra-el-817-de-las-hectareas-afectadas-por-incendios-en-cundinamarca-durante-2026/titulares/22596/}
+}
+
+@online{infobae2026terremoto,
+  author       = {{Infobae}},
+  title        = {Temblor de 7{,}4 en {Colombia} el 10 de agosto:
+                  289 fallecidos, 4.187 heridos y 143 desaparecidos},
+  year         = {2026},
+  month        = aug,
+  day          = {14},
+  url          = {https://www.infobae.com/colombia/2026/08/14/temblor-de-74-en-colombia-el-10-de-agosto-se-actualizo-el-numero-de-fallecidos-en-todo-el-pais/}
+}
+
+@online{infobae2026incendios,
+  author       = {{Infobae}},
+  title        = {Incendios en {Colombia}: autoridades confirmaron 14 focos
+                  activos y otros 10 ya fueron controlados},
+  year         = {2026},
+  month        = aug,
+  day          = {21},
+  url          = {https://www.infobae.com/colombia/2026/08/21/incendios-en-tolima-en-vivo-hay-mas-de-22-conflagraciones-incluyendo-a-melgar/}
+}
+
+@online{caracol2026,
+  author       = {{Noticias Caracol}},
+  title        = {13 incendios forestales siguen activos en {Colombia}:
+                  {MinAmbiente} suspende quemas controladas},
+  year         = {2026},
+  month        = aug,
+  url          = {https://www.noticiascaracol.com/colombia/13-incendios-forestales-siguen-activos-en-colombia-minambiente-suspende-quemas-controladas-rg10}
+}
+
+@online{infobae2026balance,
+  author       = {{Infobae}},
+  title        = {Colombia enfrenta 15 incendios forestales activos, nueve en
+                  {Tolima}; {Cali} reportó más de 70 hectáreas quemadas y dos
+                  bomberos lesionados},
+  year         = {2026},
+  month        = sep,
+  day          = {19},
+  url          = {https://www.infobae.com/colombia/2026/09/19/colombia-enfrenta-15-incendios-forestales-activos-nueve-en-tolima-cali-reporto-mas-de-70-hectareas-quemadas-y-dos-bomberos-lesionados/}
+}
+
+@online{noticentro2026sep,
+  author       = {{Noticentro Colombia}},
+  title        = {828 incendios forestales han afectado cerca de 3.140
+                  hectáreas en {Cundinamarca} durante 2026},
+  year         = {2026},
+  month        = sep,
+  day          = {15},
+  url          = {https://www.noticentrocolombia.com/2026/09/15/828-incendios-forestales-han-afectado-cerca-de-3-140-hectareas-en-cundinamarca-durante-2026-2/titulares/22849/}
+}
+
+@online{infobae2026villadeleyva,
+  author       = {{Infobae}},
+  title        = {Voraz incendio forestal afecta los cerros de {Villa de
+                  Leyva}: autoridades piden apoyo para contener las llamas},
+  year         = {2026},
+  month        = sep,
+  day          = {20},
+  url          = {https://www.infobae.com/colombia/2026/09/20/voraz-incendio-forestal-afecta-los-cerros-de-villa-de-leyva-autoridades-piden-apoyo-para-contener-las-llamas/}
+}
+
+@online{onu2015,
+  author       = {{Organización de las Naciones Unidas}},
+  title        = {Objetivos de Desarrollo Sostenible},
+  year         = {2015},
+  url          = {https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/},
+  urldate      = {2026-08-26}
+}
+
+@online{espectador2026deforestacion,
+  author       = {{El Espectador}},
+  title        = {Creció la deforestación en {Colombia}: en 2025 el país
+                  perdió 119.000 hectáreas},
+  year         = {2026},
+  month        = jul,
+  day          = {31},
+  url          = {https://www.elespectador.com/ambiente/amazonas/crecio-la-deforestacion-en-colombia-en-2025-el-pais-perdio-119000-hectareas/}
+}
+
+@online{firms2026mapkey,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {{FIRMS} {API}: Request a {MAP\_KEY}},
+  url          = {https://firms.modaps.eosdis.nasa.gov/api/map_key/},
+  urldate      = {2026-09-30}
+}
+
+@online{inpe2026dados,
+  author       = {{Instituto Nacional de Pesquisas Espaciais}},
+  title        = {Dados abertos: Programa Queimadas},
+  url          = {https://data.inpe.br/queimadas/dados-abertos/},
+  urldate      = {2026-09-30}
+}
+
+@online{ideam2026geovisor,
+  author       = {{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+  title        = {{ABC} del geovisor de datos y estadísticas del monitoreo de
+                  bosques del {Ideam}},
+  url          = {https://ideam.gov.co/sala-de-prensa/noticia/abc-del-geovisor-de-datos-y-estadisticas-del-monitoreo-de-bosques-del-ideam},
+  urldate      = {2026-09-30}
+}
+
+@online{datosgov2026,
+  author       = {{Ministerio de Tecnologías de la Información y las Comunicaciones}},
+  title        = {Portal de datos abiertos del {Estado} colombiano},
+  url          = {https://www.datos.gov.co/},
+  urldate      = {2026-09-30}
+}
+
+@online{ley1523,
+  author       = {{Congreso de la República de Colombia}},
+  title        = {Ley 1523 de 2012: Por la cual se adopta la política nacional
+                  de gestión del riesgo de desastres y se establece el
+                  {Sistema Nacional de Gestión del Riesgo de Desastres}},
+  year         = {2012},
+  month        = apr,
+  day          = {24},
+  url          = {http://www.secretariasenado.gov.co/senado/basedoc/ley_1523_2012.html}
+}
+
+@manual{iso25010,
+  author       = {{International Organization for Standardization}},
+  title        = {{ISO/IEC} 25010:2023. {Systems} and software engineering — {Systems} and
+                  software {Quality} {Requirements} and {Evaluation} ({SQuaRE}) — {Product}
+                  quality model},
+  year         = {2023},
+  organization = {ISO},
+  url          = {https://www.iso.org/standard/78176.html}
+}
+
+@manual{iso29119-3,
+  author       = {{International Organization for Standardization}},
+  title        = {{ISO/IEC/IEEE} 29119-3:2021. {Software} and systems engineering —
+                  {Software} testing — {Part} 3: {Test} documentation},
+  year         = {2021},
+  organization = {ISO},
+  url          = {https://www.iso.org/standard/79429.html}
+}
+
+@article{pedregosa2011,
+  author       = {Pedregosa, Fabian and Varoquaux, Gaël and Gramfort, Alexandre and
+                  Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and
+                  Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and
+                  Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and
+                  Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and
+                  Duchesnay, Édouard},
+  title        = {Scikit-learn: Machine Learning in {Python}},
+  journaltitle = {Journal of Machine Learning Research},
+  volume       = {12},
+  pages        = {2825--2830},
+  year         = {2011}
+}
+
+@online{geoboundaries2023,
+  author       = {{William \& Mary geoLab}},
+  title        = {{geoBoundaries}: Colombia, nivel administrativo 2 ({gbOpen})},
+  year         = {2023},
+  url          = {https://www.geoboundaries.org/api/current/gbOpen/COL/ADM2/},
+  urldate      = {2026-11-01}
+}
+
+@online{divipola2026,
+  author       = {{Departamento Administrativo Nacional de Estadística}},
+  title        = {{DIVIPOLA}: Códigos de municipios},
+  year         = {2026},
+  url          = {https://www.datos.gov.co/resource/gdxc-w37w.json},
+  urldate      = {2026-11-01}
+}
+
+@online{ungrd2023,
+  author       = {{Unidad Nacional para la Gestión del Riesgo de Desastres}},
+  title        = {Emergencias {UNGRD} 2019--2022 y 2023--2024},
+  year         = {2025},
+  url          = {https://www.datos.gov.co/resource/rgre-6ak4.json},
+  urldate      = {2026-11-01},
+  note         = {Conjuntos wwkg-r6te y rgre-6ak4 en Datos Abiertos Colombia}
+}
+
+@online{ideam2026cambio,
+  author       = {{Instituto de Hidrología, Meteorología y Estudios Ambientales}},
+  title        = {Cambio en la superficie cubierta por bosque natural: capas 2018--2025},
+  year         = {2026},
+  url          = {https://bart.ideam.gov.co/smbyc/},
+  urldate      = {2026-11-01},
+  note         = {Sistema de Monitoreo de Bosques y Carbono (SMByC)}
+}
+
+@online{nasa2026latencia,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {Data Latency},
+  url          = {https://www.earthdata.nasa.gov/learn/backgrounders/data-latency},
+  urldate      = {2026-11-09}
+}

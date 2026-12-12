@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\footnotesize\sffamily, >=Latex,
+  c/.style={draw, rounded corners, align=center, minimum height=1.05cm, minimum width=2.75cm, fill=white},
+  e/.style={c, fill=gray!15}, r/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}]
+\node[e] (web) at (0,0) {Navegador\\Flutter web};
+\node[e] (mov) at (0,-1.7) {Celular\\App Android};
+\node[c] (cf) at (3.7,-0.85) {Cloudflare\\Tunnel};
+\node[c] (ng) at (7.4,-0.85) {Nginx\\proxy y web};
+\node[c] (dj) at (11.1,-0.85) {Django REST\\(Gunicorn)};
+\node[c] (db) at (14.8,-0.85) {PostgreSQL\\+ PostGIS};
+\node[c] (rd) at (11.1,-3.5) {Redis\\cola y caché};
+\node[c] (wk) at (14.8,-3.5) {Celery\\worker};
+\node[c] (bt) at (7.4,-3.5) {Celery beat\\programador};
+\node[e] (fu) at (9.5,-6) {Fuentes de datos: NASA FIRMS,\\INPE, IDEAM y UNGRD};
+\node[e] (tg) at (14.8,-6) {Telegram\\y correo};
+\draw[->] (web) -- (cf); \draw[->] (mov) -- (cf); \draw[->] (cf) -- (ng);
+\draw[->] (ng) -- (dj); \draw[->] (dj) -- (db);
+\draw[->] (dj) -- node[r]{encola} (rd); \draw[->] (bt) -- (rd); \draw[->] (rd) -- (wk);
+\draw[->] (wk) -- (db); \draw[->] (wk) -- node[r, pos=.5]{descarga} (fu); \draw[->] (wk) -- node[r]{envía} (tg);
+\draw[dashed, rounded corners] (5.7,0.1) rectangle (16.45,-4.4);
+\node[anchor=south east, font=\scriptsize\sffamily] at (16.45,0.1) {Servidor con Docker Compose};
+\end{tikzpicture}

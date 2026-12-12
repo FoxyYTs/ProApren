@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,float,caption}
+\setlength{\parskip}{0.6em}
+% tabla al estilo IEEE: "TABLE I" y titulo en versalitas, arriba
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[table]{labelsep=newline,justification=centering,font=sc,labelfont=up,name=TABLE}
+\begin{document}
+\begin{center}
+{\Large\bfseries Pneumatic Levitator: Controller Comparison}\\[0.3em]
+Error vs. time (setpoint = 15 cm, 120 s per test)
+\end{center}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.76\linewidth]{error_tiempo.png}
+\caption{Error vs. time for the three defuzzification methods.}
+\end{figure}
+
+Figure 1 shows the error of the fuzzy controller over 120 s for the three defuzzification methods: centroid (blue), mean of maximum (red) and center of sums (green), with the dashed line marking zero error. All three tests start with the ball resting at the bottom of the tube, so the initial error is $-15$ cm. Within the first 3--4 s the fan lifts the ball past the setpoint, producing an overshoot of about $+15.7$ cm for the centroid and mean of maximum, but only $+6.7$ cm for the center of sums. Between 10 and 20 s the centroid and mean of maximum swing back below the setpoint ($-8$ cm and $-6.6$ cm), while the center of sums settles without a large undershoot. After about 20 s all three methods remain in steady state, oscillating within roughly $\pm 2$--3 cm of the setpoint. Overall, the center of sums performs best and the centroid performs worst.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.76\linewidth]{error_tiempo_mom_vs_centroide.png}
+\caption{Mean of maximum vs. centroid.}
+\end{figure}
+
+Figure 2 compares the mean of maximum with the centroid. Both methods have almost the same transient: they reach the setpoint at about 4 s, overshoot to nearly $+15.7$ cm between 5 and 10 s, and fall below the setpoint around 14 s. The centroid has the deeper undershoot ($-8$ cm) and converges earlier (14.4 s), whereas the mean of maximum makes a second swing to $-5.7$ cm at 19 s and converges later (19.1 s). In steady state the difference is clearer: the centroid signal is noisy, with short spikes up to $-4.7$ cm at 118 s, while the mean of maximum becomes smoother over time and stays almost flat within $\pm 0.5$ cm from 70 s onward. The mean of maximum therefore achieves a lower average error (1.83 cm vs. 2.13 cm) and a smaller oscillation.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.76\linewidth]{error_tiempo_mom_vs_centro_sumas.png}
+\caption{Mean of maximum vs. center of sums.}
+\end{figure}
+
+Figure 3 compares the mean of maximum with the center of sums. The main difference appears in the transient: the center of sums limits the overshoot to $+6.7$ cm, avoids the large undershoots of the mean of maximum ($-6.6$ cm and $-5.7$ cm), and converges first (11.2 s vs. 19.1 s). In steady state both methods stay within about $\pm 3$ cm, but they behave differently. The center of sums shows frequent short spikes and drifts to $-2.4$ cm at the end of the test, while the mean of maximum is slower but smoother, with almost no variation after 70 s. The center of sums obtains the lowest average error (1.66 cm), and the mean of maximum the lowest oscillation.
+
+\begin{table}[H]\centering
+\caption{Comparison of algorithm results}
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{Fuzzy}} & & \\
+\cmidrule(lr){2-4}
+\textbf{Metric} & \textbf{Centroid} & \textbf{Mean of max.} & \textbf{Center of sums} & \textbf{ANN} & \textbf{LR}\\
+\midrule
+Average error (cm)       & 2.13  & 1.83  & 1.66  & -- & --\\
+Maximum error (cm)       & 4.74  & 3.92  & 3.87  & -- & --\\
+Settling time (seconds)  & 14.40 & 19.08 & 11.16 & -- & --\\
+Average oscillation (cm) & 1.56  & 1.42  & 1.60  & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table I summarizes the performance of each controller using four metrics. The \textit{average error} is the mean absolute error over the whole test and shows how close the ball stayed to the setpoint overall. The \textit{maximum error} is measured after settling, because the initial error is always 15 cm, and represents the worst deviation in steady state. The \textit{settling time} is the first instant from which the error stays within $\pm 4$ cm for 5 consecutive seconds. The \textit{average oscillation} is the mean peak-to-peak amplitude between consecutive extremes after settling, ignoring changes smaller than 0.5 cm caused by sensor noise. Among the fuzzy methods, the center of sums has the best average error, maximum error and settling time, the mean of maximum has the lowest oscillation, and the centroid does not lead in any metric. The ANN and LR columns are pending until those controllers are tested under the same conditions.
+\end{document}

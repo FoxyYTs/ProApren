@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ánimo · tus Me gusta por género y mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root {
+  --ciruela: #1e1029;
+  --ciruela-2: #2b1a38;
+  --ciruela-3: #3a2649;
+  --hueso: #f3eaf7;
+  --lila: #b9a6c6;
+  --borde: #4a3559;
+  --feliz: #ffc94a;
+  --melancolica: #6c8cff;
+  --energetica: #ff5e7e;
+  --relajada: #4fd1a5;
+  --romantica: #ff8fc7;
+  --intensa: #ff7a33;
+  --nostalgica: #c7a3ff;
+  --sin: #8c7a99;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --texto: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; background: var(--ciruela); color: var(--hueso);
+  font: 400 1rem/1.55 var(--texto);
+  min-height: 100vh;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--feliz); outline-offset: 3px; border-radius: 4px; }
+.envoltura { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+[hidden] { display: none !important; }
+
+header.barra {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 0;
+}
+.marca { font: 800 1.5rem/1 var(--display); font-stretch: 85%; letter-spacing: -.01em; }
+.usuario { display: flex; align-items: center; gap: .75rem; color: var(--lila); font-size: .9rem; }
+
+.boton {
+  border: 0; border-radius: 999px; padding: .8rem 1.4rem; cursor: pointer;
+  background: var(--hueso); color: var(--ciruela); font-weight: 600;
+}
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.boton.sutil { background: transparent; color: var(--lila); border: 1px solid var(--borde); padding: .45rem .9rem; }
+.boton.sutil:hover { color: var(--hueso); border-color: var(--lila); }
+
+/* ---------- Portada ---------- */
+.portada { padding: 3rem 0 4rem; display: grid; gap: 2.5rem; }
+.portada h1 {
+  margin: 0; max-width: 16ch;
+  font: 800 clamp(2.6rem, 7vw, 5.5rem)/.95 var(--display); font-stretch: 75%; letter-spacing: -.02em;
+}
+.portada h1 .moods { display: block; }
+.portada h1 .moods span { display: inline-block; padding: 0 .08em; border-radius: .12em; color: var(--ciruela); }
+.portada p.intro { margin: 0; max-width: 46ch; color: var(--lila); font-size: 1.15rem; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); max-width: 52rem; }
+.pasos li { border-top: 2px solid var(--borde); padding-top: .75rem; color: var(--lila); }
+.pasos b { display: block; color: var(--hueso); font-weight: 600; }
+
+/* ---------- Progreso ---------- */
+.progreso { padding: 3rem 0; max-width: 40rem; }
+.progreso h2 { font: 700 2rem/1.1 var(--display); margin: 0 0 1.5rem; }
+.etapa { margin-bottom: 1.25rem; }
+.etapa .fila { display: flex; justify-content: space-between; font-size: .95rem; color: var(--lila); margin-bottom: .4rem; }
+.pista { height: .6rem; background: var(--ciruela-3); border-radius: 999px; overflow: hidden; }
+.pista > div { height: 100%; width: 0; background: var(--hueso); border-radius: 999px; transition: width .3s ease; }
+
+/* ---------- Resultado ---------- */
+.resultado { padding: 1rem 0 8rem; }
+.resumen h2 { font: 800 clamp(2rem, 5vw, 3.4rem)/1 var(--display); font-stretch: 80%; margin: 0 0 .5rem; letter-spacing: -.015em; }
+.resumen p { margin: 0 0 1.75rem; color: var(--lila); }
+.afinado { margin: -.75rem 0 2rem; max-width: 40rem; }
+.afinado .fila { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; color: var(--lila); margin-bottom: .4rem; }
+.afinado .pista { height: .35rem; }
+.afinado .pista > div { background: var(--nostalgica); }
+
+/* El espectro: la pieza protagonista. Cada franja mide lo que pesa ese mood en la biblioteca */
+.espectro-titulo { font: 700 1.25rem/1.2 var(--display); margin: 0 0 .75rem; }
+.espectro { display: flex; height: 4.5rem; border-radius: 1rem; overflow: hidden; gap: 3px; background: var(--ciruela); }
+.espectro button {
+  border: 0; padding: 0; cursor: pointer; min-width: 6px; position: relative;
+  transition: flex-grow .35s ease, filter .2s;
+}
+.espectro button[aria-pressed="false"].hay-filtro { filter: saturate(.25) brightness(.55); }
+.leyenda { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .9rem 0 2.5rem; padding: 0; list-style: none; }
+.leyenda button {
+  background: none; border: 0; padding: .2rem 0; cursor: pointer; display: flex; align-items: center; gap: .45rem; color: var(--lila);
+}
+.leyenda button[aria-pressed="true"] { color: var(--hueso); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.punto { width: .8rem; height: .8rem; border-radius: 50%; flex: none; }
+
+.controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.segmentado { display: inline-flex; border: 1px solid var(--borde); border-radius: 999px; padding: 3px; }
+.segmentado button { border: 0; background: none; padding: .45rem 1rem; border-radius: 999px; cursor: pointer; color: var(--lila); }
+.segmentado button[aria-pressed="true"] { background: var(--hueso); color: var(--ciruela); font-weight: 600; }
+.seleccion { display: flex; gap: .5rem; }
+
+.grupos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borde); }
+.grupo { border-bottom: 1px solid var(--borde); }
+.grupo-cab { display: grid; grid-template-columns: auto 4.5rem 1fr auto; align-items: center; gap: 1rem; padding: .9rem 0; }
+.grupo-cab input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--feliz); }
+.mosaico { width: 4.5rem; height: 4.5rem; display: grid; grid-template-columns: 1fr 1fr; border-radius: .5rem; overflow: hidden; background: var(--ciruela-3); }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mosaico.uno img { grid-column: span 2; grid-row: span 2; }
+.grupo-nombre { font: 700 1.3rem/1.15 var(--display); font-stretch: 90%; margin: 0; }
+.grupo-meta { color: var(--lila); font-size: .9rem; }
+.mini-espectro { display: flex; height: .35rem; border-radius: 999px; overflow: hidden; margin-top: .45rem; max-width: 16rem; gap: 2px; }
+.ver { background: none; border: 0; color: var(--lila); cursor: pointer; padding: .4rem; }
+.ver:hover { color: var(--hueso); }
+.ver svg { transition: transform .2s; }
+.ver[aria-expanded="true"] svg { transform: rotate(180deg); }
+.canciones { list-style: none; margin: 0 0 1rem; padding: 0 0 0 calc(1.25rem + 1rem); columns: 2 22rem; column-gap: 2rem; }
+.canciones li { break-inside: avoid; display: flex; gap: .6rem; align-items: baseline; padding: .25rem 0; font-size: .95rem; }
+.canciones .punto { width: .55rem; height: .55rem; transform: translateY(-1px); }
+.canciones small { color: var(--lila); }
+
+.vacio { padding: 3rem 0; color: var(--lila); }
+.aviso { border-left: 3px solid var(--intensa); padding: .6rem 1rem; background: var(--ciruela-2); margin: 1rem 0; border-radius: 0 .5rem .5rem 0; }
+.aviso button { margin-left: .5rem; }
+
+/* ---------- Barra inferior ---------- */
+.accion {
+  position: fixed; inset: auto 0 0 0; background: var(--ciruela-2); border-top: 1px solid var(--borde);
+  padding: .8rem 0;
+}
+.accion .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.costo { color: var(--lila); font-size: .85rem; }
+.accion-der { display: flex; align-items: center; gap: 1rem; }
+.creadas { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.creadas a { color: var(--hueso); }
+
+@media (max-width: 40rem) {
+  .grupo-cab { grid-template-columns: auto 3.5rem 1fr auto; gap: .75rem; }
+  .mosaico { width: 3.5rem; height: 3.5rem; }
+  .canciones { padding-left: 0; }
+  .espectro { height: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <div class="marca">Ánimo</div>
+    <div class="usuario" id="usuario" hidden>
+      <span id="usuario-nombre"></span>
+      <button class="boton sutil" id="salir" type="button">Desconectar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" id="portada" aria-labelledby="titulo">
+      <h1 id="titulo">Tus Me gusta, ordenados por cómo suenan
+        <span class="moods" aria-hidden="true"><span style="background:var(--feliz)">feliz</span> <span style="background:var(--melancolica)">triste</span> <span style="background:var(--energetica)">fiesta</span></span>
+      </h1>
+      <p class="intro">Conecta tu cuenta de Spotify. Ánimo lee tus canciones guardadas, las clasifica por género y estado de ánimo, y te arma una playlist para cada uno.</p>
+      <div><button class="boton" id="conectar" type="button">Conectar con Spotify</button></div>
+      <ol class="pasos">
+        <li><b>Conectas tu cuenta</b>Solo pedimos leer tus Me gusta y crear playlists privadas.</li>
+        <li><b>Clasificamos tus canciones</b>Amazon Nova decide el género y el mood de cada una por título y artista.</li>
+        <li><b>Eliges y creas</b>Marca los grupos que quieras y aparecen como playlists en tu Spotify.</li>
+      </ol>
+      <div class="aviso" id="error-portada" role="alert" hidden></div>
+    </section>
+
+    <section class="progreso" id="progreso" hidden aria-labelledby="progreso-titulo">
+      <h2 id="progreso-titulo">Escuchando tu biblioteca…</h2>
+      <div class="etapa">
+        <div class="fila"><span>Leyendo tus Me gusta</span><span id="lectura-txt">0</span></div>
+        <div class="pista"><div id="lectura-barra"></div></div>
+      </div>
+      <div class="etapa">
+        <div class="fila"><span>Clasificando con Amazon Nova</span><span id="clasif-txt">0</span></div>
+        <div class="pista"><div id="clasif-barra"></div></div>
+      </div>
+      <p class="sr-estado" id="estado" aria-live="polite" style="color:var(--lila)"></p>
+    </section>
+
+    <section class="resultado" id="resultado" hidden>
+      <div class="resumen">
+        <h2 id="resumen-titulo"></h2>
+        <p id="resumen-txt"></p>
+      </div>
+      <div class="afinado" id="afinado" hidden>
+        <div class="fila"><span id="afinado-txt" aria-live="polite"></span><span id="afinado-num"></span></div>
+        <div class="pista"><div id="afinado-barra"></div></div>
+      </div>
+      <div class="aviso" id="aviso-fallidos" role="alert" hidden>
+        <span id="fallidos-txt"></span>
+        <button class="boton sutil" id="reintentar" type="button">Reintentar</button>
+      </div>
+
+      <h3 class="espectro-titulo">¿Cómo te sientes hoy?</h3>
+      <div class="espectro" id="espectro" role="group" aria-label="Filtrar por mood"></div>
+      <ul class="leyenda" id="leyenda"></ul>
+
+      <div class="controles">
+        <div class="segmentado" role="group" aria-label="Agrupar por">
+          <button type="button" data-modo="genero" aria-pressed="true">Género</button>
+          <button type="button" data-modo="mood" aria-pressed="false">Mood</button>
+          <button type="button" data-modo="ambos" aria-pressed="false">Género y mood</button>
+        </div>
+        <div class="seleccion">
+          <button class="boton sutil" id="marcar-todo" type="button">Marcar todos</button>
+          <button class="boton sutil" id="desmarcar" type="button">Quitar marcas</button>
+        </div>
+      </div>
+      <ul class="grupos" id="grupos"></ul>
+    </section>
+  </main>
+</div>
+
+<div class="accion" id="accion" hidden>
+  <div class="envoltura">
+    <div>
+      <div class="costo" id="costo"></div>
+      <ul class="creadas" id="creadas"></ul>
+    </div>
+    <div class="accion-der">
+      <span id="marcados" aria-live="polite"></span>
+      <button class="boton" id="crear" type="button" disabled>Crear playlists</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const CFG = window.CONFIG || {};
+const SCOPES = "user-library-read playlist-modify-private";
+const LOTE = 100;
+const PARALELO = 2;
+// Precio on-demand por millón de tokens (USD). Actualizar si cambia la tabla de Bedrock
+const PRECIOS = {
+  "us.amazon.nova-micro-v1:0": { entrada: 0.035, salida: 0.14 },
+  "us.amazon.nova-lite-v1:0": { entrada: 0.06, salida: 0.24 },
+};
+const MOODS = {
+  "Feliz": "--feliz", "Melancólica": "--melancolica", "Energética/Fiesta": "--energetica",
+  "Relajada": "--relajada", "Romántica": "--romantica", "Intensa/Rabia": "--intensa",
+  "Nostálgica": "--nostalgica", "Sin clasificar": "--sin",
+};
+const colorMood = m => `var(${MOODS[m] || "--sin"})`;
+
+const $ = id => document.getElementById(id);
+const estado = {
+  canciones: [],          // {id, uri, nombre, artistas, portada, genero, mood}
+  modo: "genero",
+  filtroMood: null,
+  marcados: new Set(),
+  abiertos: new Set(),
+  fallidos: [],           // lotes sin clasificar
+  uso: { entrada: 0, salida: 0, costo: 0, modelos: new Set() },
+};
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+function el(tag, props = {}, ...hijos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") Object.assign(n.style, v);
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k in n) n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  for (const h of hijos.flat()) if (h != null) n.append(h);  // append con texto = sin innerHTML, sin XSS
+  return n;
+}
+
+function mostrar(seccion) {
+  for (const id of ["portada", "progreso", "resultado"]) $(id).hidden = id !== seccion;
+  $("accion").hidden = seccion !== "resultado";
+}
+function errorPortada(msg) {
+  mostrar("portada");
+  $("error-portada").textContent = msg;
+  $("error-portada").hidden = false;
+}
+
+// ---------- OAuth PKCE (el token nunca sale del navegador hacia AWS) ----------
+
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const aleatorio = n => b64url(crypto.getRandomValues(new Uint8Array(n)));
+
+async function conectar() {
+  if (!CFG.spotifyClientId) return errorPortada("Falta config.js con el Client ID de Spotify. Revisa el despliegue.");
+  const verifier = aleatorio(64);
+  const st = aleatorio(16);
+  const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  sessionStorage.setItem("pkce", JSON.stringify({ verifier, state: st }));
+  const q = new URLSearchParams({
+    response_type: "code", client_id: CFG.spotifyClientId, scope: SCOPES,
+    redirect_uri: CFG.redirectUri, state: st, code_challenge_method: "S256", code_challenge: challenge,
+  });
+  location.assign(`https://accounts.spotify.com/authorize?${q}`);
+}
+
+function guardarToken(t) {
+  const previo = leerToken();
+  sessionStorage.setItem("token", JSON.stringify({
+    access: t.access_token,
+    refresh: t.refresh_token || previo?.refresh,  // Spotify no siempre devuelve uno nuevo
+    vence: Date.now() + (t.expires_in - 60) * 1000,
+  }));
+}
+function leerToken() {
+  try { return JSON.parse(sessionStorage.getItem("token")); } catch { return null; }
+}
+
+async function pedirToken(params) {
+  const r = await fetch("https://accounts.spotify.com/api/token", {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: CFG.spotifyClientId, ...params }),
+  });
+  if (!r.ok) throw new Error(`Spotify rechazó el inicio de sesión (${r.status})`);
+  guardarToken(await r.json());
+}
+
+async function volverDeSpotify() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has("code") && !q.has("error")) return false;
+  history.replaceState(null, "", location.pathname);   // saca el code de la URL
+  const pkce = JSON.parse(sessionStorage.getItem("pkce") || "null");
+  sessionStorage.removeItem("pkce");
+  if (q.get("error")) throw new Error(q.get("error") === "access_denied" ? "Cancelaste el permiso en Spotify." : `Spotify devolvió: ${q.get("error")}`);
+  if (!pkce || pkce.state !== q.get("state")) throw new Error("La respuesta de Spotify no coincide con esta sesión. Vuelve a conectar.");
+  await pedirToken({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: CFG.redirectUri, code_verifier: pkce.verifier });
+  return true;
+}
+
+async function refrescar() {
+  const t = leerToken();
+  if (!t?.refresh) throw new Error("Tu sesión de Spotify venció. Vuelve a conectar.");
+  await pedirToken({ grant_type: "refresh_token", refresh_token: t.refresh });
+}
+
+// ---------- Spotify Web API ----------
+
+async function spotify(ruta, opciones = {}, intento = 0) {
+  let t = leerToken();
+  if (!t) throw new Error("No hay sesión de Spotify.");
+  if (Date.now() > t.vence) { await refrescar(); t = leerToken(); }
+  const url = ruta.startsWith("http") ? ruta : `https://api.spotify.com/v1${ruta}`;
+  const r = await fetch(url, { ...opciones, headers: { Authorization: `Bearer ${t.access}`, "Content-Type": "application/json", ...opciones.headers } });
+  if (r.status === 401 && intento === 0) { await refrescar(); return spotify(ruta, opciones, 1); }
+  if (r.status === 429 && intento < 4) {
+    const s = Number(r.headers.get("Retry-After")) || 2;
+    estadoTxt(`Spotify pidió esperar ${s} s…`);
+    await esperar(s * 1000);
+    return spotify(ruta, opciones, intento + 1);
+  }
+  if (r.status === 403) throw new Error("Spotify negó el acceso. Tu cuenta tiene que estar en la lista de usuarios de la app (máximo 5).");
+  if (!r.ok) throw new Error(`Spotify respondió ${r.status} en ${ruta.split("?")[0]}`);
+  return r.status === 204 ? null : r.json();
+}
+
+async function leerMeGusta() {
+  const canciones = [];
+  let url = "/me/tracks?limit=50";
+  while (url) {
+    const p = await spotify(url);
+    for (const { track } of p.items) {
+      if (!track?.id || track.is_local) continue;  // archivos locales no se pueden agregar a playlists
+      const imgs = track.album?.images || [];
+      canciones.push({
+        id: track.id, uri: track.uri, nombre: track.name,
+        artistas: track.artists.map(a => a.name),
+        album: track.album?.name || "", anio: (track.album?.release_date || "").slice(0, 4),
+        duracion: Math.round(track.duration_ms / 1000),
+        portada: (imgs[imgs.length - 1] || imgs[0])?.url || null,  // la más pequeña (64 px)
+      });
+    }
+    avance("lectura", canciones.length, p.total, `${canciones.length} de ${p.total}`);
+    url = p.next;
+  }
+  return canciones;
+}
+
+// ---------- API propia: API Gateway → Lambda → Bedrock ----------
+
+const datosCancion = c => ({ id: c.id, nombre: c.nombre, artistas: c.artistas, album: c.album, anio: c.anio, duracion: c.duracion, genero: c.genero });
+
+async function clasificarLote(lote) {
+  return postApi(CFG.apiUrl, { canciones: lote.map(datosCancion) });
+}
+
+async function postApi(url, datos) {
+  const cuerpo = JSON.stringify(datos);
+  for (let intento = 0; intento < 4; intento++) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: cuerpo });
+      if (r.ok) return r.json();
+      if (r.status === 400) throw Object.assign(new Error((await r.json()).error), { definitivo: true });
+      // 429 (throttling del API) o 5xx: backoff exponencial con jitter
+    } catch (e) {
+      if (e.definitivo) throw e;
+    }
+    await esperar(2 ** intento * 1000 + Math.random() * 500);
+  }
+  throw new Error("la API no respondió");
+}
+
+// ---------- Afinado del mood con letras (cola SQS → worker → DynamoDB) ----------
+
+async function afinarConLetras() {
+  const canciones = estado.canciones.filter(c => c.genero);
+  if (!CFG.apiBase || !canciones.length) return;
+  const trabajo = crypto.randomUUID();
+  const total = canciones.length;
+  const porId = new Map(canciones.map(c => [c.id, c]));
+  const minutos = Math.max(1, Math.round(total * 0.6 / 60));  // ~0,6 s por canción, una a la vez
+  $("afinado").hidden = false;
+  const mostrarAfinado = (txt, hechas) => {
+    $("afinado-txt").textContent = txt;
+    $("afinado-num").textContent = `${hechas.toLocaleString("es")} de ${total.toLocaleString("es")}`;
+    $("afinado-barra").style.width = `${Math.round((hechas / total) * 100)}%`;
+  };
+  mostrarAfinado(`Afinando el mood con las letras (unos ${minutos} min). Puedes seguir usando la página.`, 0);
+  try {
+    for (let i = 0; i < total; i += LOTE) {
+      await postApi(`${CFG.apiBase}/refinar`, { trabajo, canciones: canciones.slice(i, i + LOTE).map(datosCancion) });
+    }
+  } catch {
+    mostrarAfinado("No se pudo iniciar el afinado con letras. Los moods actuales se mantienen.", 0);
+    return;
+  }
+
+  let aplicadas = new Set(), cambiadas = 0, ultimoAvance = Date.now(), hechas = 0;
+  while (hechas < total) {
+    await esperar(5000);
+    let r;
+    try {
+      r = await (await fetch(`${CFG.apiBase}/refinar/${trabajo}`)).json();
+    } catch { continue; }
+    let hubo = false;
+    for (const [id, { mood }] of Object.entries(r.resultados || {})) {
+      if (aplicadas.has(id)) continue;
+      aplicadas.add(id);
+      const c = porId.get(id);
+      if (c && mood && mood !== c.mood) { c.mood = mood; cambiadas++; hubo = true; }
+    }
+    if ((r.procesadas || 0) > hechas) { hechas = r.procesadas; ultimoAvance = Date.now(); }
+    const conLetra = Object.values(r.resultados || {}).filter(x => x.conLetra).length;
+    mostrarAfinado(`Afinando el mood con las letras: ${conLetra.toLocaleString("es")} con letra, ${cambiadas.toLocaleString("es")} moods corregidos.`, hechas);
+    if (hubo) pintar();
+    if (Date.now() - ultimoAvance > 5 * 60 * 1000) {
+      mostrarAfinado(`El afinado se detuvo. Se aplicaron ${cambiadas.toLocaleString("es")} correcciones; el resto queda con el mood inicial.`, hechas);
+      return;
+    }
+  }
+  mostrarAfinado(`Listo: ${cambiadas.toLocaleString("es")} moods corregidos con la letra.`, hechas);
+}
+
+async function clasificar(canciones) {
+  const lotes = [];
+  for (let i = 0; i < canciones.length; i += LOTE) lotes.push(canciones.slice(i, i + LOTE));
+  let hechos = 0, hechas = 0;
+  const fallidos = [];
+  const cola = [...lotes];
+  async function trabajador() {
+    while (cola.length) {
+      const lote = cola.shift();
+      try {
+        const r = await clasificarLote(lote);
+        for (const c of lote) Object.assign(c, r.resultados[c.id] || { genero: "Otro", mood: "Sin clasificar" });
+        sumarUso(r);
+      } catch {
+        fallidos.push(lote);
+      }
+      hechos++; hechas += lote.length;
+      avance("clasif", hechos, lotes.length, `${hechas} de ${canciones.length}`);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(PARALELO, lotes.length) }, trabajador));
+  return fallidos;
+}
+
+function sumarUso({ modelo, usage }) {
+  const p = PRECIOS[modelo] || PRECIOS["us.amazon.nova-micro-v1:0"];
+  estado.uso.entrada += usage.inputTokens;
+  estado.uso.salida += usage.outputTokens;
+  estado.uso.costo += (usage.inputTokens * p.entrada + usage.outputTokens * p.salida) / 1e6;
+  estado.uso.modelos.add(modelo.replace("us.amazon.", "").replace("-v1:0", ""));
+}
+
+// ---------- Interfaz ----------
+
+function avance(etapa, n, total, txt) {
+  $(`${etapa}-barra`).style.width = total ? `${Math.round((n / total) * 100)}%` : "100%";
+  $(`${etapa}-txt`).textContent = txt;
+}
+function estadoTxt(t) { $("estado").textContent = t; }
+
+function claveGrupo(c) {
+  if (estado.modo === "genero") return c.genero;
+  if (estado.modo === "mood") return c.mood;
+  return `${c.genero} / ${c.mood}`;
+}
+
+function contar(lista, campo) {
+  const m = new Map();
+  for (const c of lista) m.set(c[campo], (m.get(c[campo]) || 0) + 1);
+  return [...m].sort((a, b) => b[1] - a[1]);
+}
+
+function visibles() {
+  return estado.canciones.filter(c => c.genero && (!estado.filtroMood || c.mood === estado.filtroMood));
+}
+
+function grupos() {
+  const m = new Map();
+  for (const c of visibles()) {
+    const k = claveGrupo(c);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(c);
+  }
+  return [...m].sort((a, b) => b[1].length - a[1].length);
+}
+
+function pintarEspectro() {
+  const clasificadas = estado.canciones.filter(c => c.mood);
+  const conteo = contar(clasificadas, "mood");
+  const filtrando = estado.filtroMood != null;
+  const alternar = m => () => { estado.filtroMood = estado.filtroMood === m ? null : m; estado.marcados.clear(); pintar(); };
+  $("espectro").replaceChildren(...conteo.map(([m, n]) => el("button", {
+    type: "button", className: filtrando ? "hay-filtro" : "",
+    "aria-pressed": String(estado.filtroMood === m),
+    "aria-label": `${m}: ${n} canciones`, title: `${m} · ${n}`,
+    style: { background: colorMood(m), flexGrow: String(n) },
+    onclick: alternar(m),
+  })));
+  $("leyenda").replaceChildren(...conteo.map(([m, n]) => el("li", {},
+    el("button", { type: "button", "aria-pressed": String(estado.filtroMood === m), onclick: alternar(m) },
+      el("span", { className: "punto", style: { background: colorMood(m) } }), `${m} `, el("small", {}, String(n))))));
+}
+
+function mosaico(lista) {
+  const urls = [...new Set(lista.map(c => c.portada).filter(Boolean))].slice(0, 4);
+  return el("div", { className: `mosaico${urls.length < 4 ? " uno" : ""}`, "aria-hidden": "true" },
+    (urls.length < 4 ? urls.slice(0, 1) : urls).map(u => el("img", { src: u, alt: "", loading: "lazy", width: 64, height: 64 })));
+}
+
+function miniEspectro(lista) {
+  if (estado.modo !== "genero") return null;
+  return el("div", { className: "mini-espectro", "aria-hidden": "true" },
+    contar(lista, "mood").map(([m, n]) => el("span", { style: { background: colorMood(m), flexGrow: String(n) } })));
+}
+
+const flecha = () => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("width", "20"); s.setAttribute("height", "20"); s.setAttribute("viewBox", "0 0 20 20"); s.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", "M5 8l5 5 5-5"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "2");
+  s.append(p); return s;
+};
+
+function pintarGrupos() {
+  const lista = grupos();
+  if (!lista.length) {
+    $("grupos").replaceChildren(el("li", { className: "vacio" }, "No hay canciones con ese mood. Elige otro en el espectro."));
+    return;
+  }
+  $("grupos").replaceChildren(...lista.map(([nombre, canciones], i) => {
+    const idLista = `canciones-${i}`;
+    const abierto = estado.abiertos.has(nombre);
+    const mood = estado.modo === "mood" ? nombre : estado.modo === "ambos" ? canciones[0].mood : null;
+    return el("li", { className: "grupo" },
+      el("div", { className: "grupo-cab" },
+        el("input", {
+          type: "checkbox", checked: estado.marcados.has(nombre), "aria-label": `Crear playlist ${nombre}`,
+          onchange: e => { e.target.checked ? estado.marcados.add(nombre) : estado.marcados.delete(nombre); pintarAccion(); },
+        }),
+        mosaico(canciones),
+        el("div", {},
+          el("p", { className: "grupo-nombre" },
+            mood ? el("span", { className: "punto", style: { background: colorMood(mood), display: "inline-block", marginRight: ".5rem" } }) : null,
+            nombre),
+          el("div", { className: "grupo-meta" }, `${canciones.length} ${canciones.length === 1 ? "canción" : "canciones"}`),
+          miniEspectro(canciones)),
+        el("button", {
+          type: "button", className: "ver", "aria-expanded": String(abierto), "aria-controls": idLista,
+          "aria-label": `Ver canciones de ${nombre}`,
+          onclick: () => { abierto ? estado.abiertos.delete(nombre) : estado.abiertos.add(nombre); pintarGrupos(); },
+        }, flecha())),
+      el("ul", { className: "canciones", id: idLista, hidden: !abierto },
+        abierto ? canciones.map(c => el("li", {},
+          el("span", { className: "punto", style: { background: colorMood(c.mood) }, title: c.mood }),
+          el("span", {}, c.nombre, " ", el("small", {}, c.artistas.join(", "))))) : []));
+  }));
+}
+
+function pintarAccion() {
+  const n = estado.marcados.size;
+  $("marcados").textContent = n ? `${n} ${n === 1 ? "playlist marcada" : "playlists marcadas"}` : "Marca los grupos que quieras";
+  $("crear").disabled = n === 0;
+  const u = estado.uso;
+  $("costo").textContent = `Amazon ${[...u.modelos].join(" + ") || "Nova"}: ${u.entrada.toLocaleString("es")} tokens de entrada, ${u.salida.toLocaleString("es")} de salida, costo aprox. US$ ${u.costo.toFixed(5)}`;
+}
+
+function pintar() {
+  const total = estado.canciones.length;
+  const clasif = estado.canciones.filter(c => c.genero).length;
+  const generos = contar(estado.canciones.filter(c => c.genero), "genero");
+  const moods = contar(estado.canciones.filter(c => c.mood), "mood");
+  $("resumen-titulo").textContent = `${clasif.toLocaleString("es")} canciones, ${generos.length} ${generos.length === 1 ? "género" : "géneros"}`;
+  $("resumen-txt").textContent = generos.length
+    ? `Lo que más guardas es ${generos[0][0]}, y tu mood más común es ${moods[0][0].toLowerCase()}.`
+    : "";
+  const fallidas = estado.fallidos.flat().length;
+  $("aviso-fallidos").hidden = !fallidas;
+  $("fallidos-txt").textContent = `${fallidas} de ${total} canciones no se pudieron clasificar.`;
+  for (const b of document.querySelectorAll(".segmentado button")) b.setAttribute("aria-pressed", String(b.dataset.modo === estado.modo));
+  pintarEspectro();
+  pintarGrupos();
+  pintarAccion();
+}
+
+async function crearPlaylists() {
+  const boton = $("crear");
+  boton.disabled = true;
+  const porGrupo = new Map(grupos());
+  const creadas = [];
+  try {
+    for (const nombre of estado.marcados) {
+      const canciones = porGrupo.get(nombre) || [];
+      if (!canciones.length) continue;
+      boton.textContent = `Creando ${nombre}…`;
+      const sufijo = estado.filtroMood && estado.modo === "genero" ? ` / ${estado.filtroMood}` : "";
+      const pl = await spotify("/me/playlists", {
+        method: "POST",
+        body: JSON.stringify({ name: `${nombre}${sufijo} (Ánimo)`, public: false, description: "Creada con Ánimo a partir de tus Me gusta, clasificadas con Amazon Nova." }),
+      });
+      for (let i = 0; i < canciones.length; i += 100) {
+        await spotify(`/playlists/${pl.id}/items`, { method: "POST", body: JSON.stringify({ uris: canciones.slice(i, i + 100).map(c => c.uri) }) });
+      }
+      creadas.push(pl);
+      $("creadas").append(el("li", {}, el("a", { href: pl.external_urls.spotify, target: "_blank", rel: "noopener" }, `Abrir ${pl.name}`)));
+    }
+    estado.marcados.clear();
+    boton.textContent = creadas.length ? `${creadas.length} creadas` : "Crear playlists";
+    setTimeout(() => { boton.textContent = "Crear playlists"; pintar(); }, 2500);
+  } catch (e) {
+    boton.textContent = "Crear playlists";
+    $("fallidos-txt").textContent = `No se pudo crear la playlist: ${e.message}`;
+    $("aviso-fallidos").hidden = false;
+    pintarAccion();
+  }
+}
+
+async function analizar() {
+  mostrar("progreso");
+  try {
+    const perfil = await spotify("/me");
+    $("usuario-nombre").textContent = perfil.display_name || perfil.id;
+    $("usuario").hidden = false;
+    estadoTxt("Leyendo tus canciones guardadas…");
+    estado.canciones = await leerMeGusta();
+    if (!estado.canciones.length) return errorPortada("Tu lista de Me gusta está vacía. Dale corazón a algunas canciones en Spotify y vuelve.");
+    if (!CFG.apiUrl) throw new Error("Falta la URL de la API en config.js.");
+    estadoTxt("Amazon Nova está clasificando por género y mood…");
+    estado.fallidos = await clasificar(estado.canciones);
+    if (estado.fallidos.length === Math.ceil(estado.canciones.length / LOTE)) throw new Error("La API de clasificación no respondió. Intenta de nuevo en un minuto.");
+    mostrar("resultado");
+    pintar();
+    afinarConLetras();  // en segundo plano: no se espera
+  } catch (e) {
+    errorPortada(e.message);
+  }
+}
+
+$("conectar").addEventListener("click", conectar);
+$("salir").addEventListener("click", () => { sessionStorage.clear(); location.reload(); });
+$("crear").addEventListener("click", crearPlaylists);
+$("marcar-todo").addEventListener("click", () => { for (const [k] of grupos()) estado.marcados.add(k); pintarGrupos(); pintarAccion(); });
+$("desmarcar").addEventListener("click", () => { estado.marcados.clear(); pintarGrupos(); pintarAccion(); });
+$("reintentar").addEventListener("click", async () => {
+  const pendientes = estado.fallidos.flat();
+  $("reintentar").disabled = true;
+  estado.fallidos = await clasificar(pendientes);
+  $("reintentar").disabled = false;
+  pintar();
+});
+for (const b of document.querySelectorAll(".segmentado button")) {
+  b.addEventListener("click", () => { estado.modo = b.dataset.modo; estado.marcados.clear(); estado.abiertos.clear(); pintar(); });
+}
+
+(async () => {
+  try {
+    if (await volverDeSpotify() || leerToken()) await analizar();
+  } catch (e) {
+    errorPortada(e.message);
+  }
+})();
+</script>
+</body>
+</html>
