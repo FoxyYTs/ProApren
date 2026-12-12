@@ -437,16 +437,16 @@ function render(){
     const card = document.createElement('div');
     card.className='card';
     card.innerHTML = `
-      <div class="photo"><img src="${p.foto}" alt="${p.nombre}" loading="lazy"></div>
+      <div class="photo"><img src="${esc(safeUrl(p.foto))}" alt="${esc(p.nombre)}" loading="lazy"></div>
       <div class="body">
-        <h3>${p.nombre}</h3>
+        <h3>${esc(p.nombre)}</h3>
         <div class="tags">
-          <span class="tag type">${cap(p.tipo)}</span>
-          <span class="tag">${cap(p.tamaño)}</span>
+          <span class="tag type">${esc(cap(p.tipo))}</span>
+          <span class="tag">${esc(cap(p.tamaño))}</span>
         </div>
-        <p class="desc">${p.descripcion||''}</p>
+        <p class="desc">${esc(p.descripcion)}</p>
         <div class="row">
-          <span class="loc">📍 ${p.ubicacion||''}</span>
+          <span class="loc">📍 ${esc(p.ubicacion)}</span>
           <button class="btn-outline">Ver más</button>
         </div>
       </div>`;
@@ -462,10 +462,10 @@ function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
 let currentPet = null;
 function openDetail(p){
   currentPet = p;
-  $('#detailImg').src = p.foto;
+  $('#detailImg').src = safeUrl(p.foto);
   $('#detailImg').alt = p.nombre;
   $('#detailName').textContent = p.nombre;
-  $('#detailTags').innerHTML = `<span class="tag type">${cap(p.tipo)}</span><span class="tag">${cap(p.tamaño)}</span><span class="tag">📍 ${p.ubicacion||''}</span>`;
+  $('#detailTags').innerHTML = `<span class="tag type">${esc(cap(p.tipo))}</span><span class="tag">${esc(cap(p.tamaño))}</span><span class="tag">📍 ${esc(p.ubicacion)}</span>`;
   $('#detailDesc').textContent = p.descripcion||'';
   $('#detailOverlay').classList.add('open');
 }
@@ -504,7 +504,9 @@ $('#adoptForm').addEventListener('submit', async e=>{
 });
 
 // ---------- Historial de adopciones (GET /adoptions) ----------
-function esc(t){ const d=document.createElement('div'); d.textContent=t??''; return d.innerHTML; }
+function esc(t){ const d=document.createElement('div'); d.textContent=t??''; return d.innerHTML.replace(/"/g,'&quot;'); }
+// Solo URLs http(s): bloquea javascript:, data:, etc. en las fotos que vienen del API
+function safeUrl(u){ try { return ['http:','https:'].includes(new URL(u, location.href).protocol) ? u : ''; } catch { return ''; } }
 function fecha(iso){
   try{ return new Date(iso).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return iso||''; }
 }
@@ -526,7 +528,7 @@ async function loadHistory(){
     }
     list.innerHTML = data.map(a => `
       <div class="history-item">
-        ${a.pet_foto ? `<img class="thumb" src="${esc(a.pet_foto)}" alt="${esc(a.pet_nombre)}">` : '<div class="thumb"></div>'}
+        ${a.pet_foto ? `<img class="thumb" src="${esc(safeUrl(a.pet_foto))}" alt="${esc(a.pet_nombre)}">` : '<div class="thumb"></div>'}
         <div>
           <h4>${esc(a.pet_nombre || 'Mascota')} <span class="meta">· ${esc(cap(a.pet_tipo))}</span></h4>
           <div class="meta">Solicitada por <b>${esc(a.nombre)}</b> · ${esc(a.email)}${a.telefono ? ' · ' + esc(a.telefono) : ''}</div>
